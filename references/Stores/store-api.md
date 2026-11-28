@@ -71,7 +71,7 @@ This structure includes the following fields:
 *   **contact information**: Phone number and email.
 *   **opening hours**: Regular and special hours for each day of the week.
 
-You can find more details in the [Store model documentation](https://api.omnium.no/documentation/index.html#/model-OmniumStore).
+You can find more details in the [Store model documentation](../../api/schemas/OmniumStore.md).
 
 * * *
 
@@ -141,22 +141,22 @@ You can also edit store information in the GUI.
 
 Add a new store to Omnium by submitting a store object to the stores endpoint. If the store exists, it will be overridden by the object. The store's `chartOfAccounts` and `taxGroups` are kept when you leave them out — see [Store accounts and VAT rates](store-api.md#store-accounts-and-vat-rates).
 
-[Create store documentation](https://api.omnium.no/documentation/index.html#/Stores/put_api_Stores).
+[Create store documentation](../../api/endpoints/stores.md#put-apistores).
 
 ### Get Store
 
 *   **Get all stores**: Retrieve a list of all stores, warehouses, and pickup points.
 
-    *   [Get all stores documentation](https://api.omnium.no/documentation/index.html#/Stores/StoresGet)
+    *   [Get all stores documentation](../../api/endpoints/stores.md#get-apistoresstoreid)
 *   **Get single store**: Retrieve information about a single store using its ID.
 
-    *   [Get single store documentation](https://api.omnium.no/documentation/index.html#/Stores/StoresGet)
+    *   [Get single store documentation](../../api/endpoints/stores.md#get-apistoresstoreid)
 
 ### Update Store
 
 Update a store by submitting a store object.
 
-[Update store documentation](https://api.omnium.no/documentation/index.html#/Stores/StoresPut).
+[Update store documentation](../../api/endpoints/stores.md#put-apistores).
 
 ### Delete Store
 
@@ -166,7 +166,7 @@ Important
 
 The store will be permanently deleted and cannot be recovered.
 
-[Delete store documentation](https://api.omnium.no/documentation/index.html#/Stores/StoresDelete).
+[Delete store documentation](../../api/endpoints/stores.md#delete-apistoresstoreid).
 
 ### Get the VAT rates a store sells under
 
@@ -255,11 +255,11 @@ When you patch a store, leave `extraIntervals` out to keep the current periods, 
 
 To change the periods of a day with a patch, send `isOpen`, `openFrom`, `openTo`, and `extraIntervals` together. Omnium validates only the values in the request, and joins periods that overlap the stored ones.
 
-For more details, refer to the [Opening Hours Model documentation](https://api.omnium.no/documentation/index.html#/model-OmniumOpeningHours).
+For more details, refer to the [Opening Hours Model documentation](../../api/schemas/OmniumOpeningHours.md).
 
 ### Special Opening Hours Model
 
-For special opening hours, refer to the [Special Opening Hours Model documentation](https://api.omnium.no/documentation/index.html#/model-OmniumSpecialOpeningHours).
+For special opening hours, refer to the [Special Opening Hours Model documentation](../../api/schemas/OmniumSpecialOpeningHours.md).
 
 * * *
 

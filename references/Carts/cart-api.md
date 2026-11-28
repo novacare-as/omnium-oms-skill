@@ -43,7 +43,7 @@ All Cart API endpoints are available at:
 https://<tenantId>.api.omnium.no/api/Cart
 ```
 
-Full API reference: [Omnium Cart API Documentation](https://api.omnium.no/documentation/index.html#/Carts)
+Full API reference: [Omnium Cart API Documentation](../../api/_INDEX.md#carts)
 
 * * *
 

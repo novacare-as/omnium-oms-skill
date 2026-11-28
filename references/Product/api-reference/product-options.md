@@ -19,7 +19,7 @@ Here is an example of how you could set up product options:
 
 With this setup, you could use the `GetProductOptions` endpoint to simplify which product options are available for a product. This is mostly useful if you need to fetch all product option values and product data when you have multiple values.
 
-[GetProductOptions documentation](https://api.omnium.no/documentation/index.html#/Products/ProductsGetProductOptions)
+[GetProductOptions documentation](../../../api/endpoints/products.md#get-apiproductsproductidoptions)
 
 Product options can also be added to products when creating or updating products using standard product endpoints.
 
@@ -29,13 +29,13 @@ Product options can also be added to products when creating or updating products
 
 Use the `AddProductOptionsItemToCart` endpoint to add product options for a specific order line:
 
-[AddProductOptionsItemToCart documentation](https://api.omnium.no/documentation/index.html#/Carts%20%7C%20Add/CartAddProductOptionsItemToCart)
+[AddProductOptionsItemToCart documentation](../../../api/endpoints/carts/add.md#post-apicartaddproductoptionsitemtocart)
 
 * * *
 
 ### Alternative way of handling product options
 
-In order to add product options to a cart, you do not necessarily have to set up product options on products. The endpoint ([AddProductOptionsItemToCart](https://api.omnium.no/documentation/index.html#/Carts%20%7C%20Add/CartAddProductOptionsItemToCart)) accepts adding a product option to a cart using only a SKU (and, if necessary, a custom price).
+In order to add product options to a cart, you do not necessarily have to set up product options on products. The endpoint ([AddProductOptionsItemToCart](../../../api/endpoints/carts/add.md#post-apicartaddproductoptionsitemtocart)) accepts adding a product option to a cart using only a SKU (and, if necessary, a custom price).
 If you have specific needs or use cases that do not fit with adding product options to products, you could, for instance, use related products to add possible options, and/or use custom properties for price.
 
 ```json

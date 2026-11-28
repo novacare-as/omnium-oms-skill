@@ -14,7 +14,7 @@ For configuring workflows and workflow steps, see [Workflow Steps](../workflow-s
 https://<tenantId>.api.omnium.no/api/Orders
 ```
 
-Full Swagger reference: [Omnium Order Workflow API Documentation](https://api.omnium.no/documentation/index.html#/Orders%20%7C%20Workflow)
+Full Swagger reference: [Omnium Order Workflow API Documentation](../../../api/endpoints/orders/workflow.md)
 
 * * *
 

@@ -12,7 +12,7 @@ Package products refer to products that include multiple components. See also th
 
 To enable package products, you need to enable the "Package products" feature in the Omnium product settings.
 
-A product is a package product if it has `IsPackage` set to `true`. It also has to have components added to the list of components on the product, see details [here](https://api.omnium.no/documentation/index.html#/model-OmniumProductComponent).
+A product is a package product if it has `IsPackage` set to `true`. It also has to have components added to the list of components on the product, see details [here](../../../api/schemas/OmniumProductComponent.md).
 
 To add package products to Omnium via API, you can use any of the endpoints described in [Updates](product-updates.md).
 
@@ -22,6 +22,6 @@ To add package products to Omnium via API, you can use any of the endpoints desc
 
 Use the `AddPackageItemToCart` endpoint to add package items to the cart:
 
-[AddPackageItemToCart documentation](https://api.omnium.no/documentation/index.html#/Carts%20%7C%20Add/CartAddPackageItemToCart)
+[AddPackageItemToCart documentation](../../../api/endpoints/carts/add.md#post-apicartaddpackageitemtocart)
 
 * * *

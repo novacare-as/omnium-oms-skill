@@ -137,7 +137,7 @@ PUT /api/prices/AddMany
 
 ### Order Import
 
-**Important:** For new order processing that requires workflow execution (queuing, fulfillment automation, notifications, etc.), **do not use batch operations**. Instead, use the individual POST/PUT endpoints documented at the [Orders Update API](https://apitest.omnium.no/documentation/index.html#/Orders%20%7C%20Update). These endpoints ensure orders are properly queued and workflows are triggered.
+**Important:** For new order processing that requires workflow execution (queuing, fulfillment automation, notifications, etc.), **do not use batch operations**. Instead, use the individual POST/PUT endpoints documented at the [Orders Update API](../../api/endpoints/orders/update.md). These endpoints ensure orders are properly queued and workflows are triggered.
 
 **Batch import orders** should only be used when importing from external systems for orders that don't need to trigger workflows, such as:
 

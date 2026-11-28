@@ -58,14 +58,14 @@ The **Customer Club** in Omnium (requires an additional license) provides a loya
 
 ## Customer Club Model
 
-For more details on the Customer Club structure, refer to the [Omnium Customer Club Member Model](https://api.omnium.no/documentation/index.html#/model-OmniumCustomerClubMember).
+For more details on the Customer Club structure, refer to the [Omnium Customer Club Member Model](../../api/schemas/OmniumCustomerClubMember.md).
 
 #### Customer Club Api
 
-*   [Add approved member](https://api.omnium.no/documentation/index.html#/Customers%20%7C%20B2C/PrivateCustomersAddNewCustomerClubMemberWithConsentList). Use this when the customer is able to read and approve consents.
-*   [Add pending member](https://api.omnium.no/documentation/index.html#/Customers%20%7C%20B2C/PrivateCustomersAddNewPendingCustomerClubMember). Use this if the customer is in a physical store and cannot approve consents online. This endpoint adds a pending membership. The customer can earn bonus points, but cannot use them until the consents are approved. Set up a notification in Omnium of type "CustomerClub-complete-membership". In this notification, you can send the customer an SMS with a link to your website where they can log in and approve consents.
-*   [Update consents](https://api.omnium.no/documentation/index.html#/Customers%20%7C%20B2C/PrivateCustomersUpdateCustomerClubMemberConsentList). Update consents to "approved" or change consent preferences
-*   [Delete membership](https://api.omnium.no/documentation/index.html#/Customers%20%7C%20B2C/PrivateCustomersRemoveCustomerClubMember). Delete the customer club membership. The private customer object is not deleted — only the customer club membership object and all related bonus points are removed.
+*   [Add approved member](../../api/endpoints/customers/b2c.md#post-apiprivatecustomersidcustomerclubmemberaddwithconsentlist). Use this when the customer is able to read and approve consents.
+*   [Add pending member](../../api/endpoints/customers/b2c.md#post-apiprivatecustomersidcustomerclubmemberaddpending). Use this if the customer is in a physical store and cannot approve consents online. This endpoint adds a pending membership. The customer can earn bonus points, but cannot use them until the consents are approved. Set up a notification in Omnium of type "CustomerClub-complete-membership". In this notification, you can send the customer an SMS with a link to your website where they can log in and approve consents.
+*   [Update consents](../../api/endpoints/customers/b2c.md#post-apiprivatecustomersidcustomerclubmemberupdateconsentlist). Update consents to "approved" or change consent preferences
+*   [Delete membership](../../api/endpoints/customers/b2c.md#delete-apiprivatecustomersidcustomerclubmemberremove). Delete the customer club membership. The private customer object is not deleted — only the customer club membership object and all related bonus points are removed.
 
 #### Customer Club Notifications
 
@@ -86,9 +86,9 @@ Make sure to configure setting for **Default bonus level** and **Days in which p
 
 ##### Use bonus points as payment
 
-*   Configure a bonus point payment provider: Add a new payment provider in settings. Use the Provider: **BonusPoints** and set also **BonusPoints** as payment method name. In your checkout on the ecom site, use [Get customer club member](https://api.omnium.no/documentation/index.html#/Customers%20%7C%20B2C/PrivateCustomersGetCustomerClubMember). If customer is a member, you can use the **currentBalance** for payment.
+*   Configure a bonus point payment provider: Add a new payment provider in settings. Use the Provider: **BonusPoints** and set also **BonusPoints** as payment method name. In your checkout on the ecom site, use [Get customer club member](../../api/endpoints/customers/b2c.md#get-apiprivatecustomersidcustomerclubmember). If customer is a member, you can use the **currentBalance** for payment.
 
-*   [Add payment](https://api.omnium.no/documentation/index.html#/Carts%20%7C%20Checkout/CartAddPaymentToCart). Set **paymentMethodName** to "BonusPoints" and **TransactionType** to "AwaitingAuthorization". Here is a example:
+*   [Add payment](../../api/endpoints/carts/checkout.md#put-apicartcartidaddpayments). Set **paymentMethodName** to "BonusPoints" and **TransactionType** to "AwaitingAuthorization". Here is a example:
 
 ```json
 {
@@ -146,7 +146,7 @@ The tiers are ignored: no tier bonus %, and a promotion limited to tiers applies
 
 ### The tier in the API
 
-[Get customer club member](https://api.omnium.no/documentation/index.html#/Customers%20%7C%20B2C/PrivateCustomersGetCustomerClubMember) returns the tier in `tier`:
+[Get customer club member](../../api/endpoints/customers/b2c.md#get-apiprivatecustomersidcustomerclubmember) returns the tier in `tier`:
 
 | Field | Type | Description |
 | --- | --- | --- |

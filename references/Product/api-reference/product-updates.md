@@ -10,15 +10,15 @@ This guide outlines best practices when pushing product data to Omnium, focusing
 
 ### Product Synchronization
 
-*   Use [`PatchMany`](https://api.omnium.no/documentation/index.html#/Products%20%7C%20Batch%20Updates/ProductsPatchMany) whenever possible.
+*   Use [`PatchMany`](../../../api/endpoints/products/batch-updates.md#patch-apiproductspatchmany) whenever possible.
 
     *   Reduces system load and ensures that only relevant properties are updated.
     *   Ideal for continuous synchronization of specific changes to selected products.
-*   Use [`UpdateMany`](https://api.omnium.no/documentation/index.html#/Products%20%7C%20Batch%20Updates/ProductsUpdateMany) for full product catalog syncs (e.g., nightly or weekly).
+*   Use [`UpdateMany`](../../../api/endpoints/products/batch-updates.md#post-apiproductsupdatemany) for full product catalog syncs (e.g., nightly or weekly).
 
     *   Updates only products that have changed.
     *   Improves performance and scalability.
-*   Avoid using [`AddMany`](https://api.omnium.no/documentation/index.html#/Products%20%7C%20Batch%20Updates/ProductsAddMany) except for an **initial population** of products.
+*   Avoid using [`AddMany`](../../../api/endpoints/products/batch-updates.md#post-apiproductsaddmany) except for an **initial population** of products.
 
 ## Product updates should be synchronous
 
@@ -40,7 +40,7 @@ A product in Omnium is stored and handled as a single logical object. If you spl
 
 When performing full product syncs (e.g., nightly/weekly), it's important to control asset updates carefully to avoid unintended uploads.
 
-*   Use [`UpdateMany`](https://api.omnium.no/documentation/index.html#/Products%20%7C%20Batch%20Updates/ProductsUpdateMany) for asset-related updates.
+*   Use [`UpdateMany`](../../../api/endpoints/products/batch-updates.md#post-apiproductsupdatemany) for asset-related updates.
 *   Ensure that `ForceUpload` is set to `false`.
 *   Only change the `ExternalUrl` of an asset when the underlying image has actually changed.
 

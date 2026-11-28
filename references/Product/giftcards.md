@@ -217,7 +217,7 @@ To enable gift cards in Omnium:
 
 Gift cards can be added to carts the same way standard products are added to the cart, but if you want the gift card price to be dynamic (set by the customer for instance), you will need to add the order line using the gift card SKU and the selected price:
 
-**API Endpoint:** `/api/Cart/{cartId}/OrderLines` → [Documentation](https://apitest.omnium.no/documentation/index.html#/Carts%20%7C%20Add/CartAddOrderLineToCart)
+**API Endpoint:** `/api/Cart/{cartId}/OrderLines` → [Documentation](../../api/endpoints/carts/add.md#put-apicartcartidorderlines)
 
 You can also specify additional properties on the order:
 
@@ -227,6 +227,6 @@ You can also specify additional properties on the order:
 
 ## Paying with Gift Cards
 
-*   **Validate gift card balance** using `/api/GiftCard​/{code}` → [Documentation](https://apitest.omnium.no/documentation/index.html#/Orders%20%7C%20Gift%20Cards/GiftCardGet)
+*   **Validate gift card balance** using `/api/GiftCard​/{code}` → [Documentation](../../api/endpoints/orders/gift-cards.md#get-apigiftcardcode)
 *   **Add gift card payment to cart:** `/api/Cart/{cartId}/AddGiftCard/{giftCardCode}`
 *   \*\* (Optionally) Remove gift card payment from cart:\*\* `/api/Cart/{cartId}/RemoveGiftCard/{giftCardCode}`

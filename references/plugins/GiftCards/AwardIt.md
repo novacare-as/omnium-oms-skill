@@ -152,7 +152,7 @@ Define a **VirtualShipment** shipping method which will be used for gift cards (
 
 Gift cards can be added to carts the same way standard products are added to the cart, but if you want the gift card price to be dynamic (set by the customer for instance), you will need to add the order line using the gift card SKU and the selected price:
 
-**API Endpoint:** `/api/Cart/{cartId}/OrderLines` → [Documentation](https://apitest.omnium.no/documentation/index.html#/Carts%20%7C%20Add/CartAddOrderLineToCart)
+**API Endpoint:** `/api/Cart/{cartId}/OrderLines` → [Documentation](../../../api/endpoints/carts/add.md#put-apicartcartidorderlines)
 
 **Note:** If you are only buying a gift card, the shipment added to cart should be of type "VirtualShipment". If buying gift card and other items, the workflow will automatically handle this and create a split shipment for the gift card.
 
@@ -194,8 +194,8 @@ Add this property to schedule the gift card to be sent at a specific date:
 
 ## Paying with Gift Cards
 
-*   **Validate gift card balance** using `/api/GiftCard​/{code}` → [Documentation](https://apitest.omnium.no/documentation/index.html#/Orders%20%7C%20Gift%20Cards/GiftCardGet)
-*   **Add gift card payment to cart:** `/api/Cart/{cartId}/AddGiftCard/{giftCardCode}` → [Documentation](https://apitest.omnium.no/documentation/index.html#/Carts%20%7C%20Checkout/CartAddGiftCardToCart)
+*   **Validate gift card balance** using `/api/GiftCard​/{code}` → [Documentation](../../../api/endpoints/orders/gift-cards.md#get-apigiftcardcode)
+*   **Add gift card payment to cart:** `/api/Cart/{cartId}/AddGiftCard/{giftCardCode}` → [Documentation](../../../api/endpoints/carts/checkout.md#put-apicartcartidaddgiftcardgiftcardcode)
 
 Here both gift card code and pin can be used. This will add a payment to the cart with transactionType "AwaitingAuthorization". When order is created, the step "Authorize payment" will the do the reservation towards AwardIt. Amount is not reserved before this!
 

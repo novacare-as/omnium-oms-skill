@@ -35,7 +35,7 @@ The order status defines the current state of the order and should also match a 
 
 **Complete model**
 
-The full order model definition can be found in [swagger](https://api.omnium.no/documentation/index.html#/model-OmniumOrder).
+The full order model definition can be found in [swagger](../../api/schemas/OmniumOrder.md).
 
 ## OrderForm and LineItems(Order Lines)
 
@@ -605,7 +605,7 @@ In order to meet multiple demands and be as flexible as Omnium is, Omnium’s or
 }
 ```
 
-[Relevant swagger documentation](https://api.omnium.no/documentation/index.html#/Orders/post_api_Orders)
+[Relevant swagger documentation](../../api/endpoints/orders/update.md#post-apiorders)
 
 ## Fetching orders
 
@@ -809,7 +809,7 @@ There are multiple ways an order could be update, and multipe reasons to update 
 
 An order update often involves a status update which should trigger a workflow in Omnium. A workflow contains workflow steps which triggeres actions configured for the current status. Examples of this could be to capture payment, send email/sms, book shipping, or reduce inventory. Workflows are an essencial part of how Omnium works. [More information](order-config.md#order-statuses)
 
-There are endpoints specifically created for the purpose of updating order status and the workflow connected to the status: [More information](https://api.omnium.no/documentation/index.html#/Orders%20%7C%20Workflow)
+There are endpoints specifically created for the purpose of updating order status and the workflow connected to the status: [More information](../../api/endpoints/orders/workflow.md)
 
 Order/order-config#workflow-steps
 
@@ -942,7 +942,7 @@ The orders contain a list of errors in the property _Errors_. This is a list of 
 
 ## Validate Order
 
-Webhook validation for orders can be enabled from order settings in configuration. The validator will be run on all updates to the order from the UI. It’s possible to add custom validation using the webhook validator. The webhook validator will post the [order](https://api.omnium.no/documentation/index.html#/model-OmniumOrder) to a provided endpoint, and accept the validated order as response.
+Webhook validation for orders can be enabled from order settings in configuration. The validator will be run on all updates to the order from the UI. It’s possible to add custom validation using the webhook validator. The webhook validator will post the [order](../../api/schemas/OmniumOrder.md) to a provided endpoint, and accept the validated order as response.
 
 Add the webhook validator to Connectors in settings:
 

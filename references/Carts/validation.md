@@ -14,7 +14,7 @@ Validators are executed automatically when:
 *   The cart is opened in the Omnium UI
 *   The cart is modified via the API
 
-Validation can also be triggered manually via the [Cart Validate endpoint](https://api.omnium.no/documentation/index.html#/Carts/CartValidate), and can be configured to only run manually by enabling the `IsCartValidatedManually` setting in [Cart Configuration](cart-config.md).
+Validation can also be triggered manually via the [Cart Validate endpoint](../../api/endpoints/carts/checkout.md#post-apicartcartidvalidate), and can be configured to only run manually by enabling the `IsCartValidatedManually` setting in [Cart Configuration](cart-config.md).
 
 Each validator returns a `ValidationResult` that can contain:
 

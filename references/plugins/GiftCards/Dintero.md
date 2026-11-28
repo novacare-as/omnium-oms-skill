@@ -145,7 +145,7 @@ Each card gets its own unique card id, so an order containing several gift cards
 
 Add the gift card product to a cart the same way as any other product. To let the customer choose the amount, add the order line with the gift card SKU and the selected price:
 
-**API endpoint:** `POST /api/Cart/{cartId}/OrderLines` → [Documentation](https://apitest.omnium.no/documentation/index.html#/Carts%20%7C%20Add/CartAddOrderLineToCart)
+**API endpoint:** `POST /api/Cart/{cartId}/OrderLines` → [Documentation](../../../api/endpoints/carts/add.md#put-apicartcartidorderlines)
 
 Optional order line properties controlling delivery of the card:
 
@@ -163,7 +163,7 @@ If the order contains only gift cards, the shipment added to the cart should be 
 
 ## Checking a balance
 
-**API endpoint:** `GET /api/GiftCard/{code}` → [Documentation](https://apitest.omnium.no/documentation/index.html#/Orders%20%7C%20Gift%20Cards/GiftCardGet)
+**API endpoint:** `GET /api/GiftCard/{code}` → [Documentation](../../../api/endpoints/orders/gift-cards.md#get-apigiftcardcode)
 
 | Parameter | Description |
 | --- | --- |

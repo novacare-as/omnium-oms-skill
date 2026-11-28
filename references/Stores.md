@@ -44,7 +44,7 @@ There are multiple ways to create a store in Omnium:
 
 ## The Store Model
 
-For more details on store properties and the model see the [Store model documentation](https://api.omnium.no/documentation/index.html#/model-OmniumStore).
+For more details on store properties and the model see the [Store model documentation](../api/schemas/OmniumStore.md).
 
 ### Warehouses (stock locations)
 

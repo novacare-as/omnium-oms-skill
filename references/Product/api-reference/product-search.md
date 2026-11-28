@@ -41,7 +41,7 @@ When retrieving products from Omnium, especially for e-commerce, consider the fo
 
 Search products using the `SearchProducts` endpoint:
 
-[SearchProducts documentation](https://api.omnium.no/documentation/index.html#/Products/post_api_Products_SearchProducts)
+[SearchProducts documentation](../../../api/endpoints/products/search.md#post-apiproductssearchproducts)
 
 ```json
 {
