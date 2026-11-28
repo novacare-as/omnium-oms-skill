@@ -7,23 +7,27 @@
  * description, grouped by topic. The routing table in SKILL.md, between its
  * marker comments, is regenerated to point at those sections.
  *
+ * Links to Swagger UI (https://api.omnium.no/documentation/index.html#/...)
+ * are rewritten to the matching file under api/, which sync-api.ts generates
+ * from the same OpenAPI spec. Links that can't be placed keep their URL.
+ *
  * Output is deterministic (no timestamps), so a run against unchanged docs
  * produces no git diff.
  *
- * Usage: npm run sync:docs [-- --out references --skill SKILL.md --workers 8]
+ * Usage: npm run sync:docs [-- --out references --api api --skill SKILL.md --workers 8]
  */
 
 import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
-import { dirname, join, posix, resolve } from "node:path";
+import { dirname, join, posix, relative, resolve, sep } from "node:path";
 import { parseArgs } from "node:util";
 import * as cheerio from "cheerio";
 import TurndownService from "turndown";
 import { gfm } from "turndown-plugin-gfm";
 import { anchor, replaceBetweenMarkers } from "./markers.ts";
+import { createSwaggerResolver, fetchSpec, USER_AGENT } from "./openapi.ts";
 
 const BASE_URL = "https://docs.omnium.no";
 const SITEMAP_URL = `${BASE_URL}/sitemap.xml`;
-const USER_AGENT = "omnium-oms-skill-sync (+https://github.com/novacare-as/omnium-oms-skill)";
 
 // Topics come from the site itself: every top-level section (/docs/Order,
 // /docs/Inventory, ...) becomes a topic, named after its landing page's title
@@ -136,21 +140,40 @@ function createTurndown(): TurndownService {
 
 const turndown = createTurndown();
 
-function rewriteHref(page: Page, href: string, knownPaths: Set<string>): string {
+interface LinkContext {
+  knownPaths: Set<string>;
+  /** Maps a Swagger UI link to a file under api/ (relative to api/, with anchor), or null. */
+  resolveSwagger: (url: URL) => string | null;
+  /** Path from the references/ folder to the api/ folder, with forward slashes. */
+  apiFromOut: string;
+  swaggerLinks: { rewritten: number; kept: Set<string> };
+}
+
+function rewriteHref(page: Page, href: string, links: LinkContext): string {
   let absolute: URL;
   try {
     absolute = new URL(href, page.url);
   } catch {
     return href;
   }
-  if (absolute.host !== new URL(BASE_URL).host) return href;
+  if (absolute.host !== new URL(BASE_URL).host) {
+    const apiTarget = links.resolveSwagger(absolute);
+    if (apiTarget === null) {
+      if (absolute.hash && absolute.pathname.startsWith("/documentation")) links.swaggerLinks.kept.add(absolute.href);
+      return href;
+    }
+    links.swaggerLinks.rewritten++;
+    const [file, hash] = apiTarget.split("#");
+    const rel = posix.relative(posix.dirname(pageFile(page.path)), posix.join(links.apiFromOut, file));
+    return hash ? `${rel}#${hash}` : rel;
+  }
   const target = docPath(absolute.href);
-  if (target === null || !knownPaths.has(target)) return absolute.href;
+  if (target === null || !links.knownPaths.has(target)) return absolute.href;
   const rel = posix.relative(posix.dirname(pageFile(page.path)), pageFile(target));
   return rel + absolute.hash;
 }
 
-function parsePage(page: Page, html: string, knownPaths: Set<string>): void {
+function parsePage(page: Page, html: string, links: LinkContext): void {
   const $ = cheerio.load(html);
   const article = $("article").first();
   if (!article.length) throw new Error(`no <article> on ${page.url}`);
@@ -171,7 +194,7 @@ function parsePage(page: Page, html: string, knownPaths: Set<string>): void {
     $(a).replaceWith($(a).contents());
   });
   prose.find("a[href]").each((_, a) => {
-    $(a).attr("href", rewriteHref(page, $(a).attr("href")!, knownPaths));
+    $(a).attr("href", rewriteHref(page, $(a).attr("href")!, links));
   });
   prose.find("a[href]:has(div)").each((_, a) => {
     const card = $(a);
@@ -302,6 +325,7 @@ async function main(): Promise<number> {
   const { values } = parseArgs({
     options: {
       out: { type: "string", default: join(import.meta.dirname, "..", "references") },
+      api: { type: "string", default: join(import.meta.dirname, "..", "api") },
       skill: { type: "string", default: join(import.meta.dirname, "..", "SKILL.md") },
       workers: { type: "string", default: "8" },
     },
@@ -315,7 +339,12 @@ async function main(): Promise<number> {
     console.error(`Sitemap returned only ${paths.length} pages; refusing to overwrite.`);
     return 1;
   }
-  const known = new Set(paths);
+  const links: LinkContext = {
+    knownPaths: new Set(paths),
+    resolveSwagger: createSwaggerResolver(await fetchSpec()),
+    apiFromOut: relative(out, resolve(values.api)).split(sep).join("/"),
+    swaggerLinks: { rewritten: 0, kept: new Set() },
+  };
   let pages: Page[] = paths.map((path) => ({
     path,
     url: `${BASE_URL}/docs/${encodeURI(path)}`.replace(/\/$/, ""),
@@ -325,7 +354,7 @@ async function main(): Promise<number> {
   }));
 
   const results = await mapPool(pages, Number(values.workers), async (page) => {
-    parsePage(page, await fetchText(page.url), known);
+    parsePage(page, await fetchText(page.url), links);
   });
   const failures = pages.flatMap((page, i) => {
     const r = results[i];
@@ -354,6 +383,9 @@ async function main(): Promise<number> {
   await writeFile(skillPath, replaceBetweenMarkers(skill, ROUTING_MARKERS, renderRoutingTable(topics), "SKILL.md"), "utf-8");
 
   console.log(`Wrote ${pages.length} pages and ${INDEX_FILE} (${topics.length} topics) to ${out}`);
+  const kept = [...links.swaggerLinks.kept].sort();
+  console.log(`Pointed ${links.swaggerLinks.rewritten} Swagger links at api/; kept ${kept.length} that are not in the spec:`);
+  for (const url of kept) console.log(`  ${url}`);
   return 0;
 }
 
