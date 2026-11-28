@@ -18,10 +18,19 @@ import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, join, posix, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { anchor, replaceBetweenMarkers } from "./markers.ts";
-
-const SPEC_URL = "https://api.omnium.no/docs/oms/docs.json";
-const SWAGGER_URL = "https://api.omnium.no/documentation";
-const USER_AGENT = "omnium-oms-skill-sync (+https://github.com/novacare-as/omnium-oms-skill)";
+import {
+  type Content,
+  endpointHeading,
+  fetchSpec,
+  METHODS,
+  type Operation,
+  type Schema,
+  schemaFile,
+  type Spec,
+  SWAGGER_URL,
+  tagFile,
+  UNTAGGED,
+} from "./openapi.ts";
 
 // Documented once in api/_INDEX.md under "Standard error responses", so they are
 // left out of each endpoint.
@@ -44,62 +53,6 @@ const SKILL_MARKERS = {
   end: "<!-- END generated API routing table -->",
 };
 
-// --- OpenAPI types (only the parts the spec uses) ---------------------------
-
-interface Schema {
-  $ref?: string;
-  type?: string;
-  format?: string;
-  description?: string;
-  nullable?: boolean;
-  deprecated?: boolean;
-  readOnly?: boolean;
-  maxLength?: number;
-  minLength?: number;
-  enum?: (string | number)[];
-  items?: Schema;
-  properties?: Record<string, Schema>;
-  additionalProperties?: Schema | boolean;
-  required?: string[];
-  allOf?: Schema[];
-  oneOf?: Schema[];
-  anyOf?: Schema[];
-  example?: unknown;
-}
-
-interface Parameter {
-  name: string;
-  in: string;
-  description?: string;
-  required?: boolean;
-  schema?: Schema;
-}
-
-interface Content {
-  [mediaType: string]: { schema?: Schema };
-}
-
-interface Operation {
-  tags?: string[];
-  summary?: string;
-  description?: string;
-  operationId?: string;
-  deprecated?: boolean;
-  "x-preview"?: boolean;
-  parameters?: Parameter[];
-  requestBody?: { description?: string; required?: boolean; content?: Content };
-  responses?: Record<string, { description?: string; content?: Content }>;
-}
-
-interface Spec {
-  info: { title: string; version: string };
-  paths: Record<string, Record<string, Operation>>;
-  components: { schemas: Record<string, Schema> };
-  tags?: { name: string; description?: string }[];
-}
-
-const METHODS = ["get", "post", "put", "patch", "delete"];
-
 interface Endpoint {
   method: string;
   path: string;
@@ -115,22 +68,6 @@ interface Tag {
 }
 
 // --- Helpers ------------------------------------------------------------------
-
-function slug(text: string): string {
-  return text
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
-}
-
-function tagFile(tag: string): { area: string; file: string } {
-  const [area, ...rest] = tag.split("|").map((s) => s.trim());
-  return { area, file: rest.length ? `endpoints/${slug(area)}/${slug(rest.join(" "))}.md` : `endpoints/${slug(area)}.md` };
-}
-
-function schemaFile(name: string): string {
-  return `schemas/${name}.md`;
-}
 
 function refName(ref: string): string {
   return ref.slice(ref.lastIndexOf("/") + 1);
@@ -193,7 +130,7 @@ function referencedSchemas(op: Operation): Set<string> {
 // --- Rendering ----------------------------------------------------------------
 
 function renderEndpoint({ method, path, op }: Endpoint, fromFile: string): string[] {
-  const lines = [`## \`${method.toUpperCase()} ${path}\``, ""];
+  const lines = [`## ${endpointHeading(method, path)}`, ""];
   if (op.summary) lines.push(`**${inline(op.summary)}**`, "");
   const flags = [
     op.operationId ? `Operation ID: \`${op.operationId}\`` : "",
@@ -363,19 +300,6 @@ function renderSkillTable(tags: Tag[]): string {
 
 // --- Main ---------------------------------------------------------------------
 
-async function fetchSpec(): Promise<Spec> {
-  for (let attempt = 0; ; attempt++) {
-    try {
-      const resp = await fetch(SPEC_URL, { headers: { "User-Agent": USER_AGENT }, signal: AbortSignal.timeout(60_000) });
-      if (!resp.ok) throw new Error(`${resp.status} for ${SPEC_URL}`);
-      return (await resp.json()) as Spec;
-    } catch (err) {
-      if (attempt === 3) throw err;
-      await new Promise((r) => setTimeout(r, 1000 * 2 ** attempt));
-    }
-  }
-}
-
 async function write(path: string, content: string): Promise<void> {
   await mkdir(dirname(path), { recursive: true });
   await writeFile(path, content, "utf-8");
@@ -417,7 +341,7 @@ async function main(): Promise<number> {
     for (const method of METHODS) {
       const op = item[method];
       if (!op) continue;
-      for (const name of op.tags?.length ? op.tags : ["Other"]) tagFor(name).endpoints.push({ method, path, op });
+      for (const name of op.tags?.length ? op.tags : [UNTAGGED]) tagFor(name).endpoints.push({ method, path, op });
     }
   }
   const usedTags = [...tags.values()].filter((t) => t.endpoints.length);

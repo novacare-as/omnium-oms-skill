@@ -1,14 +1,16 @@
 ---
 name: omnium-oms
 description: >
-  Complete reference for the Omnium OMS (Order Management System) platform — API endpoints, data models, 
-  integration patterns, and domain knowledge. Use this skill whenever the user asks about Omnium OMS, 
-  including order management, cart/checkout flows, customer management (B2C and B2B), product catalog, 
-  inventory, pricing/promotions, purchase orders, stores/markets, notifications, analytics, or any 
-  Omnium API endpoint. Also trigger when the user mentions Omnium-specific concepts like workflow steps, 
-  order lifecycle, click & collect, delta queries, scroll search, or the Omnium GUI. Even if the user 
-  only says "Omnium" or "OMS" in passing, consult this skill — it covers both the REST API and the 
-  conceptual documentation at docs.omnium.no.
+  Reference for Omnium OMS, the cloud order management and unified-commerce platform: the full REST API
+  (endpoints, parameters, schemas) and all of docs.omnium.no, refreshed daily. Use it whenever the user
+  mentions Omnium or works with Omnium orders, workflows and workflow steps, returns, click & collect, carts
+  and checkout, B2C/B2B customers and customer clubs, products and assortments, prices, price lists and
+  promotions, vouchers and gift cards, inventory and ATP, stores and markets, purchase orders, suppliers,
+  invoices, ledger and accounting, subscriptions, projects, POS, notifications, or connectors such as
+  Klarna, Adyen, Vipps, Stripe, Bring, PostNord, nShift, Sitoo, Voyado, Shopify and Tripletex. Also use it
+  for Omnium integration work: API users and tokens, search and scroll, delta sync, events, webhooks,
+  queues, rate limits and 429s, Dev/Test/Prod, and errors from api.omnium.no, even if Omnium is only
+  mentioned in passing. If the user says only "OMS", use it when the context points to Omnium.
 ---
 
 # Omnium OMS Skill
@@ -37,7 +39,8 @@ Conceptual documentation from docs.omnium.no — how things work, best practices
 Read these when the user asks "how does X work" or "what's the best way to do Y".
 `references/` mirrors the site: https://docs.omnium.no/docs/Order/order-click-and-collect is
 `references/Order/order-click-and-collect.md`. It is refreshed daily from the live site, and each page names
-its source URL. `references/_INDEX.md` lists every page with a one-line description, grouped by topic. It is
+its source URL. Links to API operations and models in these pages point to the matching file under `api/`.
+`references/_INDEX.md` lists every page with a one-line description, grouped by topic. It is
 large, so search it for keywords or read only the topic section you need instead of reading the whole file.
 
 ### Layer 3: API reference (api/)
