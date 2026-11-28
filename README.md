@@ -66,4 +66,4 @@ Add this skill to your Claude Code setup by placing it in your skills directory 
 | **Search**        | `POST /api/{resource}/Search` (max 10,000 results)                       |
 | **Scroll**        | `POST /api/{resource}/Scroll` (for large datasets)                       |
 | **Bulk ops**      | `AddMany`, `PatchMany`, `UpdateMany` (100–1000 items per batch)          |
-| **Delta queries** | `GET /api/{resource}/GetAll?changedSince=...`                            |
+| **Delta queries** | Search with `modifiedFrom` (orders, products, customers), `lastModified` (prices, inventory) or `changedSince` (carts) |

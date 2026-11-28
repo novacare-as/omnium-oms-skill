@@ -134,7 +134,11 @@ Set `keepExistingCustomProperties: true` to merge (default), `false` to replace.
 
 **Bulk operations**: Most resources support `AddMany`, `PatchMany`, `UpdateMany` — max 100-1000 items per batch.
 
-**Delta queries**: `GET /api/{resource}/GetAll?changedSince=2025-01-01T00:00:00Z` — fetch only changed items.
+**Delta queries**: use the resource's Search endpoint with a timestamp in the body, so only changed items come back.
+The field depends on the resource: `modifiedFrom` (optionally `modifiedTo`) for orders, products, customers, stores,
+suppliers and promotions; `lastModified` for prices and inventory; `changedSince` for carts.
+Example: `POST /api/Orders/Search` with `{ "modifiedFrom": "2025-01-01T00:00:00Z", "take": 100, "page": 0 }`.
+The endpoint per resource is in `api/_INDEX.md` under "Delta queries"; background in `references/Integrations/delta.md`.
 
 **HTTP status codes**: 200 OK, 201 Created, 204 No Content, 400 Bad Request, 401 Unauthorized (token expired), 
 404 Not Found, 409 Conflict (duplicate ID), 429 Rate Limited (check Retry-After header), 500 Server Error.

@@ -84,9 +84,31 @@ Body: { only the fields you want to change }
 - `PUT /api/{Resource}/UpdateMany` — batch full update
 
 ### Delta queries
+To fetch only what changed since the last sync, send the resource's search request with a timestamp in the body.
+The field name depends on the resource:
+
+| Resource | Search endpoint | Timestamp field |
+|----------|-----------------|-----------------|
+| Orders | `POST /api/Orders/Search` | `modifiedFrom`, `modifiedTo` |
+| Products | `POST /api/Products/SearchProducts` | `modifiedFrom`, `modifiedTo` |
+| Private customers | `POST /api/PrivateCustomers/Search` | `modifiedFrom`, `modifiedTo` |
+| Business customers | `POST /api/BusinessCustomers/Search` | `modifiedFrom`, `modifiedTo` |
+| Stores | `POST /api/Stores/SearchStores` | `modifiedFrom`, `modifiedTo` |
+| Suppliers | `POST /api/Suppliers/Search` | `modifiedFrom`, `modifiedTo` |
+| Promotions | `POST /api/Promotions/Search` | `modifiedFrom`, `modifiedTo` |
+| Prices | `POST /api/Prices/Search` | `lastModified` |
+| Inventory | `POST /api/Inventory/Search` | `lastModified` |
+| Carts | `POST /api/Cart/Search` | `changedSince` |
+
 ```
-GET /api/{Resource}/GetAll?changedSince=2025-01-01T00:00:00Z&page=1&pageSize=100
+POST /api/Orders/Search
+Body: { "modifiedFrom": "2025-01-01T00:00:00Z", "take": 100, "page": 0 }
 ```
+Store the time of the last successful sync and use it as the next `modifiedFrom`. If more than 10,000 items
+changed, use the resource's Scroll endpoint with the same filter instead of paging. A few paged GET list endpoints
+(`GET /api/Orders/GetOrders`, `GET /api/PrivateCustomers/GetAll`, `GET /api/BusinessCustomers/GetAll`) also take a
+`changedSince` query parameter, but the search endpoints above are what Omnium documents for delta sync.
+See [`../references/Integrations/delta.md`](../references/Integrations/delta.md).
 
 ### Standard error responses
 All endpoints may return these (not repeated per endpoint):
