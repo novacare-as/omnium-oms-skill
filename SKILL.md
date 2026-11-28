@@ -48,6 +48,10 @@ Structured API specification — endpoints, parameters, request/response schemas
 Generated from the OpenAPI spec and refreshed daily. Start with `api/_INDEX.md` for conventions and the endpoint file list.
 Read these when the user asks about specific endpoints, request formats, or data models.
 
+When the two layers disagree on a route, parameter, field name or type, trust `api/`: it is generated from the
+OpenAPI spec the API itself publishes. Pages in `references/` (including the `api-reference.md` pages) are
+written by hand and can lag behind. Use `references/` for how things work and why, and `api/` for the exact call.
+
 ## Routing table
 
 Use this table to determine which file(s) to read based on the user's question.
@@ -126,13 +130,17 @@ Some questions need both conceptual context and API details. For example:
 
 These patterns apply across all domains — no need to look them up each time.
 
-**Search**: `POST /api/{resource}/Search` with JSON body containing `take`, `page`, `sortOrder`, and filters.
-Max result window: `take × page ≤ 10,000`. Disable facets with `disableFacets: true` for backend integrations.
+**Search**: `POST /api/{resource}/Search` with JSON body containing `take`, `page`, `sortOrder`, and filters
+(products use `POST /api/Products/SearchProducts`, stores `POST /api/Stores/SearchStores`).
+Max result window: `take × page ≤ 10,000`; for product search it must stay below 20,000.
+Disable facets for backend integrations with `disableFacets: true` (`isFacetsDisabled: true` for products).
 
 **Scroll**: `POST /api/{resource}/Scroll` → returns `scrollId` → `GET /api/{resource}/Scroll/{scrollId}` until empty.
 Use for datasets > 10,000 items.
 
-**Patch**: `PATCH /api/{resource}/{id}/Patch{Resource}` — partial update, only supplied fields change.
+**Patch**: partial update, only supplied fields change. The route differs per resource, for example
+`PATCH /api/Orders/{orderId}/PatchOrder`, `PATCH /api/Products/{productId}`, `PATCH /api/PrivateCustomers/PatchPrivateCustomer`
+and `PATCH /api/Inventory`, so look up the exact route in `api/` before using it.
 Set `keepExistingCustomProperties: true` to merge (default), `false` to replace.
 
 **Bulk operations**: Most resources support `AddMany`, `PatchMany`, `UpdateMany` — max 100-1000 items per batch.

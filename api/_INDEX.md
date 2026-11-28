@@ -59,7 +59,7 @@ Body: { "take": 20, "page": 0, "sortOrder": "CreatedDescending", ...filters }
 Response: { "result": [...], "totalHits": N, "facets": [...], "scrollId": null }
 ```
 - `take`: max 100 per page
-- `page`: 0-based. Max offset: take × page ≤ 10,000
+- `page`: 0-based. Max offset: take × page ≤ 10,000 (product search: below 20,000)
 - Disable facets with `disableFacets: true` (or `isFacetsDisabled: true` for products)
 
 ### Scroll pattern (large datasets)
@@ -70,10 +70,17 @@ GET  /api/{Resource}/Scroll/{scrollId}  →  next batch
 Keep calling until `result` is empty.
 
 ### Patch pattern (partial updates)
+Send only the fields you want to change. There is no single route pattern; it differs per resource:
 ```
-PATCH /api/{Resource}/{id}/Patch{Resource}
-Body: { only the fields you want to change }
+PATCH /api/Orders/{orderId}/PatchOrder
+PATCH /api/Cart/{cartId}/PatchCart
+PATCH /api/Products/{productId}
+PATCH /api/PrivateCustomers/PatchPrivateCustomer
+PATCH /api/BusinessCustomers/PatchBusinessCustomer
+PATCH /api/Stores/PatchStore
+PATCH /api/Inventory
 ```
+Look up the exact route and body schema in the resource's endpoint file.
 - `keepExistingCustomProperties`: true (default) = merge, false = replace all
 - `keepExistingListItems`: true (default) = merge tags/externalIds, false = replace
 - `propertiesRemovalConditions`: remove specific properties before applying patch
