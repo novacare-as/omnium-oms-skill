@@ -259,7 +259,7 @@ An example where this would be the case would be if you have customer specific p
 #### Expected Response
 
 The external price service should return an
-[OmniumExternalPriceResponse](https://apitest.omnium.no/documentation/index.html#/model-OmniumExternalPriceResponse)
+[OmniumExternalPriceResponse](../api/schemas/OmniumExternalPriceResponse.md)
 
 ⚠️ **Important:** The external price service must be optimized for speed. A slow response will degrade performance for both product search and cart operations in Omnium.
 

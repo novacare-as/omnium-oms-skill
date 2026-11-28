@@ -48,7 +48,7 @@ The system supports eight promotion types:
 
 For detailed API documentation, including request/response schemas and examples:
 
-*   [Promotions API Swagger Documentation](https://apitest.omnium.no/documentation/index.html#/Promotions) - Interactive API explorer
+*   [Promotions API Swagger Documentation](../../api/endpoints/promotions.md) - Interactive API explorer
 *   [MultiBuy & Mix and Match API Reference](https://docs.omnium.no/docs/Prices/multibuyApiReference) - Comprehensive guide for MultiBuy promotions
 *   [Kit Promotions API Reference](https://docs.omnium.no/docs/Prices/kitPromotionApiReference) - Complete guide for bundle/kit promotions
 *   [Conditional Pricing API Reference](https://docs.omnium.no/docs/Prices/conditionalPricingApiReference) - Control when promotional prices are displayed based on cart conditions

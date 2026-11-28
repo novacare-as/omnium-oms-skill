@@ -171,7 +171,7 @@ See [Automatic User Management with SCIM 2.0](scim.md) for setup instructions.
 
 All users, roles, and permissions can also be managed via the Omnium API. This allows full programmatic control and can be used to integrate with external IAM or HR systems for automated user and role management.
 
-**API documentation:** [https://apitest.omnium.no/documentation/index.html#/Users](https://apitest.omnium.no/documentation/index.html#/Users)
+**API documentation:** [https://apitest.omnium.no/documentation/index.html#/Users](../../api/endpoints/users.md)
 
 You can:
 

@@ -8,10 +8,10 @@ Source: https://docs.omnium.no/docs/Integrations/delta
 
 The following API endpoints in Omnium support delta queries. Use these to retrieve the changed data:
 
-*   **[Search Orders](https://api.omnium.no/documentation/index.html#/Orders/OrdersSearchOrders)**
-*   **[Search Products](https://api.omnium.no/documentation/index.html#/Products/ProductsSearchProducts)**
-*   **[Search Private Customers](https://api.omnium.no/documentation/index.html#/Customers%20%7C%20B2C/PrivateCustomersSearch)**
-*   **[Search Business Customers](https://api.omnium.no/documentation/index.html#/Customers%20%7C%20B2B/BusinessCustomersSearch)**
+*   **[Search Orders](../../api/endpoints/orders/search.md#post-apiorderssearch)**
+*   **[Search Products](../../api/endpoints/products/search.md#post-apiproductssearchproducts)**
+*   **[Search Private Customers](../../api/endpoints/customers/b2c.md#post-apiprivatecustomerssearch)**
+*   **[Search Business Customers](../../api/endpoints/customers/b2b.md#post-apibusinesscustomerssearch)**
 
 * * *
 

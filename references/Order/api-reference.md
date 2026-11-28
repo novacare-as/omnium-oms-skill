@@ -14,7 +14,7 @@ All Order API endpoints are available at:
 https://<tenantId>.api.omnium.no/api/Orders
 ```
 
-Full Swagger reference: [Omnium Orders API Documentation](https://api.omnium.no/documentation/index.html#/Orders)
+Full Swagger reference: [Omnium Orders API Documentation](../../api/_INDEX.md#orders)
 
 * * *
 

@@ -45,7 +45,7 @@ Every customer — B2C and B2B — has the following:
 | `isInactive` | Soft-delete flag |
 | `isGlobal` | Whether the customer is visible across all stores |
 
-For the full model definition, see the Swagger documentation: [Private Customer model](https://api.omnium.no/documentation/index.html#/model-OmniumPrivateCustomer) and [Business Customer model](https://api.omnium.no/documentation/index.html#/model-OmniumBusinessCustomer).
+For the full model definition, see the Swagger documentation: [Private Customer model](../../api/schemas/OmniumPrivateCustomer.md) and [Business Customer model](../../api/schemas/OmniumBusinessCustomer.md).
 
 ### Private Customer (B2C) Fields
 

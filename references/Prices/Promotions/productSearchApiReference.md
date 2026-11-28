@@ -1160,7 +1160,7 @@ The `prices updated` count indicates how many product prices were generated.
 ## Additional Resources
 
 *   **Promotion Types Overview**: See the [Promotions Overview](https://docs.omnium.no/docs/Prices/Promotions/index) for a summary of all promotion types
-*   **Swagger**: [Promotions API Swagger Documentation](https://apitest.omnium.no/documentation/index.html#/Promotions) — interactive API explorer
+*   **Swagger**: [Promotions API Swagger Documentation](../../../api/endpoints/promotions.md) — interactive API explorer
 *   **Category/Brand Filters**: For simpler promotions using predefined categories/brands, see [MultiBuy API Reference](multibuyApiReference.md)
 *   **Date Formats**: Use ISO 8601 format (e.g., `2026-01-01T00:00:00Z`)
 

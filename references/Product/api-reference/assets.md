@@ -6,7 +6,7 @@ Source: https://docs.omnium.no/docs/Product/api-reference/assets
 
 ## Media File Model
 
-Details on the media file model can be found [here](https://api.omnium.no/documentation/index.html#/model-OmniumAsset).
+Details on the media file model can be found [here](../../../api/schemas/OmniumAsset.md).
 
 ## Uploading Assets
 

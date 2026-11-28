@@ -16,7 +16,7 @@ A project in Omnium is used to handle all activities that are completed over a p
 ## Project Model
 
 See the full project model definition:
-[Omnium Project Model](https://api.omnium.no/documentation/index.html#/model-OmniumProject)
+[Omnium Project Model](../../api/schemas/OmniumProject.md)
 
 * * *
 
@@ -114,7 +114,7 @@ Products can also be included in the standard `PUT /api/Projects` and `PATCH /ap
 
 Use the `SearchProjects` endpoint to find projects:
 
-[Search Projects API](https://api.omnium.no/documentation/index.html#/Projects/ProjectsSearch)
+[Search Projects API](../../api/endpoints/projects.md#post-apiprojectssearch)
 
 ### Example Request
 
@@ -167,4 +167,4 @@ This example sorts projects by creation date in descending order.
 ## Project Types
 
 See the full project type model definition:
-[Omnium Project Type Model](https://api.omnium.no/documentation/index.html#/model-OmniumProjectType)
+[Omnium Project Type Model](../../api/schemas/OmniumProjectType.md)

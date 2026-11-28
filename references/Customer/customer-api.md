@@ -16,7 +16,7 @@ Omnium allows you to manage customer data for both private and business customer
 
 Omnium provides models for both **private** and **business** customers:
 
-*   **Private Customers:** [Omnium Private Customer Model](https://api.omnium.no/documentation/index.html#/model-OmniumPrivateCustomer)
-*   **Business Customers:** [Omnium Business Customer Model](https://api.omnium.no/documentation/index.html#/model-OmniumBusinessCustomer)
+*   **Private Customers:** [Omnium Private Customer Model](../../api/schemas/OmniumPrivateCustomer.md)
+*   **Business Customers:** [Omnium Business Customer Model](../../api/schemas/OmniumBusinessCustomer.md)
 
 * * *

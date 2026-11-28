@@ -6,7 +6,7 @@ Source: https://docs.omnium.no/docs/Product/api-reference/product-alerts
 
 ## Product Alerts
 
-[Product Alerts Documentation](https://api.omnium.no/documentation/index.html#/Products%20%7C%20Alerts)
+[Product Alerts Documentation](../../../api/endpoints/products/alerts.md)
 
 ### About Product Alerts
 

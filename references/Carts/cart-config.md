@@ -216,7 +216,7 @@ Additionally, Omnium provides a `ValidateCart` endpoint that triggers the same v
 
 ### Endpoint
 
-[Omnium Cart Validate Endpoint](https://api.omnium.no/documentation/index.html#/Carts/CartValidate)
+[Omnium Cart Validate Endpoint](../../api/endpoints/carts/checkout.md#post-apicartcartidvalidate)
 
 ### Request — what your endpoint receives
 
