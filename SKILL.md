@@ -23,7 +23,7 @@ workflows handling payment, inventory, fulfillment, and notifications.
 
 - **API type**: RESTful JSON API with JWT Bearer authentication
 - **Base URLs**: `https://api.omnium.no` (prod), `https://apitest.omnium.no` (test)
-- **Auth**: `POST /api/token?clientId=...&clientSecret=...` → JWT token valid for 10 days
+- **Auth**: `POST /api/token?clientId=...&clientSecret=...&returnAsJson=true` → JWT token valid for 10 days
 - **Swagger**: `https://api.omnium.no/documentation` (also segmented by domain)
 - **Docs site**: https://docs.omnium.no
 
@@ -128,28 +128,43 @@ Some questions need both conceptual context and API details. For example:
 
 ## Common API patterns (quick reference)
 
-These patterns apply across all domains — no need to look them up each time.
+These patterns recur across domains, but route names and HTTP methods are not consistent between resources.
+The tables for each pattern are in `api/_INDEX.md` under "Common conventions"; take exact routes from there or from
+the endpoint file, never from the generic shapes below.
 
 **Search**: `POST /api/{resource}/Search` with JSON body containing `take`, `page`, `sortOrder`, and filters
 (products use `POST /api/Products/SearchProducts`, stores `POST /api/Stores/SearchStores`).
-Max result window: `take × page ≤ 10,000`; for product search it must stay below 20,000.
-Disable facets for backend integrations with `disableFacets: true` (`isFacetsDisabled: true` for products).
+`take` is at most 100 (1,000 for product search). Max result window: `take × page ≤ 10,000`; for product search
+it must stay below 20,000. Disable facets for backend integrations with `disableFacets: true`
+(`isFacetsDisabled: true` for products). Prices and inventory search do not page; see Scroll.
 
-**Scroll**: `POST /api/{resource}/Scroll` → returns `scrollId` → `GET /api/{resource}/Scroll/{scrollId}` until empty.
-Use for datasets > 10,000 items.
+**Scroll**: for every item matching a filter, or more than 10,000. A POST with the search filter starts the scroll and
+returns a `scrollId`; `GET /api/{resource}/Scroll/{id}` fetches the next batch. The starting route varies:
+`POST /api/Orders/Scroll`, but `POST /api/Cart/ScrollSearch`, `POST /api/Promotions/Search/Scroll`, and for prices
+and inventory the search itself returns the `scrollId`. Stores and suppliers have no scroll.
+Always use the latest `scrollId`, keep going until nothing comes back, and finish every scroll. A `scrollId` expires
+after 10 minutes of inactivity for orders and products, 5 minutes for carts and inventory.
 
 **Patch**: partial update, only supplied fields change. The route differs per resource, for example
 `PATCH /api/Orders/{orderId}/PatchOrder`, `PATCH /api/Products/{productId}`, `PATCH /api/PrivateCustomers/PatchPrivateCustomer`
 and `PATCH /api/Inventory`, so look up the exact route in `api/` before using it.
 Set `keepExistingCustomProperties: true` to merge (default), `false` to replace.
 
-**Bulk operations**: Most resources support `AddMany`, `PatchMany`, `UpdateMany` — max 100-1000 items per batch.
+**Bulk operations**: many resources have batch endpoints, but names and methods vary: `POST /api/Products/UpdateMany`
+and `POST /api/Orders/UpdateMany`, but `PUT /api/Inventory/UpdateMany`; `PUT /api/Prices/AddMany`;
+`PUT /api/PrivateCustomers/AddOrUpdateMany`. Up to 1000 items per request is recommended (not enforced for products
+and inventory); customer batch endpoints reject more than 100. Run at most 4 batch operations at a time.
 
 **Delta queries**: use the resource's Search endpoint with a timestamp in the body, so only changed items come back.
 The field depends on the resource: `modifiedFrom` (optionally `modifiedTo`) for orders, products, customers, stores,
 suppliers and promotions; `lastModified` for prices and inventory; `changedSince` for carts.
 Example: `POST /api/Orders/Search` with `{ "modifiedFrom": "2025-01-01T00:00:00Z", "take": 100, "page": 0 }`.
+Price search only works when the price index is enabled for the tenant.
 The endpoint per resource is in `api/_INDEX.md` under "Delta queries"; background in `references/Integrations/delta.md`.
 
+**Rate limits**: concurrent requests per API user: 20 in general, up to 150 for product and inventory reads, 4 for
+batch updates, and 40 for the tenant as a whole. On 429, wait the `Retry-After` seconds if present, otherwise back
+off exponentially with jitter, and lower parallelism. Details in `references/Environments/rate-limits.md`.
+
 **HTTP status codes**: 200 OK, 201 Created, 204 No Content, 400 Bad Request, 401 Unauthorized (token expired), 
-404 Not Found, 409 Conflict (duplicate ID), 429 Rate Limited (check Retry-After header), 500 Server Error.
+404 Not Found, 409 Conflict (duplicate ID), 429 Rate Limited, 500 Server Error.

@@ -61,9 +61,12 @@ Add this skill to your Claude Code setup by placing it in your skills directory 
 | **Endpoint**      | **Description**                                                          |
 |:------------------|:-------------------------------------------------------------------------|
 | **Base URLs**     | `https://api.omnium.no` (prod) / `https://apitest.omnium.no` (test)      |
-| **Auth**          | `POST /api/token?clientId=...&clientSecret=...` → JWT (valid 10 days)    |
+| **Auth**          | `POST /api/token?clientId=...&clientSecret=...&returnAsJson=true` → JWT (valid 10 days) |
 | **Swagger**       | `https://api.omnium.no/documentation`                                    |
-| **Search**        | `POST /api/{resource}/Search` (max 10,000 results)                       |
-| **Scroll**        | `POST /api/{resource}/Scroll` (for large datasets)                       |
-| **Bulk ops**      | `AddMany`, `PatchMany`, `UpdateMany` (100–1000 items per batch)          |
+| **Search**        | `POST /api/{resource}/Search`, paged with `take` × `page` ≤ 10,000 (products: `SearchProducts`, stores: `SearchStores`) |
+| **Scroll**        | For large datasets. The starting route varies per resource (`Scroll`, `ScrollSearch`, `Search/Scroll`); next batch with `GET /api/{resource}/Scroll/{id}` |
+| **Bulk ops**      | Names and HTTP methods vary per resource (`AddMany`, `UpdateMany`, `PatchMany`, `AddOrUpdateMany`); about 1000 items per request, 100 for customers |
 | **Delta queries** | Search with `modifiedFrom` (orders, products, customers), `lastModified` (prices, inventory) or `changedSince` (carts) |
+| **Rate limits**   | 20 concurrent requests per API user, 40 per tenant; on 429 respect `Retry-After` or back off |
+
+Exact routes for each resource are in the tables under "Common conventions" in [`api/_INDEX.md`](api/_INDEX.md).
