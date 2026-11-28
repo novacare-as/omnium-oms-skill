@@ -52,22 +52,50 @@ These apply to all endpoint files below — they are not repeated in each file.
 All request/response bodies use `Content-Type: application/json`.
 
 ### Search pattern
-Every major resource has a search endpoint:
+Most major resources have a paged search endpoint (products use `POST /api/Products/SearchProducts`,
+stores `POST /api/Stores/SearchStores`; prices and inventory search without paging, see the scroll table below):
 ```
 POST /api/{Resource}/Search
 Body: { "take": 20, "page": 0, "sortOrder": "CreatedDescending", ...filters }
 Response: { "result": [...], "totalHits": N, "facets": [...], "scrollId": null }
 ```
-- `take`: max 100 per page
+- `take`: max 100 per page (product search: up to 1,000)
 - `page`: 0-based. Max offset: take × page ≤ 10,000 (product search: below 20,000)
 - Disable facets with `disableFacets: true` (or `isFacetsDisabled: true` for products)
 
 ### Scroll pattern (large datasets)
-```
-POST /api/{Resource}/Scroll  →  { "result": [...], "scrollId": "abc" }
-GET  /api/{Resource}/Scroll/{scrollId}  →  next batch
-```
-Keep calling until `result` is empty.
+Use scroll when you need every item that matches a filter, or more than the 10,000 that paging can reach.
+The first call takes the same filter body as the resource's search and starts a scroll; the GET call fetches
+the next batch. There is no single route for the first call, so do not guess it:
+
+| Resource | Start the scroll | Next batch |
+|----------|------------------|------------|
+| Orders | `POST /api/Orders/Scroll` | `GET /api/Orders/Scroll/{id}` |
+| Products | `POST /api/Products/Scroll` | `GET /api/Products/Scroll/{id}` |
+| Private customers | `POST /api/PrivateCustomers/Scroll` | `GET /api/PrivateCustomers/Scroll/{id}` |
+| Business customers | `POST /api/BusinessCustomers/Scroll` | `GET /api/BusinessCustomers/Scroll/{id}` |
+| Purchase orders | `POST /api/PurchaseOrders/Scroll` | `GET /api/PurchaseOrders/Scroll/{id}` |
+| Gift cards | `POST /api/GiftCard/Scroll` | `GET /api/GiftCard/Scroll/{id}` |
+| Property options | `POST /api/PropertyOptions/Scroll` | `GET /api/PropertyOptions/Scroll/{id}` |
+| Carts | `POST /api/Cart/ScrollSearch` | `GET /api/Cart/Scroll/{id}` |
+| Vouchers | `POST /api/Vouchers/ScrollSearch` | `GET /api/Vouchers/Scroll/{id}` |
+| Ratings | `POST /api/Ratings/ScrollSearch` | `GET /api/Ratings/Scroll/{id}` |
+| Price list items | `POST /api/PriceListItems/ScrollSearch` | `GET /api/PriceListItems/Scroll/{id}` |
+| Product categories | `POST /api/ProductCategories/ScrollSearch` | `GET /api/ProductCategories/Scroll/{id}` |
+| Reorder suggestions | `POST /api/ReorderSuggestions/ScrollSearch` | `GET /api/ReorderSuggestions/Scroll/{id}` |
+| Promotions | `POST /api/Promotions/Search/Scroll` | `GET /api/Promotions/Scroll/{id}` |
+| Prices | `POST /api/Prices/Search` (no paging; returns a `scrollId` when more items match) | `GET /api/Prices/Scroll/{id}` |
+| Inventory | `POST /api/Inventory/Search` (no paging; returns a `scrollId` when more items match) | `GET /api/Inventory/Scroll/{id}` |
+
+Stores and suppliers have no scroll endpoint. Product query and purchase order query have their own
+(`/api/products/Query/Scroll`, `/api/PurchaseOrders/Query/Scroll`); see their endpoint files.
+
+- Always pass the `scrollId` from the latest response to the next call. It may or may not change between batches.
+- Keep calling until no items (and no further `scrollId`) come back, and always finish a scroll: open scrolls hold
+  resources on the server.
+- A `scrollId` expires after a period of inactivity: 10 minutes for orders and products, 5 minutes for carts and inventory.
+- Starting a scroll is rate limited harder than other calls. Do not start several scrolls in parallel; the GET calls are cheaper.
+- Background: [`../references/Integrations/scrolling.md`](../references/Integrations/scrolling.md).
 
 ### Patch pattern (partial updates)
 Send only the fields you want to change. There is no single route pattern; it differs per resource:
@@ -86,9 +114,27 @@ Look up the exact route and body schema in the resource's endpoint file.
 - `propertiesRemovalConditions`: remove specific properties before applying patch
 
 ### Bulk operations
-- `POST /api/{Resource}/AddMany` — batch create (100-1000 items)
-- `PATCH /api/{Resource}/PatchMany` — batch partial update
-- `PUT /api/{Resource}/UpdateMany` — batch full update
+Most resources that sync in volume have batch endpoints, but neither the names nor the HTTP methods are consistent,
+so look up the exact route in the endpoint file. The common ones:
+
+| Resource | Create | Full update / upsert | Partial update |
+|----------|--------|----------------------|----------------|
+| Orders | `POST /api/Orders/AddMany` | `POST /api/Orders/UpdateMany` | |
+| Products | `POST /api/Products/AddMany` | `POST /api/Products/UpdateMany` | `PATCH /api/Products/PatchMany` |
+| Inventory | `POST /api/Inventory/AddMany` | `PUT /api/Inventory/UpdateMany` | `PATCH /api/Inventory/PatchMany` |
+| Prices | `PUT /api/Prices/AddMany` | | |
+| Cost prices | `PUT /api/CostPrices/AddMany` | | |
+| Private customers | `POST /api/PrivateCustomers/AddMany` | `PUT /api/PrivateCustomers/AddOrUpdateMany` | `PATCH /api/PrivateCustomers/PatchManyPrivateCustomers` |
+| Business customers | | `PUT /api/BusinessCustomers/AddOrUpdateMany` | |
+| Stores | `POST /api/Stores/AddMany` | | |
+| Suppliers | | `PUT /api/Suppliers/UpdateMany` | `PATCH /api/Suppliers/PatchMany` |
+| Product categories | `POST /api/ProductCategories/AddMany` | | `PATCH /api/ProductCategories/PatchMany` |
+| Purchase orders | | `PUT /api/PurchaseOrders/UpdateMany` | |
+
+- Up to 1000 items per request is the recommended size. Product and inventory batch endpoints do not enforce it;
+  the customer batch endpoints reject more than 100 customers per call.
+- Run at most 4 batch operations at a time per API user, ideally one after another.
+- Items with no actual changes are skipped.
 
 ### Delta queries
 To fetch only what changed since the last sync, send the resource's search request with a timestamp in the body.
@@ -112,7 +158,10 @@ POST /api/Orders/Search
 Body: { "modifiedFrom": "2025-01-01T00:00:00Z", "take": 100, "page": 0 }
 ```
 Store the time of the last successful sync and use it as the next `modifiedFrom`. If more than 10,000 items
-changed, use the resource's Scroll endpoint with the same filter instead of paging. A few paged GET list endpoints
+changed, start a scroll with the same filter instead of paging (routes in the scroll table above). Prices and
+inventory do not page at all: their search returns a `scrollId` when more items match, so follow it with the GET
+scroll call. Price search only works when the price index is enabled for the tenant (ask Omnium support).
+A few paged GET list endpoints
 (`GET /api/Orders/GetOrders`, `GET /api/PrivateCustomers/GetAll`, `GET /api/BusinessCustomers/GetAll`) also take a
 `changedSince` query parameter, but the search endpoints above are what Omnium documents for delta sync.
 See [`../references/Integrations/delta.md`](../references/Integrations/delta.md).
@@ -126,8 +175,14 @@ All endpoints may return these (not repeated per endpoint):
 | 401 | Missing, expired, or invalid token |
 | 404 | Resource not found |
 | 409 | Conflict (duplicate ID on create) |
-| 429 | Rate limited — check `Retry-After` header |
+| 429 | Rate limited: wait the seconds in the `Retry-After` header, otherwise back off exponentially with jitter |
 | 500 | Server error |
+
+### Rate limits
+Limits are on concurrent requests per API user: 20 in general, up to 150 for product and inventory reads, and 4 for
+batch updates. On top of that the tenant as a whole is limited to 40 concurrent requests. A 429 usually means too
+much parallelism, so lower it rather than just retrying. Defaults can change; see
+[`../references/Environments/rate-limits.md`](../references/Environments/rate-limits.md).
 
 ### Roles
 Each domain has Read and Admin roles. Read = GET/Search. Admin = full CRUD.
