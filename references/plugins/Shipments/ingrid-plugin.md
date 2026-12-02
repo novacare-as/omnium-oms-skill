@@ -199,6 +199,35 @@ Shipment weight is calculated from the packages:
 
 * * *
 
+## NVIT customs data
+
+For shipments where both the sender and the recipient are in Norway, Omnium adds a `customs_declaration` to the booking, with one item per customs code (HS number) group. Ingrid forwards the data to Bring and PostNord as NVIT data. Return bookings are sent without NVIT data. Please tell if this is needed.
+
+Weights are sent in grams per piece, and `unit_value` is the value per piece excluding tax, in minor currency units (øre):
+
+```
+"customs_declaration": {
+  "general_customs_declaration": {
+    "currency": "NOK",
+    "items": [
+      {
+        "hs_tariff_number": "61091000",
+        "description": "T-shirts",
+        "quantity": 5,
+        "unit_gross_weight": 300,
+        "unit_net_weight": 250,
+        "country_of_origin": "NO",
+        "unit_value": 20000
+      }
+    ]
+  }
+}
+```
+
+`unit_net_weight`, `country_of_origin` and `unit_value` are left out when Omnium has no value for them. See [NVIT (Norwegian Goods in Transit)](../Shipments.md#nvit-norwegian-goods-in-transit) for when this data is built and what each value is derived from.
+
+* * *
+
 ## Supported features
 
 | Feature | Supported |
@@ -207,6 +236,7 @@ Shipment weight is calculated from the packages:
 | Outbound shipment booking | Yes |
 | Return shipment booking | Yes |
 | Multi-parcel shipments | Yes |
+| NVIT customs data | Yes |
 | Label download | Yes |
 | Direct printing | No |
 | Pickup point lookup | No |

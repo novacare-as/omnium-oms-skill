@@ -12,7 +12,7 @@ Omnium manages two distinct customer types: **private customers** (B2C) for indi
 | --- | --- | --- |
 | **Identity** | First name + last name | Company name |
 | **Contacts** | Single person | Multiple contact persons (up to 1,000) |
-| **Financial** | Bonus points (loyalty) | Credit management (balance, limit, per market) |
+| **Financial** | Bonus points (loyalty) | Credit management (balance, limit, per market or store) |
 | **Product access** | Shared catalog | Restricted assortment per customer |
 | **Discounts** | Coupons, customer club promotions | Price groups, discount groups |
 | **Procurement** | N/A | PunchOut data (domain, unit conversion list, property overrides) stored for an external OCI or cXML integration |
@@ -69,7 +69,7 @@ In addition to the common fields:
 | `name` | Company name |
 | `taxId` | VAT or registration number |
 | `contacts` | List of contact persons (up to 1,000), each with name, email, phone, roles, and address |
-| `businessCustomerCredit` | Credit management per market (balance, limit, remaining, denied status) |
+| `businessCustomerCredit` | Credit management per market or per store (balance, limit, remaining, denied status). See [B2B Credit Management](customer-management.md#b2b-credit-management) |
 | `discountGroups` | Assigned discount groups |
 | `priceGroups` | Assigned price groups |
 | `isAssortmentRestricted` | Whether the customer sees a restricted product catalog |
@@ -417,7 +417,7 @@ GET /api/businesscustomers/GetBusinessCustomerByContactEmail?email=emily@acme-in
 
 ## B2B Credit Management
 
-Business customers can have credit limits tracked per market:
+Business customers can have credit limits tracked per market, and per store:
 
 ```
 "businessCustomerCredit": [
@@ -436,11 +436,47 @@ Business customers can have credit limits tracked per market:
     "creditRemaining": 55000,
     "creditCurrency": "SEK",
     "isCreditDenied": false
+  },
+  {
+    "storeId": "store-bergen",
+    "creditBalance": 4000,
+    "creditLimit": 20000,
+    "creditRemaining": 16000,
+    "creditCurrency": "NOK",
+    "isCreditDenied": false
   }
 ]
 ```
 
-When `isCreditDenied` is `true`, the customer is blocked from placing orders on credit in that market.
+When `isCreditDenied` is `true`, the customer is blocked from placing orders on credit in that market, except in stores that have their own row (see [Credit per Store](customer-management.md#credit-per-store)).
+
+### Credit per Store
+
+A row with a `storeId` holds the customer's credit in that store. Use store rows when stores, for example franchise stores, give the same customer their own credit limit.
+
+Omnium takes the credit for a sale from the first of these that exists:
+
+1.  The row with the sale's store and currency
+2.  The row with the sale's market and currency, without a `storeId`
+3.  The customer's own credit fields: the top-level `creditLimit`, `creditRemaining` and `isCreditDenied` of the business customer
+
+A store row decides alone: a sale in that store uses the store row also when the market row denies credit. You can deny credit on the market and give credit in single stores. A market row falls back field by field to the customer's own credit fields.
+
+| Rule | Result |
+| --- | --- |
+| A store row has no `creditCurrency` | The request returns `400 Bad Request` |
+| Two rows have the same `storeId` and `creditCurrency` | The request returns `400 Bad Request` |
+| A store row has a `marketId` | Omnium removes the `marketId` when it saves the customer |
+
+With `PUT /api/businesscustomers/AddOrUpdateMany`, one customer with invalid credit rows rejects the whole batch: the request returns `400 Bad Request` with the customer ID, and no customer is saved.
+
+In the Omnium UI, a user sees and changes only the store rows of the user's own stores.
+
+When a sale is paid with the B2B account balance payment and the customer has a row for the sale's store and currency, Omnium adds the amount to the row's `creditBalance` and subtracts it from `creditRemaining`. When `creditRemaining` is empty, the subtraction starts from `creditLimit`. A credit or a cancellation of the payment moves the amount back.
+
+### Update the Credit Rows
+
+When you update a business customer with `POST /api/businesscustomers/Update` or `PUT /api/businesscustomers/AddOrUpdateMany`, a `businessCustomerCredit` list in the request replaces the stored rows. To change one row, send all rows. Leave `businessCustomerCredit` out of the request to keep the stored rows.
 
 * * *
 

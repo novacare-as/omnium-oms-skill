@@ -20,11 +20,12 @@ The **Credit Limit Validator** checks whether the customer has enough available 
 1.  Looks up the customer associated with the cart
 2.  Identifies payments that have `RequiresCredit` enabled in the payment configuration
 3.  Calculates the total credit demand from all credit-based payments
-4.  Checks three conditions in order:
-    *   **Credit denied**: If the customer's `IsCreditDenied` flag is set, returns an error
+4.  Takes the customer's credit for the cart: the credit row for the cart's store and currency, else the credit row for the cart's market and currency, else the customer's own credit fields. See [B2B Credit Management](../../../Customer/customer-management.md#b2b-credit-management)
+5.  Checks three conditions in order:
+    *   **Credit denied**: If `IsCreditDenied` is set on that credit, returns an error
     *   **Insufficient remaining credit**: If `CreditRemaining` is less than the total credit demand, returns an error (or a warning if the store has `OnlyWarnOnCreditLimit` enabled)
     *   **Exceeded credit limit**: If `CreditLimit` is less than the total credit demand, returns an error
-5.  If no credit-based payments exist or the customer has sufficient credit, validation passes
+6.  If no credit-based payments exist or the customer has sufficient credit, validation passes
 
 ### Store-level override
 
