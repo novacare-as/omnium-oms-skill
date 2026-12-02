@@ -191,9 +191,20 @@ Add an [Export order](../../Order/workflow-steps/export/export-order.md) step wi
 
 ### Sent once, and visible on the order
 
-*   Dintero can accept the same receipt twice, so each sent shipment gets the property `IsExportedToDealEngine` with the value `true`, and it is never sent again. A rerun of the workflow step sends nothing.
+*   Deal Engine gives each receipt an id. Each sent shipment gets this id as an external id with the provider name `DealEngine`, so you can find the receipt of a shipment, for example to show it to the customer:
+
+    ```
+    "externalIds": [ { "providerName": "DealEngine", "id": "1c495c1b-75e4-42ce-8031-fdc14b7c8e62" } ]
+    ```
+
+*   Dintero can accept the same receipt twice, so a shipment with a `DealEngine` external id is never sent again. A rerun of the workflow step, or an export step in a later status, sends nothing.
+
+*   When Deal Engine already has the receipt, it answers without the id. The shipment then gets the `receipt_id` of the receipt as the `DealEngine` external id.
+
 *   The receipt JSON is put on the order event log before it is sent, so the order shows what Deal Engine got, also when the send fails.
-*   A failed send leaves the shipment unmarked and adds the error `DealEngineReceiptError` to the order. The next run of the step sends it again.
+
+*   A failed send, or an answer without a receipt id, leaves the shipment without the external id and adds the error `DealEngineReceiptError` to the order. The next run of the step sends it again.
+
 *   Nothing is sent when **Enable Dintero Discounts** is off.
 
 ## Send the return receipt
@@ -209,7 +220,7 @@ A tenant with no return statuses of its own uses a built-in `Completed` status, 
 ### What the return receipt contains
 
 *   One receipt for each return, with the return id as `receipt_id` and the order id as `transaction_id`.
-*   Only the returned units of lines that were in a sent sale receipt (a shipment with `IsExportedToDealEngine`). Deal Engine never counted other lines (sold before the integration was turned on, or with it switched off), so they are left out. A credit without returned lines sends nothing.
+*   Only the returned units of lines that were in a sent sale receipt (a shipment with a `DealEngine` external id). Deal Engine never counted other lines (sold before the integration was turned on, or with it switched off), so they are left out. A credit without returned lines sends nothing.
 *   Each item is the sale item of the order line for the returned units with the opposite sign: negative `quantity`, `gross_amount`, `net_amount` and discount line amounts, so Deal Engine gets back what it counted for those units.
 *   `is_return_item` `true` and `eligible_for_discount` `false` on each item, `entry_status` `Concluded`, and no shipping.
 
@@ -247,9 +258,9 @@ Example (abbreviated: the receipt also has `purchase_at`, `transaction_date`, `a
 
 ### Sent once, and visible on the order
 
-*   The return gets the property `IsExportedToDealEngine` with the value `true` when its receipt is sent, and it is never sent again.
+*   The return gets the id Deal Engine gives its receipt as an external id with the provider name `DealEngine`, and it is never sent again.
 *   The receipt JSON is put on the order event log before it is sent.
-*   A failed send leaves the return unmarked and adds the error `DealEngineReturnReceiptError` to the order. It has its own key, so a sent return never clears the error of a failed sale receipt.
+*   A failed send leaves the return without the external id and adds the error `DealEngineReturnReceiptError` to the order. It has its own key, so a sent return never clears the error of a failed sale receipt.
 
 ## Related
 

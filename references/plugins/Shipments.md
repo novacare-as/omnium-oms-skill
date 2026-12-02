@@ -170,7 +170,7 @@ Please tell if you need support for NVIT for a provider that don't have it yet.
 | [Bring](Shipments/bring.md) | No |
 | [nShift Ship (Consignor)](Shipments/nshiftShip.md) | Yes |
 | [PostNord](Shipments/postnord.md) | No |
-| [Ingrid](Shipments/ingrid-plugin.md) | No |
+| [Ingrid](Shipments/ingrid-plugin.md) | Yes (Release 2026-41) |
 | [nShift Delivery](Shipments/nshiftDelivery.md) | No |
 | [GLS](Shipments/gls.md) | No |
 | [Porterbuddy](Shipments/porterbuddy.md) | No |
