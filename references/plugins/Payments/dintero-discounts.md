@@ -115,7 +115,7 @@ Omnium resets the cart to the Omnium prices and campaigns, then sends it to Deal
 | `items` | One item per cart line, in the order of the lines, with `line_id` starting at 1. `gross_amount` is the Omnium price times the quantity. |
 | `items[].discount_lines` | The Omnium discounts on the line: campaigns as `periodic`, manual discounts as `manual`, and the line's share of order discounts as `periodic`. |
 | `items[].groups` | The main category of the product, as the item group. |
-| `items[].eligible_for_discount` | `false` for a line that is excluded from promotions or blocked for discounts. |
+| `items[].eligible_for_discount` | `false` for a line that is blocked for discounts (`DiscountBlocked` on the product or the variant). A line excluded from Omnium promotions, for example by a price list campaign or `ExcludeFromPromotions`, can still get a Deal Engine discount. |
 | Shipping | One item per shipment with a shipping cost, after the product lines. |
 
 All amounts are in the smallest currency unit (øre).

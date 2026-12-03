@@ -29,6 +29,7 @@ Stores are used to:
 *   [API Reference](Stores/store-api.md) — Create, update, and search stores via the API
 *   [Configuration](Stores/store-config.md) — Store settings, store groups, roles, and default properties
 *   [Stores, Markets & Warehouses](Stores/stores-markets-warehouses.md) — How the unified store entity, markets, and warehouses connect
+*   [Store Sales Budget](Stores/store-sales-budget.md) — Daily sales budget per store, how sales are compared with it, and access
 
 * * *
 

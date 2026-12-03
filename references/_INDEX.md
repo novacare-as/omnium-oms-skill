@@ -19,7 +19,7 @@ Search this file for a keyword or jump to a topic, then read only the pages you 
 - [Projects](#projects) (13 pages)
 - [Purchase Orders](#purchase-orders) (25 pages)
 - [Release notes](#release-notes) (8 pages)
-- [Stores & Markets](#stores--markets) (6 pages)
+- [Stores & Markets](#stores--markets) (7 pages)
 - [Tutorials](#tutorials) (4 pages)
 - [Notifications — Email & SMS](#notifications--email--sms) (12 pages)
 
@@ -995,6 +995,7 @@ Stores, markets, warehouses, regions
 - [Stores](Stores.md) — Introduction to stores in Omnium
 - [API Reference](Stores/store-api.md) — Learn all you need to know about the store API
 - [Configuration](Stores/store-config.md) — Learn how to configure store settings, store groups, store roles, and default properties in Omnium. This guide covers all store-related configuration options for administrators and developers.
+- [Store Sales Budget](Stores/store-sales-budget.md) — How Omnium stores a daily sales budget per store and compares it with sales from the analytics index, and what controls access to it
 - [Stores, Markets & Warehouses](Stores/stores-markets-warehouses.md) — How Omnium's location model works — the unified store entity, markets as regional context, warehouses as inventory locations, and how they all connect.
 
 ## Tutorials
