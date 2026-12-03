@@ -35,7 +35,28 @@ Omnium integrates with nShift Delivery (formerly Unifaun) for comprehensive ship
 | **Add Tax On Provider Price** | Add tax to prices returned by nShift |
 | **Add Product Names To Label** | Include product names/SKUs on shipping labels |
 | **Print Label** | Enable label printing (default: true) |
-| **Tracking URL** | Template URL with `{languageCode}` and `{orderNumber}` placeholders |
+| **Tracking URL** | Template URL for the tracking link. See [Tracking link](nshiftDelivery.md#tracking-link) |
+
+### Tracking link
+
+When **Tracking URL** is set, Omnium makes a tracking link for each booking and sets it as `shipmentTrackingLink` on the shipment, or as `returnTrackingLink` on a return booking. Each package with a tracking number gets the same link. The template can use these placeholders:
+
+| Placeholder | Value |
+| --- | --- |
+| `{orderNumber}` | The order number |
+| `{trackingNumber}` | The shipment number nShift gave the booking. When nShift gives no shipment number and the booking has one parcel, the parcel number. A return booking has its own shipment number, so the link tracks the return and not the delivery |
+| `{languageCode}` | The language code of the order's market, or `en` when the market has none |
+
+```
+https://tracking.example.com/{languageCode}/?id={trackingNumber}
+```
+
+Follow these rules when you write the template:
+
+*   The template must contain `{orderNumber}` or `{trackingNumber}`, or both. A template with neither gives no link.
+*   `{languageCode}` is optional.
+*   Placeholders are matched case-insensitively, and Omnium URL-encodes the values it inserts.
+*   When a placeholder in the template has no value, for example an order without an order number, the booking gets no link.
 
 ### Widget Configuration
 
@@ -50,7 +71,7 @@ To enable the nShift delivery checkout widget in Omnium:
 
 ### Adding shipment options for each market
 
-Under each market, define the shipping options available in your webshop. You have two booking methods:
+Under each market, define the shipping options available in your webshop. You can also define them on the shipping provider. When Omnium books a shipment, it looks for the shipment's shipping method on the order's market first, and then on the shipping provider. You have two booking methods:
 
 ### Option 1: Book based on PrepareId (Recommended for Widget Users)
 
@@ -227,6 +248,27 @@ When this property has a value, Omnium sends it **instead of** the `DeliveryChec
 ### Special Handling for Bring Carriers
 
 For Bring carriers (products starting with 'b'), return bookings use direct consignment requests instead of the prepareId method.
+
+### Return add-ons
+
+A direct return booking sends no add-ons, and a prepareId return booking sends the add-ons of the prepared shipment. To send nShift add-ons on return bookings, add this property to the shipment option:
+
+| Property Key | Value | Description |
+| --- | --- | --- |
+| `nShiftReturnAddons` | `EXTCODELABEL` | nShift add-on IDs for the return service, separated by commas |
+
+The key is matched case-insensitively. Omnium sends the add-ons on every return booking of the shipment option, both direct and prepareId bookings. On a prepareId booking, they replace the add-ons of the prepared shipment. Outbound bookings do not use this property.
+
+### QR code for returns
+
+Some carriers give a QR code for a return, which the customer shows at a service point instead of printing the label. With PostNord, you request it with the `EXTCODELABEL` add-on, see [Return add-ons](nshiftDelivery.md#return-add-ons).
+
+When nShift's booking response for a return contains the QR code as an image, Omnium stores the image and sets its link as `returnQrCodeLink` on the shipment. nShift can return a label PDF as well. The shipment then has both `returnLabelLink` and `returnQrCodeLink`. If nShift prints the QR code only on the label PDF, the shipment gets `returnLabelLink` and no `returnQrCodeLink`.
+
+*   The Omnium UI shows a **Return QR code** link next to the return label.
+*   The `{SHIPMENT_RETURN_QR_CODE}` tag shows the QR code in an e-mail, and the link to it in an SMS.
+*   When the booking has no label PDF, the result of the [Create Return Shipment Booking](../../Order/Returns/return-workflow-steps/shipments/create-return-shipment-booking.md#return-qr-code) step links to the QR code.
+*   A new return booking on the same shipment replaces `returnQrCodeLink`. A booking with a QR code and no label PDF also removes the `returnLabelLink` of an earlier booking.
 
 * * *
 

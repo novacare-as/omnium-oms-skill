@@ -25,7 +25,7 @@ This step reads properties from the return request. The `CreateReturnLabel` prop
 
 The step books the first shipment on the return. Set `ReturnShippingPreBooked` to `true` in that shipment's `properties` list when the return label has already been booked with the carrier outside Omnium. The key is matched case-insensitively, and any value other than `true` (case-insensitive) means off.
 
-When it is `true`, the step does not call the shipping provider and does not change `returnTrackingNumber` or `returnTrackingLink`. The rest of the step runs as usual: the shipment is set to `Shipped`, its address is set to the receiving store, and the return is saved. The shipment's `labelLink` is cleared, because no label was created, so a label link from outside Omnium is not kept there.
+When it is `true`, the step does not call the shipping provider and does not change `returnTrackingNumber`, `returnTrackingLink` or `returnQrCodeLink`. The rest of the step runs as usual: the shipment is set to `Shipped`, its address is set to the receiving store, and the return is saved. The shipment's `labelLink` is cleared, because no label was created, so a label link from outside Omnium is not kept there.
 
 The same property is read in the order workflow. See [Create Return Shipment Booking](../../../workflow-steps/shipments/create-return-shipment-booking.md#returnshippingprebooked) and [Complete Shipment](../../../workflow-steps/shipments/complete-shipment.md#shipment-properties) for the outbound counterpart `ShippingPreBooked`.
 
@@ -69,6 +69,16 @@ The same property is read in the order workflow. See [Create Return Shipment Boo
 **Drop-off Return** Label generated for customer to drop at carrier location. Tracking number provided for visibility.
 
 **Pick-up Arrangement** Some carriers support pick-up bookings. Step creates booking and provides pick-up confirmation.
+
+## Return QR Code
+
+Some carriers give a QR code for the return, which the customer shows at a service point instead of printing the label. When the shipping provider returns the QR code as an image, the step sets a link to it as `returnQrCodeLink` on the return's shipment. The carrier can return a label as well, and the shipment then has both links.
+
+*   When the booking has no label, the result of the step links to the QR code.
+*   Use the `{SHIPMENT_RETURN_QR_CODE}` tag in the return notification to show the QR code to the customer. In an SMS, the tag gives the link to the image.
+*   A new booking on the same shipment replaces `returnQrCodeLink`.
+
+nShift Delivery returns QR codes. See [QR code for returns](../../../../plugins/Shipments/nshiftDelivery.md#qr-code-for-returns).
 
 ## Label Formats
 

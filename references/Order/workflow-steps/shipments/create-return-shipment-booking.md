@@ -35,8 +35,8 @@ Set `ReturnShippingPreBooked` to `true` in the shipment's `properties` list when
 When it is `true`, the step:
 
 *   **Does not** call the shipping provider, so no return consignment or label is created
-*   **Does not** change `returnTrackingNumber`, `returnTrackingLink` or `returnLabelLink`. The shipment keeps the values it already has.
-*   Returns `Success` with no label link
+*   **Does not** change `returnTrackingNumber`, `returnTrackingLink`, `returnLabelLink` or `returnQrCodeLink`. The shipment keeps the values it already has.
+*   Returns `Success` with no label link. If the shipment already has a `returnQrCodeLink`, the result links to it
 
 The checks before the booking still apply. The shipment's shipping method must match a shipment option with `ShipmentReturnProduct` configured, or the step returns a warning as described under [Error Handling](create-return-shipment-booking.md#error-handling).
 
@@ -65,6 +65,16 @@ The outbound counterpart is `ShippingPreBooked`, read by [Complete Shipment](com
 *   Return booking created with carrier
 *   Return label generated
 *   Return tracking number assigned
+
+## Return QR Code
+
+Some carriers give a QR code for the return, which the customer shows at a service point instead of printing the label. When the shipping provider returns the QR code as an image, the step sets a link to it as `returnQrCodeLink` on the shipment. The carrier can return a label as well, and the shipment then has both links.
+
+*   When the booking has no label, the result of the step links to the QR code instead of the label.
+*   A new return booking on the same shipment replaces `returnQrCodeLink`. A booking with a QR code and no label also removes the `returnLabelLink` of an earlier booking.
+*   Use the `{SHIPMENT_RETURN_QR_CODE}` tag in a notification to show the QR code to the customer.
+
+nShift Delivery returns QR codes. See [QR code for returns](../../../plugins/Shipments/nshiftDelivery.md#qr-code-for-returns).
 
 ## Business Cases
 

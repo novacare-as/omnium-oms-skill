@@ -465,6 +465,7 @@ A store row decides alone: a sale in that store uses the store row also when the
 | Rule | Result |
 | --- | --- |
 | A store row has no `creditCurrency` | The request returns `400 Bad Request` |
+| A store row has no `creditLimit` and `isCreditDenied` is not `true` | The request returns `400 Bad Request`. A store row does not fall back to the market row, so it needs its own limit |
 | Two rows have the same `storeId` and `creditCurrency` | The request returns `400 Bad Request` |
 | A store row has a `marketId` | Omnium removes the `marketId` when it saves the customer |
 
