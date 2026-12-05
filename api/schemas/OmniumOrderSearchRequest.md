@@ -48,6 +48,7 @@ Order search request
 - `paymentTransactionStatus`: string, nullable — Filter orders by payment transaction status ("Failed" for instance)
 - `paymentTransactionDateFrom`: string (date-time), nullable — Filter orders by payment transaction by date (from)
 - `paymentTransactionDateTo`: string (date-time), nullable — Filter orders by payment transaction by date (to)
+- `paymentMethodNames`: List<string>, nullable, max length 250 — Limit search to orders with at least one payment with one of these payment method names ("GiftCard" for instance). The names must match exactly. Several values are combined with OR.
 - `futureDeliveries`: boolean — Only show future deliveries (orders with future requested delivery date)
 - `hasErrors`: boolean — Only show orders with errors
 - `showOrdersWithAuthExpires`: boolean — Search orders with payment authorize about to expire
