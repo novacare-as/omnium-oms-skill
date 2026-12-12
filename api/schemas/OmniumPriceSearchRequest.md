@@ -9,7 +9,7 @@ Contains all parameters for doing a price search. At least one parameter must be
 - `customerGroupId`: string, nullable — Filter prices on Customer Group ID
 - `marketId`: string, nullable, **deprecated** — Filter prices on market ID
 - `marketIds`: List<string>, nullable — Filter prices on one or more market IDs. A price matches if its market ID is any of the provided values. Takes precedence over the obsolete MarketId.
-- `productCodes`: List<string>, nullable, max length 20000 — Filter prices on product codes (SKU / Product ID)
+- `productCodes`: List<string>, nullable — Filter prices on product codes (SKU / Product ID)
 - `priceType`: string, nullable — Filter prices on price type
 - `scrollSize`: integer (int32), nullable — Optional: The number of items returned for each scroll request. Default value is 1000. Max is 20000 and minimum is 500.
 - `unit`: string, nullable — Filter prices on unit

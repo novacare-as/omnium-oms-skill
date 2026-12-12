@@ -23,7 +23,7 @@ Represents an individual item in a price list within the OMS
 - `isActive`: boolean, nullable — Calculated: True if the price is activated for the sku. Is set to active when price list is activated.
 - `id`: string, nullable — Calculated: {PricelistId}_{SkuId}
 - `taxRate`: number (decimal), nullable — Optional tax rate override for this item. If null, the price list's tax rate is used. Useful when specific products have a different tax rate than the price list default (e.g. 0% for used goods).
-- `tags`: List<string>, nullable, max length 250 — Tags for categorizing/labeling price list items (e.g. "Last Chance", "Clearance"). Downstream systems can use these tags for display logic.
+- `tags`: List<string>, nullable — Tags for categorizing/labeling price list items (e.g. "Last Chance", "Clearance"). Downstream systems can use these tags for display logic.
 - `costDiscount`: number (decimal) — Cost discount amount
 - `costDiscountPercent`: number (decimal) — Calculated: Cost discount as percentage
 - `discountedCost`: number (decimal) — Calculated: Cost after discount

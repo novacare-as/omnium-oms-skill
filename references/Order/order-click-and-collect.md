@@ -126,3 +126,58 @@ As part of the cancellation workflow, it's important to:
 
 *   **Release the reservation** or **increase the inventory**—depending on whether inventory was deducted at the time of picking.
 *   **Notify the customer** that the order lines have been canceled.
+
+* * *
+
+## Paid in a POS sale
+
+A click and collect order without payment can be paid at the till: in the In-Store App, staff add the order to a sale, and the customer pays for it there, alone or together with other orders and items. The order's open lines are copied into the POS cart with the order's prices and discounts, and the POS order that the sale creates holds the payment. When the POS order is created, Omnium closes the paid shipments of the click and collect order. The click and collect order itself gets no payment.
+
+For the setup and the steps in the store, see [Click & Collect Setup](https://instoreapp-docs.omnium.no/docs/administration/click-and-collect-setup) and [Paying for Click & Collect Orders](https://instoreapp-docs.omnium.no/docs/sales-and-checkout/paying-for-click-and-collect-orders) in the In-Store App docs.
+
+### Finding the link between the orders
+
+The two orders reference each other on the order, on the lines and on the shipments. All of it is in the order you get from `GET /api/Orders/{orderId}`.
+
+**On the POS order (the sale):**
+
+| Where | Field | Value |
+| --- | --- | --- |
+| Each copied line, in `orderForm.lineItems` and `orderForm.shipments[].lineItems` | `properties`, key `SourceOrderId` | The `id` of the click and collect order the line came from |
+| Each copied line | `properties`, key `SourceLineItemId` | The `lineItemId` of the line on the click and collect order |
+| Each copied line | `isPriceLocked`, `isExcludedFromPromotions`, and `properties` key `ExcludedFromPromotions` = `true` | The line keeps the price and discounts of the click and collect order |
+| Order form | `orderForm.relatedEntities`, `type` = `PaysFor`, `entity` = `Order` | One link per click and collect order: `id` is its order id, `reference` its order number |
+| Order | `relatedOrders` | The ids of the click and collect orders |
+
+**On the click and collect order:**
+
+| Where | Field | Value |
+| --- | --- | --- |
+| Order form | `orderForm.relatedEntities`, `type` = `PaidBy`, `entity` = `Order` | `id` is the id of the POS order, `reference` its order number |
+| Each paid shipment | `properties`, key `PaidByOrderId` | The id of the POS order that paid for the shipment |
+| Order | `relatedOrders` | The id of the POS order |
+
+A copied line of the POS order, as the API returns it:
+
+```json
+{
+  "lineItemId": "3",
+  "code": "SKU-A",
+  "quantity": 1,
+  "isPriceLocked": true,
+  "isExcludedFromPromotions": true,
+  "properties": [
+    { "key": "ExcludedFromPromotions", "value": "true" },
+    { "key": "SourceOrderId", "value": "903874" },
+    { "key": "SourceLineItemId", "value": "1" }
+  ]
+}
+```
+
+To find the line on the click and collect order that a POS line paid for, get the order named by `SourceOrderId` and take the line whose `lineItemId` equals `SourceLineItemId`. The `lineItemId` of the POS line is a new id in the POS order, and does not match the line on the click and collect order.
+
+A POS line without `SourceOrderId` is an item sold in the sale itself, not a line from a click and collect order. A sale can pay for several orders, so read `SourceOrderId` per line rather than taking one order for the whole sale.
+
+`SourceOrderId` and the `id` of the related entities hold the order **id**. Use the `reference` of the `PaysFor` or `PaidBy` link when you need the order number to show to a user.
+
+The copied lines join the POS order's first shipment, together with the other items of the sale, so the shipments of the POS order do not match the shipments of the click and collect order. Use `PaidByOrderId` on the shipments of the click and collect order to see which shipments the sale paid for.

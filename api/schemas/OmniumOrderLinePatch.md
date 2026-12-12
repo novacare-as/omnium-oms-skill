@@ -5,7 +5,7 @@ Order line patch
 **Fields:**
 
 - `lineItemId`: string, nullable — Line item ID
-- `externalIds`: List<[`OmniumExternalId`](OmniumExternalId.md)>, nullable, max length 250 — List of external order line IDs
+- `externalIds`: List<[`OmniumExternalId`](OmniumExternalId.md)>, nullable — List of external order line IDs
 - `code`: string, nullable — Product / SKU number
 - `ean`: string, nullable, **deprecated** — Product EAN / GTIN number
 - `gtins`: List<string>, nullable — Product GTIN number
@@ -48,8 +48,8 @@ Order line patch
 - `taxTotal`: number (decimal), nullable — Total tax for order line
 - `taxRate`: number (decimal), nullable — Tax rate in percent. If tax is 25%, value here should be 25.00. If not set(null) tax from market will be used.
 - `campaignId`: string, nullable — Optional campaign id
-- `properties`: List<[`OmniumPropertyItem`](OmniumPropertyItem.md)>, nullable, max length 250 — Custom properties
-- `propertiesRemovalConditions`: List<[`OmniumPropertyItem`](OmniumPropertyItem.md)>, nullable, max length 250 — Specifies conditions for removing existing properties before proceeding with the patch operation. Each item in this list is a property specification with multiple attributes that must all match an existing property for it to be removed. For instance, a condition { "KeyGroup": "KeyGroupToRemove", "ValueType": "List" } will remove properties only if both KeyGroup == "KeyGroupToRemove" and ValueType == "List". Multiple items in this list are evaluated with "OR" logic, so any matching condition will trigger removal.
+- `properties`: List<[`OmniumPropertyItem`](OmniumPropertyItem.md)>, nullable — Custom properties
+- `propertiesRemovalConditions`: List<[`OmniumPropertyItem`](OmniumPropertyItem.md)>, nullable — Specifies conditions for removing existing properties before proceeding with the patch operation. Each item in this list is a property specification with multiple attributes that must all match an existing property for it to be removed. For instance, a condition { "KeyGroup": "KeyGroupToRemove", "ValueType": "List" } will remove properties only if both KeyGroup == "KeyGroupToRemove" and ValueType == "List". Multiple items in this list are evaluated with "OR" logic, so any matching condition will trigger removal.
 - `keepExistingCustomProperties`: boolean, nullable — Set to 'false' if you want to update the whole 'properties' list. If true, new properties will be added to the existing list of properties. 'True' by default.
 - `size`: string, nullable — Item size
 - `color`: string, nullable — Item color
@@ -63,7 +63,7 @@ Order line patch
 - `customsCode`: string, nullable — Customs tariff code / HS number, used for customs declarations (NVIT)
 - `countryOfOrigin`: string, nullable — Country of origin (ISO 3166-1 alpha-2)
 - `weight`: number (double), nullable — Weight of a single unit, in kilograms (kg), used as a fallback for NVIT net weight when packages don't have an explicit net weight
-- `orderLineDiscounts`: List<[`OmniumOrderLineDiscount`](OmniumOrderLineDiscount.md)>, nullable, max length 250 — Discounts valid for this orderline
+- `orderLineDiscounts`: List<[`OmniumOrderLineDiscount`](OmniumOrderLineDiscount.md)>, nullable — Discounts valid for this orderline
 - `orderLineBonusPoints`: [`OmniumOrderLineBonusPoints`](OmniumOrderLineBonusPoints.md)
 - `expectedDeliveryDate`: string (date-time), nullable — Expected delivery date for order line
 - `expectedDeliveryDateTo`: string (date-time), nullable — End of the expected delivery window for order line, starting at ExpectedDeliveryDate. Leave empty for a single expected delivery date

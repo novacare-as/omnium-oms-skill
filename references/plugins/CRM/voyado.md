@@ -371,6 +371,8 @@ The parent row uses the parent's `ProductId` as `sku`, or its `Ean` when `UseEan
 
 Every article is sent with `awardsbonus = true`, unless the parent product has the custom property `ExcludeFromVoyadoBonusPoints = true`. Then every variant of the product is sent with `awardsbonus = false`. The product export does not read the property on a variant.
 
+Voyado gives bonus points for an article only when both the product file and the receipt line have the flag set to `true`. A `false` in either place gives no bonus points, so setting the property on the parent product is enough to exclude a product from bonus points.
+
 * * *
 
 ### Custom Fields (`spare1`–`spare10`)
@@ -467,6 +469,8 @@ To exclude products from bonus point rewards on receipts:
 *   **Custom Property**: `ExcludeFromVoyadoBonusPoints = true`
 
 When the property is on the order line, the receipt line gets `awardsBonus = false`. An order line without the property gets `awardsBonus = true`.
+
+Voyado gives no bonus points for a receipt line with `awardsBonus = false`, even when the product file has `awardsbonus = true`. This can be used to exclude a single variant, which the product data export cannot do.
 
 The same property on the parent product also sets the bonus flag in the product data export, see [Bonus Flag](voyado.md#bonus-flag-awardsbonus).
 

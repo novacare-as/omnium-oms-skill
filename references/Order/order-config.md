@@ -485,6 +485,7 @@ These settings control behavior specific to individual order lines.
 | SplitMultibuyPromotionOrderLines | bool | false | When enabled, order lines with multi-buy promotions are split into separate lines. For example, a "Buy 2 Get 1 Free" promotion would create 3 separate lines instead of one line with quantity 3. |
 | EnrichDefaultPropertiesFromProduct | bool | false | When enabled, default properties are enriched from the product data. |
 | PropertiesToEnrichOrderLineFromProduct | List<string> | \[\] | List of property names to copy from the product to the order line. Useful for capturing product attributes at the time of order. |
+| PropertiesToEnrichOrderLineFromCategory | List<string> | \[\] | List of property names to copy from the product categories to the order line, for example `pickupDepartment`. The categories of the variant are read before the categories of the product, and the main category first. A category without the property uses the value of its parent category, when the parent is also on the product. A line that already has a value keeps it, so a change on a category does not update lines that have the property. Shown in the UI as **Enrich order line from product category**. |
 | PropertiesToExcludeFromConfigurableProduct | List<string> | \[\] | Properties to exclude when creating a configurable product from an existing product. These properties are nulled out on the new configurable product. |
 | PropertiesToEnrichOrderLineFromPriceList | List<string> | \[\] | Properties to copy from the price list entry to the order line. Only used for configurable products. |
 | IsCancelCommentRequired | bool | false | When enabled, a comment is required when cancelling order lines. |
@@ -520,6 +521,9 @@ Define the available reasons for cancelling order lines.
       "Brand",
       "SupplierSku",
       "CountryOfOrigin"
+    ],
+    "PropertiesToEnrichOrderLineFromCategory": [
+      "pickupDepartment"
     ],
     "ModifiedReasons": [
       { "Id": "PriceMatch", "TranslationKey": "ModifiedReason_PriceMatch" },

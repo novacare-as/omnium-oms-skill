@@ -15,11 +15,13 @@ Common conventions and standard error responses (429, 500) are in `api/_INDEX.md
 
 Operation ID: `VouchersPut`
 
+**Required role:** one of `ApiOwner`, `Admin`, `CustomerAdmin`.
+
 **Request body:** [`OmniumVoucher`](../schemas/OmniumVoucher.md) — The voucher object
 
 **Responses:**
 
-- 201: Success
+- 201: Created
 - 400: string — Bad Request
 
 ---
@@ -30,13 +32,15 @@ Operation ID: `VouchersPut`
 
 Operation ID: `VouchersDelete`
 
+**Required role:** one of `ApiOwner`, `Admin`, `CustomerAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `id` | path | string | Yes |  |
 
 **Responses:**
 
-- 204: Success
+- 204: No Content
 - 400: string — Bad Request
 
 ---
@@ -46,6 +50,8 @@ Operation ID: `VouchersDelete`
 **Search for vouchers**
 
 Operation ID: `VouchersSearchVouchers`
+
+**Required role:** one of `ApiOwner`, `Admin`, `CustomerAdmin`, `CustomerRead`.
 
 **Request body:** [`OmniumVoucherSearchRequest`](../schemas/OmniumVoucherSearchRequest.md)
 
@@ -65,6 +71,8 @@ Operation ID: `VouchersScrollSearchVouchers`
 The scroll Id obtained here should be passed to the scroll endpoint to continue the scroll operation (fetch the next page of results). Page/take not relevant default is 5000 vouchers in each batch.
            Scrolling is not intended for real time user requests, but rather for processing large amounts of data.
 
+**Required role:** one of `ApiOwner`, `Admin`, `CustomerAdmin`, `CustomerRead`.
+
 **Request body:** [`OmniumVoucherSearchRequest`](../schemas/OmniumVoucherSearchRequest.md)
 
 **Responses:**
@@ -83,6 +91,8 @@ Operation ID: `VouchersScroll`
 The scroll Id can be obtained from a standard search request that supports scrolling.
            Scrolling is not intended for real time user requests, but rather for processing large amounts of data.
 
+**Required role:** one of `ApiOwner`, `Admin`, `CustomerAdmin`, `CustomerRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `id` | path | string | Yes | The scroll id is passed on the request the next batch of data from the original request. |
@@ -90,3 +100,5 @@ The scroll Id can be obtained from a standard search request that supports scrol
 **Responses:**
 
 - 200: [`OmniumVoucherOmniumResult`](../schemas/OmniumVoucherOmniumResult.md) — Success
+- 404: string — Not Found
+- 503: string — Server Error

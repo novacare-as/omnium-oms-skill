@@ -373,12 +373,17 @@ Price list exports can be configured at two levels:
 
 Both can be configured simultaneously - the task will export price lists for all configured markets and market groups.
 
-For market-based exports, Omnium loads market data and uses the market's `ProductContentLanguage` to select products for pricing. For market group exports, Omnium uses the first market in the group to determine currency and product content language.
+Products are read in one language:
+
+*   Default: the market's `ProductContentLanguage`. For a market group, the first market in the group gives the language and the currency.
+*   With `IsPriceListFromFrontProductLanguage`: the Front product language (`FrontProductLanguageCode`, else the tenant default language) for all price lists. This is the same language as the product export. Each market still gets its own price list with its own prices. The products in the Front product language must have the prices of every enabled market and market group.
 
 ### Data Source and Mapping
 
 *   Each price entry is keyed by `Gtin`; duplicates are removed per export run.
 *   Only one price per GTIN is posted.
+*   A price is used when it matches the market (`MarketId`) or market group (`MarketGroupId`) and the currency, is valid now, and is not a promotion or customer club price.
+*   For a variant: the product price with the variant SKU as `VariantId`, else the product price without `VariantId`, else a price on the variant with its SKU as `VariantId`.
 
 ### Create/Update Behavior
 
@@ -391,6 +396,7 @@ For market-based exports, Omnium loads market data and uses the market's `Produc
 
 *   Existing prices in the Front price list that are not present in the current Omnium export set are considered for deletion.
 *   Deletions are controlled by connector setting `IsFrontPriceDeletionEnabled`.
+*   If the search gives no prices, Omnium deletes nothing and logs a warning. This also applies when Elasticsearch rejects the search.
 
 ### Scheduling
 
@@ -404,6 +410,8 @@ For market-based exports, Omnium loads market data and uses the market's `Produc
 *   `IsFrontPriceDeletionEnabled`: Boolean flag that enables deletion of prices no longer present in Omnium's export set.
 *   `IsPriceListMarketFiltered`: Boolean flag that filters products by market during export. When enabled, only products belonging to the specified market are included in the export.
 *   `IsPriceListMarketGroupFiltered`: Boolean flag that filters products by market group during export. When enabled, only products belonging to the specified market group are included in the export.
+*   `IsPriceListFromFrontProductLanguage`: Boolean flag that reads products in the Front product language, not in the market's content language. See Market Scope.
+*   `IsPriceListV2Disabled`: Boolean flag that posts prices to Front's older `api/Pricelist` endpoint instead of `api/PricelistV2`.
 *   `IsCreditShipmentDisabled`: Boolean flag that disables credit payment of shipping cost when orders are returned in store.
 
 **Note:** At least one of `EnabledPriceListMarketIds` or `EnabledPriceListMarketGroupIds` must be configured for the price list export to run.
@@ -411,8 +419,6 @@ For market-based exports, Omnium loads market data and uses the market's `Produc
 ### Notes
 
 *   GTIN is the unique identifier for price entries.
-*   The export uses per-market language filtering to ensure correct product-price selection.
-*   When exporting by market, prices are matched by `MarketId` on the price. When exporting by market group, prices are matched by `MarketGroupId` on the price.
 *   Posting is idempotent for unchanged prices; unchanged items are skipped to reduce load.
 
 * * *

@@ -15,6 +15,8 @@ Common conventions and standard error responses (429, 500) are in `api/_INDEX.md
 
 Operation ID: `ClickAndCollectGetOrdersForCustomer`
 
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`, `OrderRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `customerId` | query | string | No | Customer ID |
@@ -38,6 +40,8 @@ Operation ID: `ClickAndCollectGetOrdersForCustomer`
 
 Operation ID: `ClickAndCollectGetOrderForCustomer`
 
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`, `OrderRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `customerId` | query | string | No | The id of the customer |
@@ -56,6 +60,8 @@ Operation ID: `ClickAndCollectGetOrderForCustomer`
 **Extend the customer pickup deadline for a click and collect order**
 
 Operation ID: `ClickAndCollectExtendCustomerPickupDeadline`
+
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`, `OrderRead`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|

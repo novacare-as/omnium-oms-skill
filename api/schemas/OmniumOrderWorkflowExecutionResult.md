@@ -4,7 +4,7 @@ Order workflow execution result
 
 **Fields:**
 
-- `orderActionExecutionResults`: List<[`OmniumOrderActionExecutionResult`](OmniumOrderActionExecutionResult.md)>, nullable, max length 250 — List of action results
+- `orderActionExecutionResults`: List<[`OmniumOrderActionExecutionResult`](OmniumOrderActionExecutionResult.md)>, nullable — List of action results
 - `isAborted`: boolean — True if workflow failed and is aborted
 - `order`: [`OmniumOrder`](OmniumOrder.md)
 - `orderPatchResult`: [`OmniumOrderPatchUpdateResult`](OmniumOrderPatchUpdateResult.md)

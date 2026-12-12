@@ -5,7 +5,7 @@ Price list item search request.
 **Fields:**
 
 - `priceListId`: string, nullable — Price list ID
-- `priceListIds`: List<string>, nullable, max length 1000 — Price list IDs
+- `priceListIds`: List<string>, nullable — Price list IDs
 - `page`: integer (int32) — Page (Fetches from [Page * Take] to [(Page + 1) * Take]).
 - `take`: integer (int32) — Number of items to take.
 - `searchText`: string, nullable — Free text search

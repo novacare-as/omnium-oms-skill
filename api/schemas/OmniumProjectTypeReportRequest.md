@@ -6,7 +6,7 @@ Request for generating project type stats
 
 - `fromDate`: string (date-time), required — From date
 - `toDate`: string (date-time), required — To date
-- `storeIds`: List<string>, nullable, max length 1000 — Filter by store IDs
+- `storeIds`: List<string>, nullable — Filter by store IDs
 
 **Used directly by endpoints in:**
 

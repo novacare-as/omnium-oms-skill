@@ -15,6 +15,8 @@ Common conventions and standard error responses (429, 500) are in `api/_INDEX.md
 
 Operation ID: `ProjectTypesGetAll`
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProjectAdmin`, `ProjectRead`.
+
 **Responses:**
 
 - 200: List<[`OmniumProjectType`](../../schemas/OmniumProjectType.md)> — Success
@@ -27,6 +29,8 @@ Operation ID: `ProjectTypesGetAll`
 **Patch Project Type - update only values in request**
 
 Operation ID: `ProjectTypesPatchProject`
+
+**Required role:** one of `ApiOwner`, `Admin`, `ProjectAdmin`.
 
 **Request body:** [`OmniumProjectTypePatch`](../../schemas/OmniumProjectTypePatch.md) — Project type patches. Properties with value will be updated
 

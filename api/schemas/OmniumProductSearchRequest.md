@@ -23,15 +23,15 @@ Search request object for products
 - `isUnionDeltaQuery`: boolean, nullable — When true, uses OR logic: returns products that are either modified since ModifiedFrom OR have prices that became active in PriceActivatedFrom/To range OR have prices that became inactive in PriceDeactivatedFrom/To range. When false (default), uses AND logic (current behavior).
 - `customerId`: string, nullable — Search by customer ID. Only prices valid for customer will be returned
 - `customerGroup`: string, nullable, **deprecated** — Obsolete! Please use CustomerGroups instead. \| Search by customer group. Only prices valid for customer group will be returned
-- `customerGroups`: List<string>, nullable, max length 250 — Search by customer groups. Only prices valid for customer group will be returned
+- `customerGroups`: List<string>, nullable — Search by customer groups. Only prices valid for customer group will be returned
 - `searchText`: string, nullable, max length 200 — Search text
-- `productIds`: List<string>, nullable, max length 2000 — Search by product ids
-- `productParentIds`: List<string>, nullable, max length 2000 — Search by product parent ids
-- `productCategoryIds`: List<string>, nullable, max length 250 — Search by category ids
-- `gtins`: List<string>, nullable, max length 250 — Search by gtins on product. This searches for matches on fields EAN, GTINS and Units.EAN both on product and variants
-- `facets`: List<[`OmniumFacetViewModel`](OmniumFacetViewModel.md)>, nullable, max length 250 — Product facets
-- `tags`: List<string>, nullable, max length 250 — Product tags
-- `excludedTags`: List<string>, nullable, max length 250 — List of excluded tag names
+- `productIds`: List<string>, nullable — Search by product ids
+- `productParentIds`: List<string>, nullable — Search by product parent ids
+- `productCategoryIds`: List<string>, nullable — Search by category ids
+- `gtins`: List<string>, nullable — Search by gtins on product. This searches for matches on fields EAN, GTINS and Units.EAN both on product and variants
+- `facets`: List<[`OmniumFacetViewModel`](OmniumFacetViewModel.md)>, nullable — Product facets
+- `tags`: List<string>, nullable — Product tags
+- `excludedTags`: List<string>, nullable — List of excluded tag names
 - `productType`: string, nullable — Product type
 - `isFacetsDisabled`: boolean, nullable — If set to true, facets (aggregations) will not be created and returned in the search request. Should always be set if you do not need facets as it will both speed up the search request and reduce the response size.
 - `sortOrder`: string, nullable — Primary (1st) sort order. List of options can be found in docs: https://docs.omnium.no/docs/Product/product-api#sort-order
@@ -45,12 +45,12 @@ Search request object for products
 - `isPackage`: boolean, nullable — True will only return products that are packages.
 - `isDeleted`: boolean — True will only return deleted products (Status == "Deleted"). Value is false by default, only returning products that are not deleted.
 - `isInStock`: boolean, nullable — True returns products in stock. False returns products not in stock. Null returns both. Should be combined with InStockMarketIds or InStockWarehouseIds for additional filtering.
-- `inStockMarketIds`: List<string>, nullable, max length 250 — Select which market(s) the IsInStock filter should be applied to. If not set, IsInStock will return true if any market has the item in stock.
-- `inStockWarehouseIds`: List<string>, nullable, max length 500 — Select which warehouse(s) the IsInStock filter should be applied to. If not set, IsInStock will return true if any warehouse has the item in stock.
+- `inStockMarketIds`: List<string>, nullable — Select which market(s) the IsInStock filter should be applied to. If not set, IsInStock will return true if any market has the item in stock.
+- `inStockWarehouseIds`: List<string>, nullable — Select which warehouse(s) the IsInStock filter should be applied to. If not set, IsInStock will return true if any warehouse has the item in stock.
 - `isMainProductVariant`: boolean, nullable — True returns only main variants.
 - `isOnSale`: boolean, nullable — True returns products on sale. False returns products not on sale. Null returns both.
 - `isCostOnSale`: boolean, nullable — Only works if separate cost prices are enabled in the configuration. True returns products with cost on sale. False returns products with cost not on sale. Null returns both.
-- `promotionIds`: List<string>, nullable, max length 250 — List of promotion IDs. Return only products with active prices with any of the promotion IDs.
+- `promotionIds`: List<string>, nullable — List of promotion IDs. Return only products with active prices with any of the promotion IDs.
 - `property`: [`OmniumPropertyItem`](OmniumPropertyItem.md)
 - `modifiedFrom`: string (date-time), nullable — Products modified from date
 - `modifiedTo`: string (date-time), nullable — Products modified before date
@@ -65,20 +65,20 @@ Search request object for products
 - `isPublished`: boolean, nullable — \| If true - only returns products published today
 - `productLanguage`: string, nullable — Language code e.g. en, no, es
 - `isProductLanguageFilterIgnored`: boolean, nullable — Ignore product language filter. If "ProductLanguage" is not specified in the request, we use the selected market's productContentLanguage with fallback to default product language. Set this option to true if you wish to search on all languages.
-- `excludedProductIds`: List<string>, nullable, max length 2000 — List of specified product Ids to exclude. Typically used if you want to search for sibling products (with a common parent ID) but you'll want to exclude the products you already have.
+- `excludedProductIds`: List<string>, nullable — List of specified product Ids to exclude. Typically used if you want to search for sibling products (with a common parent ID) but you'll want to exclude the products you already have.
 - `propertyListId`: string, nullable — Property list ID - Predefined property lists in settings for filtering
-- `supplierIds`: List<string>, nullable, max length 250 — Search by supplier.
-- `supplierSkuIds`: List<string>, nullable, max length 250 — Search by supplier skuIds.
-- `assortmentCodeIds`: List<string>, nullable, max length 500 — Search by assortment codes.
+- `supplierIds`: List<string>, nullable — Search by supplier.
+- `supplierSkuIds`: List<string>, nullable — Search by supplier skuIds.
+- `assortmentCodeIds`: List<string>, nullable — Search by assortment codes.
 - `ignoreCustomerAssortment`: boolean — If set to 'true', the customer in product search context's assortment codes will not be used in the product search.
-- `externalIds`: List<string>, nullable, max length 250 — Search products with external IDs
+- `externalIds`: List<string>, nullable — Search products with external IDs
 - `isAssortmentCodesRequired`: boolean, nullable — When true, the product must have an assortment that matches one of the provided assortment codes and if the product search request does not include any assortment codes, only products without assortment codes are returned. If null, the system defaults to the 'IsAssortmentStoreIdRequired' configuration setting.
 - `assortmentCodeEvaluationDate`: string (date-time), nullable — Explicit override for the date used to evaluate AssortmentCode ValidFrom/ValidTo windows on customer and product assortments. When null the search falls back to Omnium.Public.Products.Search.OmniumProductSearchRequest.RequestedDeliveryDate and then to the current UTC time. Compared at minute granularity.
 - `requestedDeliveryDate`: string (date-time), nullable — The requested delivery date for this search context. When set, assortment-code validity is evaluated against this date instead of the current time, so products whose assortment becomes valid only after this date (or expires before it) are filtered accordingly. Overridden by Omnium.Public.Products.Search.OmniumProductSearchRequest.AssortmentCodeEvaluationDate when both are provided. Treated as unset when null.
 - `componentIds`: List<string>, nullable — Search for products by component IDs. Returns all products that contain any of the specified IDs in their component-related properties (e.g., skuId, productId).
 - `isAvailableOnline`: boolean, nullable — When true, returns only products that are available online (have stock in online-enabled warehouses). When false, returns only products not available online. When null (default), returns both.
-- `excludedProductCategoryIds`: List<string>, nullable, max length 250 — Product category IDs to exclude from search results. Products in these categories will not be returned.
-- `seoUris`: List<string>, nullable, max length 250 — Search by SEO URI(s)
+- `excludedProductCategoryIds`: List<string>, nullable — Product category IDs to exclude from search results. Products in these categories will not be returned.
+- `seoUris`: List<string>, nullable — Search by SEO URI(s)
 - `completionRate`: [`OmniumCompletionRateFilter`](OmniumCompletionRateFilter.md)
 - `isLocalProduct`: boolean, nullable — Only relevant when IsLocalProductsEnabled is enabled in productSettings. Filter by local product
 

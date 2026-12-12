@@ -15,6 +15,8 @@ Common conventions and standard error responses (429, 500) are in `api/_INDEX.md
 
 Operation ID: `InventoryGet`
 
+**Required role:** one of `ApiOwner`, `Admin`, `InventoryAdmin`, `InventoryRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `id` | path | string | Yes | ID of the sku to return |
@@ -31,6 +33,8 @@ Operation ID: `InventoryGet`
 **Deletes inventory for a single sku, for selected warehouses**
 
 Operation ID: `InventoryDelete`
+
+**Required role:** one of `ApiOwner`, `Admin`, `InventoryAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -50,11 +54,13 @@ Operation ID: `InventoryDelete`
 
 Operation ID: `InventoryPost`
 
+**Required role:** one of `ApiOwner`, `Admin`, `InventoryAdmin`.
+
 **Request body:** [`OmniumInventoryItem`](../../schemas/OmniumInventoryItem.md) — Inventory object that needs to be added to the OMS
 
 **Responses:**
 
-- 201: Success
+- 201: Created
 - 400: [`ProblemDetails`](../../schemas/ProblemDetails.md) — Bad Request
 
 ---
@@ -64,6 +70,8 @@ Operation ID: `InventoryPost`
 **Patch an inventory item - update only the values present in the request. Only updates items that already exist - does not create new inventory entries. The item is identified by SkuId and WarehouseCode (and optionally VirtualWarehouseCode). Quantities (Inventory / ReservedInventory) are not patchable here - use ProcessInventoryTransactions (delta) or UpdateMany (total) for those.**
 
 Operation ID: `InventoryPatchInventoryItem`
+
+**Required role:** one of `ApiOwner`, `Admin`, `InventoryAdmin`.
 
 **Request body:** [`OmniumInventoryItemPatch`](../../schemas/OmniumInventoryItemPatch.md) — Patch request containing the identifiers and fields to update
 
@@ -80,6 +88,8 @@ Operation ID: `InventoryPatchInventoryItem`
 **Deletes inventory for multiple skus, for selected warehouses**
 
 Operation ID: `InventoryDeleteMany`
+
+**Required role:** one of `ApiOwner`, `Admin`, `InventoryAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -100,11 +110,13 @@ Operation ID: `InventoryDeleteMany`
 
 Operation ID: `InventoryAddMany`
 
+**Required role:** one of `ApiOwner`, `Admin`, `InventoryAdmin`.
+
 **Request body:** List<[`OmniumInventoryItem`](../../schemas/OmniumInventoryItem.md)> — A list of inventory items objects that needs to be added to the OMS
 
 **Responses:**
 
-- 201: Success
+- 201: Created
 - 400: [`ProblemDetails`](../../schemas/ProblemDetails.md) — Bad Request
 
 ---
@@ -114,6 +126,8 @@ Operation ID: `InventoryAddMany`
 **Update inventory**
 
 Operation ID: `InventoryUpdate`
+
+**Required role:** one of `ApiOwner`, `Admin`, `InventoryAdmin`.
 
 **Request body:** [`OmniumInventoryItem`](../../schemas/OmniumInventoryItem.md) — The inventory object to be updated in the OMS
 
@@ -129,6 +143,8 @@ Operation ID: `InventoryUpdate`
 **Update a range of inventory items to the OMS.**
 
 Operation ID: `InventoryUpdateMany`
+
+**Required role:** one of `ApiOwner`, `Admin`, `InventoryAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -160,6 +176,8 @@ Example:
     "isReservedInventoryOverwritten": false
 }
 
+**Required role:** one of `ApiOwner`, `Admin`, `InventoryAdmin`.
+
 **Request body:** [`OmniumInventoryUpdateManyRequest`](../../schemas/OmniumInventoryUpdateManyRequest.md) — Inventory items, optional reason text, optional reason code and optional transaction type
 
 **Responses:**
@@ -174,6 +192,8 @@ Example:
 **Perform inventory updates by specifying delta instead of total. Supports multiple updates to the same inventory item in the same request. Concurrent requests for the same inventory item are applied one after the other. If an item keeps changing under concurrent writers the request returns 409 Conflict listing the updates that were not applied; every other update in the request is persisted.**
 
 Operation ID: `InventoryProcessInventoryTransactions`
+
+**Required role:** one of `ApiOwner`, `Admin`, `InventoryAdmin`.
 
 **Request body:** List<[`OmniumInventoryUpdate`](../../schemas/OmniumInventoryUpdate.md)> — List of Inventory updates object
 
@@ -191,6 +211,8 @@ Operation ID: `InventoryProcessInventoryTransactions`
 
 Operation ID: `InventoryIncreaseReservedInventory`
 
+**Required role:** one of `ApiOwner`, `Admin`, `InventoryAdmin`.
+
 **Request body:** List<[`OmniumIncreaseReservedInventoryRequest`](../../schemas/OmniumIncreaseReservedInventoryRequest.md)> — List of reservation increase requests
 
 **Responses:**
@@ -205,6 +227,8 @@ Operation ID: `InventoryIncreaseReservedInventory`
 **Decrease reserved inventory for one or more inventory items. Only the reserved inventory level is changed - physical inventory is left untouched. Reserved inventory will not go below zero.**
 
 Operation ID: `InventoryDecreaseReservedInventory`
+
+**Required role:** one of `ApiOwner`, `Admin`, `InventoryAdmin`.
 
 **Request body:** List<[`OmniumDecreaseReservedInventoryRequest`](../../schemas/OmniumDecreaseReservedInventoryRequest.md)> — List of reservation decrease requests
 
@@ -221,6 +245,8 @@ Operation ID: `InventoryDecreaseReservedInventory`
 
 Operation ID: `InventoryRecalculateReservedInventory`
 
+**Required role:** one of `ApiOwner`, `Admin`, `InventoryAdmin`.
+
 **Responses:**
 
 - 200: Success
@@ -232,6 +258,8 @@ Operation ID: `InventoryRecalculateReservedInventory`
 **Recalculates reserved inventory for the supplied SKUs only. The recalculation runs in the background and the request returns immediately.**
 
 Operation ID: `InventoryRecalculateReservedInventoryForSkus`
+
+**Required role:** one of `ApiOwner`, `Admin`, `InventoryAdmin`.
 
 **Request body:** List<string> — SKUs to recalculate reserved inventory for. At least one is required.
 
@@ -251,6 +279,8 @@ Operation ID: `InventoryScroll`
 The scroll Id can be obtained from a standard search request that supports scrolling.
            Scrolling is not intended for real time user requests, but rather for processing large amounts of data.
 
+**Required role:** one of `ApiOwner`, `Admin`, `InventoryAdmin`, `InventoryRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `id` | path | string | Yes | The scroll id is passed on the request the next batch of data from the original request. |
@@ -259,6 +289,7 @@ The scroll Id can be obtained from a standard search request that supports scrol
 
 - 200: [`OmniumInventoryItemOmniumResult`](../../schemas/OmniumInventoryItemOmniumResult.md) — Success
 - 404: [`ProblemDetails`](../../schemas/ProblemDetails.md) — Not Found
+- 503: string — Server Error
 
 ---
 
@@ -305,6 +336,10 @@ Notice that the 'scrollId' property has been populated as totalHits exceeds 1000
     }
 
 Please note that if the total amount is larger than 2000, the response will contain a Scroll ID which can be used with the Scroll endpoint to fetch all remaining items.
+If you do not fetch the remaining items, set "isScrollDisabled" to true. The response then contains the first 2000 items and no Scroll ID.
+Not sure? Set "isScrollDisabled" to true, and read more about scrolling in our documentation: https://docs.omnium.no/docs/Integrations/scrolling
+
+**Required role:** one of `ApiOwner`, `Admin`, `InventoryAdmin`, `InventoryRead`.
 
 **Request body:** [`OmniumInventorySearchRequest`](../../schemas/OmniumInventorySearchRequest.md) — The InventorySearchRequest contains properties for filtering inventory
 
@@ -324,6 +359,8 @@ Operation ID: `InventoryScrollTransactions`
 The scroll Id can be obtained from a standard search request that supports scrolling.
            Scrolling is not intended for real time user requests, but rather for processing large amounts of data.
 
+**Required role:** one of `ApiOwner`, `Admin`, `InventoryAdmin`, `InventoryRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `id` | path | string | Yes | The scroll id is passed on the request the next batch of data from the original request. |
@@ -332,6 +369,7 @@ The scroll Id can be obtained from a standard search request that supports scrol
 
 - 200: [`OmniumInventoryTransactionOmniumResult`](../../schemas/OmniumInventoryTransactionOmniumResult.md) — Success
 - 404: [`ProblemDetails`](../../schemas/ProblemDetails.md) — Not Found
+- 503: string — Server Error
 
 ---
 
@@ -368,6 +406,16 @@ Sample request for all transactions within a date range. Page is left out, so th
        "to": "2024-01-31T23:59:59Z"
     }
 
+Sample request for the transactions in the stores of two store groups:
+
+    POST /api/inventory/searchtransactions
+    {
+       "storeGroupIds": ["North", "South"],
+       "from": "2024-01-01T00:00:00Z",
+       "take": 100,
+       "page": 1
+    }
+
 Sample response to a request without page if the number of inventory transactions exceeds 2000 (totalHits).
 
 Notice that the 'scrollId' property has been populated as totalHits exceeds 2000, meaning that you should use the ScrollTransactions endpoint to fetch remaining inventory transactions
@@ -392,6 +440,8 @@ Notice that the 'scrollId' property has been populated as totalHits exceeds 2000
 
 Please note that take and page return that page only, with at most 2000 transactions, and that page multiplied by take can be at most 20000. To fetch all transactions, leave out page: the response then contains the first 2000, and if the total amount is larger than 2000, a Scroll ID which can be used with the ScrollTransactions endpoint to fetch all remaining transactions.
 
+**Required role:** one of `ApiOwner`, `Admin`, `InventoryAdmin`, `InventoryRead`.
+
 **Request body:** [`OmniumInventoryTransactionSearchRequest`](../../schemas/OmniumInventoryTransactionSearchRequest.md) — The search request contains properties for filtering inventory transactions
 
 **Responses:**
@@ -406,6 +456,8 @@ Please note that take and page return that page only, with at most 2000 transact
 **Transfer inventory between locations within a warehouse, or assign unlocated stock to a location**
 
 Operation ID: `InventoryTransferLocation`
+
+**Required role:** one of `ApiOwner`, `Admin`, `InventoryAdmin`.
 
 **Request body:** [`OmniumLocationTransferRequest`](../../schemas/OmniumLocationTransferRequest.md)
 
@@ -422,6 +474,8 @@ Operation ID: `InventoryTransferLocation`
 
 Operation ID: `InventorySetDefaultLocation`
 
+**Required role:** one of `ApiOwner`, `Admin`, `InventoryAdmin`.
+
 **Request body:** [`OmniumSetDefaultLocationRequest`](../../schemas/OmniumSetDefaultLocationRequest.md)
 
 **Responses:**
@@ -437,6 +491,8 @@ Operation ID: `InventorySetDefaultLocation`
 
 Operation ID: `InventoryUpdateAtp`
 
+**Required role:** one of `ApiOwner`, `Admin`, `InventoryAdmin`.
+
 **Request body:** List<[`OmniumInventoryAtpUpdate`](../../schemas/OmniumInventoryAtpUpdate.md)> — List of ATP updates, each targeting a specific SKU and warehouse
 
 **Responses:**
@@ -451,6 +507,8 @@ Operation ID: `InventoryUpdateAtp`
 **Patch many inventory items - update only the values present in each request. Only updates items that already exist - does not create new inventory entries. Each item is identified by SkuId and WarehouseCode (and optionally VirtualWarehouseCode). Quantities (Inventory / ReservedInventory) are not patchable here.**
 
 Operation ID: `InventoryPatchMany`
+
+**Required role:** one of `ApiOwner`, `Admin`, `InventoryAdmin`.
 
 **Request body:** List<[`OmniumInventoryItemPatch`](../../schemas/OmniumInventoryItemPatch.md)> — List of patch requests
 

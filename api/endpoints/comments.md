@@ -17,6 +17,8 @@ Operation ID: `CommentsGet`
 
 Only used for Project comments at the moment. For comments related to other objects comments should be managed on the objects themselves or through dedicated endpoints.
 
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`, `OrderRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `commentId` | path | string | Yes |  |
@@ -35,6 +37,8 @@ Only used for Project comments at the moment. For comments related to other obje
 Operation ID: `CommentsDelete`
 
 Only used for Project comments at the moment. For comments related to other objects comments should be managed on the objects themselves or through dedicated endpoints.
+
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -55,6 +59,8 @@ Operation ID: `CommentsSearch`
 
 Only used for Project comments at the moment. For comments related to other objects comments should be managed on the objects themselves or through dedicated endpoints.
 
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`, `OrderRead`.
+
 **Request body:** [`OmniumCommentSearchRequest`](../schemas/OmniumCommentSearchRequest.md) — Search request object for comments
 
 **Responses:**
@@ -73,6 +79,8 @@ Operation ID: `CommentsAdd`
 
 Only used for Project comments at the moment. For comments related to other objects comments should be managed on the objects themselves or through dedicated endpoints.
 
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`.
+
 **Request body:** [`OmniumComment`](../schemas/OmniumComment.md) — Omnium Comment object
 
 **Responses:**
@@ -89,6 +97,8 @@ Only used for Project comments at the moment. For comments related to other obje
 Operation ID: `CommentsUpdate`
 
 Only used for Project comments at the moment. For comments related to other objects comments should be managed on the objects themselves or through dedicated endpoints.
+
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`, `OrderRead`.
 
 **Request body:** [`OmniumCommentPatch`](../schemas/OmniumCommentPatch.md) — Customer comment to patch
 

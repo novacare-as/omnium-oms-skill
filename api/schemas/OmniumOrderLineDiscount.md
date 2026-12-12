@@ -6,7 +6,6 @@ For line-item discounts from FixedPrice or MultiBuys promotions, the discount am
 
 **Fields:**
 
-- `discountAmountPrItem`: number (decimal) — The discount amount per single item/unit on this order line. Total line discount = DiscountAmountPrItem * Quantity Example: For a "3 for 2" promotion where each item is normally 100, this would be ~33.33 (the discount portion per item).
 - `discountId`: string, nullable — Unique identifier for this discount. Used to track and reference specific discount instances.
 - `discountAmount`: number (decimal) — The calculated discount amount in the order's currency. This is the actual monetary value that will be deducted from the order/line total. For percentage-based discounts, this is calculated from DiscountValue.
 - `maxDiscountAmount`: number (decimal) — Maximum cap for the discount amount. Useful for percentage discounts where you want to limit the maximum deduction. Example: "20% off, maximum 100 NOK" - set DiscountValue=20, RewardType="Percentage", MaxDiscountAmount=100
@@ -23,3 +22,4 @@ For line-item discounts from FixedPrice or MultiBuys promotions, the discount am
 - `promotionMultiBuyReward`: [`OmniumPromotionMultiBuyReward`](OmniumPromotionMultiBuyReward.md)
 - `promotionFixedPriceReward`: [`OmniumPromotionFixedPriceReward`](OmniumPromotionFixedPriceReward.md)
 - `promotionKitReward`: [`OmniumDiscountKitReward`](OmniumDiscountKitReward.md)
+- `discountAmountPrItem`: number (decimal) — The discount amount per single item/unit on this order line. Total line discount = DiscountAmountPrItem * Quantity Example: For a "3 for 2" promotion where each item is normally 100, this would be ~33.33 (the discount portion per item).

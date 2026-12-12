@@ -561,7 +561,8 @@ PUT /api/Cart/C12345/AddShipments
   {
     "shipmentId": "1",
     "shippingMethodName": "Standard_Shipping",
-    "warehouseCode": "oslo-warehouse"
+    "warehouseCode": "oslo-warehouse",
+    "shippingSubTotal": 49.00
   }
 ]
 ```
@@ -569,6 +570,7 @@ PUT /api/Cart/C12345/AddShipments
 **Note**:
 
 *   The `StoreId` on the order level identifies where the order is sold from, and `warehouseCode` on the shipment(s) identifies where the order will be sent from
+*   Set `shippingSubTotal` to the price `GetShippingOptions` returned for the selected method. Omnium does not look up the price when you add the shipment, so a shipment without `shippingSubTotal` costs 0
 
 ### Add Payment to Cart
 

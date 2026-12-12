@@ -15,6 +15,8 @@ Common conventions and standard error responses (429, 500) are in `api/_INDEX.md
 
 Operation ID: `ImagesDeliveryGetImageUrl`
 
+**Required role:** one of `Admin`, `ApiUser`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `url` | query | string | No | Complete url to the image |
@@ -37,6 +39,8 @@ Operation ID: `ProductsGetNextProductNumber`
 
 Requires that ProductNumberOptions is configured, with auto create enabled.
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `marketId` | query | string | No | Optional: Provide if multiple ProductNumberOptions configured |
@@ -55,12 +59,14 @@ Requires that ProductNumberOptions is configured, with auto create enabled.
 
 Operation ID: `ProductsCreateProductStatistics`
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`, `ProductRead`.
+
 **Request body:** [`OmniumProductStatisticsSearchRequest`](../schemas/OmniumProductStatisticsSearchRequest.md) — Search request
 
 **Responses:**
 
 - 200: [`OmniumProductSales`](../schemas/OmniumProductSales.md) — Product statistics returned
-- 204: Success
+- 204: No Content
 - 400: string — Search request is not valid
 - 404: [`ProblemDetails`](../schemas/ProblemDetails.md) — Not Found
 
@@ -71,6 +77,8 @@ Operation ID: `ProductsCreateProductStatistics`
 **Get product options for product**
 
 Operation ID: `ProductsGetProductOptions`
+
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`, `ProductRead`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|

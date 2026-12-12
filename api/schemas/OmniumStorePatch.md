@@ -9,9 +9,9 @@ Physical store, Web shop, Warehouse, or other department of the company
 - `storeGroupId`: string, nullable — Store group ID
 - `address`: [`OmniumStoreAddress`](OmniumStoreAddress.md)
 - `shippingAddress`: [`OmniumStoreAddress`](OmniumStoreAddress.md)
-- `availableOnMarkets`: List<string>, nullable, max length 250 — A list of market ids
-- `availableWarehouses`: List<[`OmniumStoreWarehousePatch`](OmniumStoreWarehousePatch.md)>, nullable, max length 250 — A list of available warehouses
-- `availableReturnLocations`: List<[`OmniumStoreWarehousePatch`](OmniumStoreWarehousePatch.md)>, nullable, max length 250 — A list of available return locations
+- `availableOnMarkets`: List<string>, nullable — A list of market ids
+- `availableWarehouses`: List<[`OmniumStoreWarehousePatch`](OmniumStoreWarehousePatch.md)>, nullable — A list of available warehouses
+- `availableReturnLocations`: List<[`OmniumStoreWarehousePatch`](OmniumStoreWarehousePatch.md)>, nullable — A list of available return locations
 - `phoneNumber`: string, nullable — Store phone number
 - `email`: string, nullable — Store e-mail
 - `comment`: string, nullable — Comment or description of the store
@@ -28,29 +28,29 @@ Physical store, Web shop, Warehouse, or other department of the company
 - `fridayOpeningHours`: [`OmniumOpeningHoursPatch`](OmniumOpeningHoursPatch.md)
 - `saturdayOpeningHours`: [`OmniumOpeningHoursPatch`](OmniumOpeningHoursPatch.md)
 - `sundayOpeningHours`: [`OmniumOpeningHoursPatch`](OmniumOpeningHoursPatch.md)
-- `additionalOpeningHours`: List<[`OmniumSpecialOpeningHoursPatch`](OmniumSpecialOpeningHoursPatch.md)>, nullable, max length 250 — Additional opening hours at specific dates, overriding regular opening hours. For instance during holidays.
+- `additionalOpeningHours`: List<[`OmniumSpecialOpeningHoursPatch`](OmniumSpecialOpeningHoursPatch.md)>, nullable — Additional opening hours at specific dates, overriding regular opening hours. For instance during holidays.
 - `useCustomPickLimits`: boolean, nullable — Indicates if this store uses custom pick limits instead of global settings
 - `storePickLimit`: string, nullable — Time limit for store to pick an order
 - `storeExtendedPickLimit`: string, nullable — Extended time limit for store to pick an order
 - `customerPickupDeadlineLimit`: string, nullable — Time limit for customer to pick up their order
-- `externalIds`: List<string>, nullable, max length 250 — Store IDs from external systems
-- `externalIdsList`: List<[`OmniumExternalId`](OmniumExternalId.md)>, nullable, max length 250 — IDs from external systems (key value list)
+- `externalIds`: List<string>, nullable — Store IDs from external systems
+- `externalIdsList`: List<[`OmniumExternalId`](OmniumExternalId.md)>, nullable — IDs from external systems (key value list)
 - `isWarehouse`: boolean, nullable — True if store can have inventory
 - `isPrimaryWarehouse`: boolean, nullable — True if this is a primary company warehouse
 - `isPublicVisible`: boolean, nullable — True if store information should be visible to end customers
 - `isWebWarehouse`: boolean, nullable — True if warehouse inventory should be available for sale on web
 - `isPrimaryStore`: boolean, nullable — True if this store is the primary store
-- `properties`: List<[`OmniumPropertyItem`](OmniumPropertyItem.md)>, nullable, max length 250 — Custom properties
+- `properties`: List<[`OmniumPropertyItem`](OmniumPropertyItem.md)>, nullable — Custom properties
 - `shortDescription`: string, nullable — Short store description
 - `description`: string, nullable — Full store description
 - `imageUrl`: string, nullable — Url to store image
 - `logoUrl`: string, nullable — Url to store logo
-- `employees`: List<[`OmniumEmployee`](OmniumEmployee.md)>, nullable, max length 250 — List of employees at store
-- `notificationEmailAddresses`: List<string>, nullable, max length 250 — Email addresses used for notifications(recipient)
-- `notificationPhoneNumbers`: List<string>, nullable, max length 250 — Phone numbers used for notifications(recipient)
+- `employees`: List<[`OmniumEmployee`](OmniumEmployee.md)>, nullable — List of employees at store
+- `notificationEmailAddresses`: List<string>, nullable — Email addresses used for notifications(recipient)
+- `notificationPhoneNumbers`: List<string>, nullable — Phone numbers used for notifications(recipient)
 - `documentFooter`: string, nullable — Footer in documents like order receipt pdf. If store does not have value, fallback to document footer on market
 - `isInactive`: boolean, nullable — Store is inactive (soft delete)
-- `storeRoleIds`: List<string>, nullable, max length 250 — Roles the store has
+- `storeRoleIds`: List<string>, nullable — Roles the store has
 - `organizationalNumber`: string, nullable — Organizational number of the store
 - `accountingDimensionCode`: string, nullable — Store dimension/account code emitted on accounting postings (e.g. inter-store cost-transfer lines). Falls back to the store id when not set.
 - `stockBuffer`: number (decimal), nullable — Stock buffer quantity subtracted from available inventory for this store. Null leaves the existing value unchanged (use OmniumStore PUT to clear back to market/global fallback).

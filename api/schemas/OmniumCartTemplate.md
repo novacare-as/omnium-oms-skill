@@ -11,7 +11,7 @@ A cart templates contains a cart and meta data
 - `modified`: string (date-time) — Modified
 - `created`: string (date-time) — Created
 - `name`: string, nullable — Name of the cart template
-- `properties`: List<[`OmniumPropertyItem`](OmniumPropertyItem.md)>, nullable, max length 250 — Additional properties / meta data
+- `properties`: List<[`OmniumPropertyItem`](OmniumPropertyItem.md)>, nullable — Additional properties / meta data
 
 **Used directly by endpoints in:**
 

@@ -39,6 +39,8 @@ can see *that* an `Authorization` header is configured without being shown its v
 ]
 ```
 
+**Required role:** one of `ApiOwner`, `Admin`, `SettingsAdmin`, `SettingsRead`.
+
 **Responses:**
 
 - 200: List<[`OmniumEventSubscription`](../../schemas/OmniumEventSubscription.md)> — Subscriptions returned. Credentials are omitted.
@@ -113,6 +115,8 @@ typo produces a subscription that never delivers — use `Test` to confirm it be
 Omitting `filters` entirely subscribes to **every** event for the tenant. An empty or omitted
 list inside `filters` places no restriction on that one dimension rather than matching nothing.
 
+**Required role:** one of `ApiOwner`, `Admin`, `SettingsAdmin`.
+
 **Request body:** [`OmniumEventSubscription`](../../schemas/OmniumEventSubscription.md) — The subscription to create.
 
 **Responses:**
@@ -132,6 +136,8 @@ Operation ID: `EventSubscriptionsGetById`
 Same credential rule as the list endpoint: `clientSecret` and credential header values are
 `null`. This is the call to make before a `PUT`, since the object you get back is the correct
 starting point for a replacement.
+
+**Required role:** one of `ApiOwner`, `Admin`, `SettingsAdmin`, `SettingsRead`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -196,6 +202,8 @@ The nulls here are exactly what `GET` returned, and they leave the stored secret
 
 An `id` in the body is ignored; the one in the route wins.
 
+**Required role:** one of `ApiOwner`, `Admin`, `SettingsAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `id` | path | string | Yes | Id of the subscription to replace. |
@@ -219,6 +227,8 @@ Operation ID: `EventSubscriptionsDelete`
 Events already queued for delivery are not recalled, so a subscription using
 `useQueueDelivery` can still deliver a handful of events shortly after it is deleted. To stop
 delivery immediately, `PUT` it with `isActive: false` instead.
+
+**Required role:** one of `ApiOwner`, `Admin`, `SettingsAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -252,6 +262,8 @@ behind it are all configuration answers rather than server faults.
 ```json
 { "isSuccess": false, "message": null, "errorMessage": "401 Unauthorized", "responseContent": "{\"error\":\"invalid token\"}" }
 ```
+
+**Required role:** one of `ApiOwner`, `Admin`, `SettingsAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -291,6 +303,8 @@ saying whether market, store, store-group, warehouse and property filtering appl
   "markets": [{ "value": "NOR", "displayName": "Norway" }]
 }
 ```
+
+**Required role:** one of `ApiOwner`, `Admin`, `SettingsAdmin`, `SettingsRead`.
 
 **Responses:**
 

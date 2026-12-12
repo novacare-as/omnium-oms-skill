@@ -15,6 +15,8 @@ Common conventions and standard error responses (429, 500) are in `api/_INDEX.md
 
 Operation ID: `PrivateCustomersPost`
 
+**Required role:** one of `ApiOwner`, `Admin`, `CustomerAdmin`.
+
 **Request body:** [`OmniumPrivateCustomer`](../../schemas/OmniumPrivateCustomer.md) — The customer object to be stored in the OMS
 
 **Responses:**
@@ -30,6 +32,8 @@ Operation ID: `PrivateCustomersPost`
 
 Operation ID: `PrivateCustomersAddMany`
 
+**Required role:** one of `ApiOwner`, `Admin`, `CustomerAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `exportCustomers` | query | boolean | No | If true - Omnium will trigger configured connectors to export updated customers |
@@ -39,7 +43,7 @@ Operation ID: `PrivateCustomersAddMany`
 **Responses:**
 
 - 200: string — Success
-- 201: Success
+- 201: Created
 - 400: string — Bad Request
 
 ---
@@ -50,6 +54,8 @@ Operation ID: `PrivateCustomersAddMany`
 
 Operation ID: `PrivateCustomersAddOrUpdateMany`
 
+**Required role:** one of `ApiOwner`, `Admin`, `CustomerAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `exportCustomers` | query | boolean | No | If true - Omnium will trigger configured connectors to export updated customers |
@@ -58,7 +64,7 @@ Operation ID: `PrivateCustomersAddOrUpdateMany`
 
 **Responses:**
 
-- 201: Success
+- 201: Created
 - 400: string — Bad Request
 
 ---
@@ -68,6 +74,8 @@ Operation ID: `PrivateCustomersAddOrUpdateMany`
 **Update private customer**
 
 Operation ID: `PrivateCustomersUpdate`
+
+**Required role:** one of `ApiOwner`, `Admin`, `CustomerAdmin`.
 
 **Request body:** [`OmniumPrivateCustomer`](../../schemas/OmniumPrivateCustomer.md) — The customer object to be updated in the OMS
 
@@ -85,6 +93,8 @@ Operation ID: `PrivateCustomersUpdate`
 
 Operation ID: `PrivateCustomersPatchPrivateCustomer`
 
+**Required role:** one of `ApiOwner`, `Admin`, `CustomerAdmin`.
+
 **Request body:** [`OmniumPrivateCustomerPatch`](../../schemas/OmniumPrivateCustomerPatch.md) — Private customer patch. Only properties with value will be updated.
 
 **Responses:**
@@ -100,6 +110,8 @@ Operation ID: `PrivateCustomersPatchPrivateCustomer`
 **Patch many private customers in one call. For each patch only properties with a value are updated - the rest are left unchanged. Changed customers are indexed in bulk. Only existing customers are processed - unknown customers are skipped and returned in NotFoundIds. Max size in batch is 100.**
 
 Operation ID: `PrivateCustomersPatchManyPrivateCustomers`
+
+**Required role:** one of `ApiOwner`, `Admin`, `CustomerAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -120,6 +132,8 @@ Operation ID: `PrivateCustomersPatchManyPrivateCustomers`
 
 Operation ID: `PrivateCustomersGet`
 
+**Required role:** one of `ApiOwner`, `Admin`, `CustomerAdmin`, `CustomerRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `id` | path | string | Yes | The customer identifier. |
@@ -137,6 +151,8 @@ Operation ID: `PrivateCustomersGet`
 
 Operation ID: `PrivateCustomersDelete`
 
+**Required role:** one of `ApiOwner`, `Admin`, `CustomerAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `id` | path | string | Yes | ID of the customer to delete |
@@ -153,6 +169,8 @@ Operation ID: `PrivateCustomersDelete`
 **Gets customer and related customer club membership info. Customer must have registered phone number and be connected to the specified store.**
 
 Operation ID: `PrivateCustomersGetCustomerByPhoneAndStore`
+
+**Required role:** one of `ApiOwner`, `Admin`, `CustomerAdmin`, `CustomerRead`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -172,6 +190,8 @@ Operation ID: `PrivateCustomersGetCustomerByPhoneAndStore`
 
 Operation ID: `PrivateCustomersAnonymizeCustomer`
 
+**Required role:** one of `ApiOwner`, `Admin`, `CustomerAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `id` | query | string | Yes | ID of the customer to anonymize |
@@ -190,6 +210,8 @@ Operation ID: `PrivateCustomersAnonymizeCustomer`
 
 Operation ID: `PrivateCustomersGetPrivateCustomerInformation`
 
+**Required role:** one of `ApiOwner`, `Admin`, `CustomerAdmin`, `CustomerRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `id` | path | string | Yes | ID of the customer |
@@ -206,6 +228,8 @@ Operation ID: `PrivateCustomersGetPrivateCustomerInformation`
 **Add a new consent for the customer**
 
 Operation ID: `PrivateCustomersAddConsent`
+
+**Required role:** one of `ApiOwner`, `Admin`, `CustomerAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -227,6 +251,8 @@ Operation ID: `PrivateCustomersAddConsent`
 
 Operation ID: `PrivateCustomersAddManyConsents`
 
+**Required role:** one of `ApiOwner`, `Admin`, `CustomerAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `exportCustomers` | query | boolean | No | If true - Omnium will trigger configured connectors to export updated customers |
@@ -246,6 +272,8 @@ Operation ID: `PrivateCustomersAddManyConsents`
 
 Operation ID: `PrivateCustomersGetConsentsForCustomer`
 
+**Required role:** one of `ApiOwner`, `Admin`, `CustomerAdmin`, `CustomerRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `id` | path | string | Yes | ID of the customer |
@@ -263,6 +291,8 @@ Operation ID: `PrivateCustomersGetConsentsForCustomer`
 
 Operation ID: `PrivateCustomersSearch`
 
+**Required role:** one of `ApiOwner`, `Admin`, `CustomerAdmin`, `CustomerRead`.
+
 **Request body:** [`OmniumCustomerSearchRequest`](../../schemas/OmniumCustomerSearchRequest.md) — Search request
 
 **Responses:**
@@ -279,6 +309,8 @@ Operation ID: `PrivateCustomersScrollSearch`
 
 Scrolling is not intended for real time user requests, but rather for processing large amounts of data. Only use scroll endpoints if you intend to fetch all items returned by the search request.
            Paging (take, page) is disabled for scroll searches.
+
+**Required role:** one of `ApiOwner`, `Admin`, `CustomerAdmin`, `CustomerRead`.
 
 **Request body:** [`OmniumCustomerSearchRequest`](../../schemas/OmniumCustomerSearchRequest.md)
 
@@ -298,6 +330,8 @@ Operation ID: `PrivateCustomersScroll`
 The scroll Id can be obtained from a standard search request that supports scrolling.
            Scrolling is not intended for real time user requests, but rather for processing large amounts of data.
 
+**Required role:** one of `ApiOwner`, `Admin`, `CustomerAdmin`, `CustomerRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `id` | path | string | Yes | The scroll id is passed on the request the next batch of data from the original request. |
@@ -305,6 +339,8 @@ The scroll Id can be obtained from a standard search request that supports scrol
 **Responses:**
 
 - 200: [`OmniumPrivateCustomerOmniumResult`](../../schemas/OmniumPrivateCustomerOmniumResult.md) — Success
+- 404: string — Not Found
+- 503: string — Server Error
 
 ---
 
@@ -315,6 +351,8 @@ The scroll Id can be obtained from a standard search request that supports scrol
 Operation ID: `PrivateCustomersGetCustomerClubMember`
 
 NB! Only to be used when customer club is enabled/added to the license for tenant. Send email to support@omnium.no if you need more information.
+
+**Required role:** one of `ApiOwner`, `Admin`, `CustomerAdmin`, `CustomerRead`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -335,6 +373,8 @@ Operation ID: `PrivateCustomersAddNewCustomerClubMember`
 
 NB! Only to be used when customer club is enabled/added to the license for tenant. Send email to support@omnium.no if you need more information.
 
+**Required role:** one of `ApiOwner`, `Admin`, `CustomerAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `id` | path | string | Yes | ID of the customer |
@@ -353,6 +393,8 @@ NB! Only to be used when customer club is enabled/added to the license for tenan
 Operation ID: `PrivateCustomersAddNewPendingCustomerClubMember`
 
 NB! Only to be used when customer club is enabled/added to the license for tenant. Send email to support@omnium.no if you need more information.
+
+**Required role:** one of `ApiOwner`, `Admin`, `CustomerAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -374,6 +416,8 @@ NB! Only to be used when customer club is enabled/added to the license for tenan
 Operation ID: `PrivateCustomersAddNewCustomerClubMemberWithConsentList`
 
 NB! Only to be used when customer club is enabled/added to the license for tenant. Send email to support@omnium.no if you need more information.
+
+**Required role:** one of `ApiOwner`, `Admin`, `CustomerAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -397,6 +441,8 @@ Operation ID: `PrivateCustomersUpdateCustomerClubMemberConsentList`
 
 NB! Only to be used when customer club is enabled/added to the license for tenant. Send email to support@omnium.no if you need more information.
 
+**Required role:** one of `ApiOwner`, `Admin`, `CustomerAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `id` | path | string | Yes | ID of the customer |
@@ -419,6 +465,8 @@ Operation ID: `PrivateCustomersAddNewCustomerClubMemberWithPatch`
 
 NB! Only to be used when customer club is enabled/added to the license for tenant. Send email to support@omnium.no if you need more information.
 
+**Required role:** one of `ApiOwner`, `Admin`, `CustomerAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `id` | path | string | Yes | ID of the customer |
@@ -439,6 +487,8 @@ NB! Only to be used when customer club is enabled/added to the license for tenan
 Operation ID: `PrivateCustomersUpdateCustomerClubMemberWithPatch`
 
 NB! Only to be used when customer club is enabled/added to the license for tenant. Send email to support@omnium.no if you need more information.
+
+**Required role:** one of `ApiOwner`, `Admin`, `CustomerAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -462,6 +512,8 @@ Operation ID: `PrivateCustomersUpdateCustomerClubMemberInterests`
 
 NB! Only to be used when customer club is enabled/added to the license for tenant. Send email to support@omnium.no if you need more information.
 
+**Required role:** one of `ApiOwner`, `Admin`, `CustomerAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `id` | path | string | Yes | Member id |
@@ -483,6 +535,8 @@ Operation ID: `PrivateCustomersRemoveCustomerClubMember`
 
 NB! Only to be used when customer club is enabled/added to the license for tenant. Send email to support@omnium.no if you need more information.
 
+**Required role:** one of `ApiOwner`, `Admin`, `CustomerAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `id` | path | string | Yes | ID of the customer |
@@ -490,7 +544,7 @@ NB! Only to be used when customer club is enabled/added to the license for tenan
 **Responses:**
 
 - 200: Updated customer club member
-- 204: Success
+- 204: No Content
 - 400: string — Could not remove customer club member
 - 404: string — Club member not found, or customer not found
 
@@ -504,11 +558,13 @@ Operation ID: `PrivateCustomersAddOrUpdateManyCustomerClubMembers`
 
 NB! Only to be used when customer club is enabled/added to the license for tenant. Send email to support@omnium.no if you need more information.
 
+**Required role:** one of `ApiOwner`, `Admin`, `CustomerAdmin`.
+
 **Request body:** List<[`OmniumCustomerClubMember`](../../schemas/OmniumCustomerClubMember.md)> — A list of customerClubMembers objects that needs to be added/updated to the OMS
 
 **Responses:**
 
-- 201: Success
+- 201: Created
 - 400: string — Bad Request
 
 ---
@@ -520,6 +576,8 @@ NB! Only to be used when customer club is enabled/added to the license for tenan
 Operation ID: `PrivateCustomersGetAllCustomerClubMembers`
 
 NB! Only to be used when customer club is enabled/added to the license for tenant. Send email to support@omnium.no if you need more information.
+
+**Required role:** one of `ApiOwner`, `Admin`, `CustomerAdmin`, `CustomerRead`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -539,6 +597,8 @@ NB! Only to be used when customer club is enabled/added to the license for tenan
 
 Operation ID: `CustomerClubMembersSearch`
 
+**Required role:** one of `ApiOwner`, `Admin`, `CustomerAdmin`, `CustomerRead`.
+
 **Request body:** [`OmniumCustomerClubMemberSearchRequest`](../../schemas/OmniumCustomerClubMemberSearchRequest.md) — Search request object.
 
 **Responses:**
@@ -557,7 +617,9 @@ Operation ID: `PrivateCustomersScrollCustomerClubMembers`
 NB! Only to be used when customer club is enabled/added to the license for tenant. Send email to support@omnium.no if you need more information.
 
             The scroll Id can be obtained from a standard search request that supports scrolling.
-            Scrolling is not intended for real time user requests, but rather for processing large amounts of data.
+            Scrolling is not intended for real time user requests, but rather for processing large amounts of data. Continue until the scroll id is null. The last batch can be empty.
+
+**Required role:** one of `ApiOwner`, `Admin`, `CustomerAdmin`, `CustomerRead`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -566,6 +628,8 @@ NB! Only to be used when customer club is enabled/added to the license for tenan
 **Responses:**
 
 - 200: [`OmniumCustomerClubMemberOmniumResult`](../../schemas/OmniumCustomerClubMemberOmniumResult.md) — Success
+- 404: string — Not Found
+- 503: string — Server Error
 
 ---
 
@@ -576,6 +640,8 @@ NB! Only to be used when customer club is enabled/added to the license for tenan
 Operation ID: `PrivateCustomersGetCustomerClubInterests`
 
 NB! Only to be used when customer club is enabled/added to the license for tenant. Send email to support@omnium.no if you need more information.
+
+**Required role:** one of `ApiOwner`, `Admin`, `CustomerAdmin`, `CustomerRead`.
 
 **Responses:**
 
@@ -601,9 +667,11 @@ least one of those markets, plus all global consent types (those without any mar
 every consent type regardless of market.
 
 Repeat the parameter to filter on several markets, for example:
-{?marketIds=NO&marketIds=SE}
+`?marketIds=NO&marketIds=SE`
 
-Market ids are matched case-insensitively, so {NO} and {no} return the same consent types.
+Market ids are matched case-insensitively, so `NO` and `no` return the same consent types.
+
+**Required role:** one of `ApiOwner`, `Admin`, `CustomerAdmin`, `CustomerRead`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -621,6 +689,8 @@ Market ids are matched case-insensitively, so {NO} and {no} return the same cons
 **Update customer number on customer and all orders**
 
 Operation ID: `PrivateCustomersUpdateCustomerNumber`
+
+**Required role:** one of `ApiOwner`, `Admin`, `CustomerAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -642,6 +712,8 @@ Operation ID: `PrivateCustomersUpdateCustomerNumber`
 Operation ID: `PrivateCustomersGetNextCustomerNumber`
 
 Requires that CustomerNumberOptions is configured, with auto create enabled.
+
+**Required role:** one of `ApiOwner`, `Admin`, `CustomerAdmin`, `CustomerRead`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -698,6 +770,8 @@ Notes:
 - EmailTo, EmailFrom, SenderName, and SmsPhoneNumber will fall back to the store's (or global) default settings in Omnium if not specified.
 - EmailTo falls back to the customer's email. SmsPhoneNumber falls back to the customer's phone.
 
+**Required role:** one of `ApiOwner`, `Admin`, `CustomerAdmin`.
+
 **Request body:** [`OmniumCustomerCommentRequest`](../../schemas/OmniumCustomerCommentRequest.md) — The comment request containing customer ID, comment text, and notification settings
 
 **Responses:**
@@ -735,6 +809,8 @@ Sample request for adding an internal comment with email notification:
        "EmailSubject": "Internal: Customer Follow-up Required",
        "EmailTo": "support@yourcompany.com"
     }
+
+**Required role:** one of `ApiOwner`, `Admin`, `CustomerAdmin`.
 
 **Request body:** [`OmniumCustomerCommentRequest`](../../schemas/OmniumCustomerCommentRequest.md) — The comment request containing customer ID, comment text, and notification settings
 

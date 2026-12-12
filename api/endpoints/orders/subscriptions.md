@@ -19,7 +19,7 @@ Operation ID: `SubscriptionsPost`
 
 **Responses:**
 
-- 201: [`OmniumSubscription`](../../schemas/OmniumSubscription.md) — Success
+- 201: [`OmniumSubscription`](../../schemas/OmniumSubscription.md) — Created
 - 400: string — Bad Request
 
 ---
@@ -35,7 +35,7 @@ Operation ID: `SubscriptionsPut`
 **Responses:**
 
 - 200: [`OmniumSubscription`](../../schemas/OmniumSubscription.md) — Success
-- 201: [`OmniumSubscription`](../../schemas/OmniumSubscription.md) — Success
+- 201: [`OmniumSubscription`](../../schemas/OmniumSubscription.md) — Created
 - 400: string — Bad Request
 
 ---

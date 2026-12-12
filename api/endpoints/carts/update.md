@@ -15,6 +15,8 @@ Common conventions and standard error responses (429, 500) are in `api/_INDEX.md
 
 Operation ID: `CartDeleteCart`
 
+**Required role:** one of `ApiOwner`, `Admin`, `CartAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `cartId` | path | string | Yes |  |
@@ -32,6 +34,8 @@ Operation ID: `CartDeleteCart`
 **Create new empty cart**
 
 Operation ID: `CartCreateCart`
+
+**Required role:** one of `ApiOwner`, `Admin`, `CartAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -65,6 +69,8 @@ Example where one of the products in the bundle has variants. Selected variant f
         }
     ]
 
+**Required role:** one of `ApiOwner`, `Admin`, `CartAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `cartId` | path | string | Yes | Cart to update |
@@ -86,12 +92,15 @@ Example where one of the products in the bundle has variants. Selected variant f
 
 Operation ID: `CartSaveCart`
 
+**Required role:** one of `ApiOwner`, `Admin`, `CartAdmin`.
+
 **Request body:** [`OmniumCart`](../../schemas/OmniumCart.md) — Cart to put
 
 **Responses:**
 
 - 200: [`OmniumCart`](../../schemas/OmniumCart.md) — Cart added and returned
 - 400: string — Cart is invalid
+- 409: string — The cart has been checked out in the last 10 minutes
 
 ---
 
@@ -101,6 +110,8 @@ Operation ID: `CartSaveCart`
 
 Operation ID: `CartRemoveCustomerFromCart`
 
+**Required role:** one of `ApiOwner`, `Admin`, `CartAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `cartId` | path | string | Yes | ID of existing cart (Required) |
@@ -109,6 +120,29 @@ Operation ID: `CartRemoveCustomerFromCart`
 
 - 200: [`OmniumCart`](../../schemas/OmniumCart.md) — Customer is removed from cart, and updated cart is returned
 - 400: string — Bad Request
+- 404: string — Cart does not exist
+
+---
+
+## `PUT /api/Cart/{cartId}/Contexts`
+
+**Replaces the cart's customer contexts and its kickback receiver, stored as links on orderForm.relatedEntities. A customer context is a customer the cart is also priced for: the customer-specific prices and promotions of the context customers apply to the cart in addition to the cart customer's own, and the lowest customer-specific price wins. The kickback receiver is the business customer the sale is attributed to for kickback. Send the full list: links of type "CustomerContext" (the type may be omitted; entity "BusinessCustomer" or "PrivateCustomer", id = customer ID) and at most one link of type "KickbackReceiver" whose id is one of the business customer contexts. Reference, groups and created are set by Omnium. Without a receiver link Omnium picks the receiver: a receiver chosen earlier while its club is still a context, otherwise the club the lines are attributed to (a club's promotion that discounted a line, else the club's price row that priced it; the largest attributed total wins), otherwise the first club that a relation of the cart customer names through a relation type flagged as kickback receiver in the tenant settings, otherwise the first business customer context. A receiver Omnium picked is resolved again whenever the cart is calculated; a sent one stays. An empty list removes every context and the receiver. Other link types on the order form are untouched. Adding a customer to the cart resets the contexts, so set them after the customer.**
+
+Operation ID: `CartSetCartContexts`
+
+**Required role:** one of `ApiOwner`, `Admin`, `CartAdmin`.
+
+| Param | In | Type | Required | Description |
+|-------|----|------|----------|-------------|
+| `cartId` | path | string | Yes | ID of existing cart. (Required) |
+| `customerSpecificPrices` | query | boolean | No | If true (default), the lines are repriced for the cart customer and the contexts. If false, only totals and promotions are recalculated. |
+
+**Request body:** List<[`OmniumRelatedEntity`](../../schemas/OmniumRelatedEntity.md)> — The full list of customer context links and the optional kickback receiver link. (Required, may be empty)
+
+**Responses:**
+
+- 200: [`OmniumCart`](../../schemas/OmniumCart.md) — Contexts are set, and the updated cart is returned
+- 400: string — A link has an unknown type or entity, no id, refers to a customer that does not exist, more than 25 contexts were sent, or the kickback receiver is not one of the business customer contexts
 - 404: string — Cart does not exist
 
 ---
@@ -132,14 +166,16 @@ Example - update the customer email and add a custom property:
         ]
     }
 
-List properties such as {orderForm.payments}, {orderForm.shipments}, {orderForm.discounts} and
-{orderForm.couponCodes} can be merged with add/update/replace semantics - see the corresponding
-{*MergeMode} fields for details.
+List properties such as `orderForm.payments`, `orderForm.shipments`, `orderForm.discounts` and
+`orderForm.couponCodes` can be merged with add/update/replace semantics - see the corresponding
+`*MergeMode` fields for details.
+
+**Required role:** one of `ApiOwner`, `Admin`, `CartAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `cartId` | path | string | Yes | ID of existing cart. (Required) |
-| `returnUpdatedItem` | query | boolean | No | Set to true to include the updated cart in the response as {updatedItem}, avoiding a follow-up GET |
+| `returnUpdatedItem` | query | boolean | No | Set to true to include the updated cart in the response as `updatedItem`, avoiding a follow-up GET |
 
 **Request body:** [`OmniumOrderPatch`](../../schemas/OmniumOrderPatch.md) — Cart patches. Properties with value will be updated
 
@@ -147,6 +183,7 @@ List properties such as {orderForm.payments}, {orderForm.shipments}, {orderForm.
 
 - 200: [`OmniumCartPatchUpdateResult`](../../schemas/OmniumCartPatchUpdateResult.md) — Cart updated successfully
 - 400: string — Cart patch is invalid
+- 409: string — The cart has been checked out in the last 10 minutes, so the patch is not saved
 
 ---
 
@@ -155,6 +192,8 @@ List properties such as {orderForm.payments}, {orderForm.shipments}, {orderForm.
 **Deactivate cart**
 
 Operation ID: `CartDeactivateCart`
+
+**Required role:** one of `ApiOwner`, `Admin`, `CartAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -189,6 +228,8 @@ Sample request for exporting carts to a connector:
     }
 
 If both connectorId and connectorName are provided, connectorId takes priority as it is more specific.
+
+**Required role:** one of `ApiOwner`, `Admin`, `CartAdmin`.
 
 **Request body:** [`OmniumCartExportRequest`](../../schemas/OmniumCartExportRequest.md) — The export request containing connector ID or name and list of cart IDs to export
 

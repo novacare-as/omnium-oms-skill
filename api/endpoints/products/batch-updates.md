@@ -17,6 +17,7 @@ Operation ID: `ProductsPatchMany`
 
 A patch with SkuId and no Id is applied to every product that has this SKU, in all languages. When a variant has the SKU, the patch is applied to that variant and not to its product.
 Set "Patch.Language" to apply it to one language only. Without "Patch.Language", values such as "Patch.Name" are written to all languages.
+A patch with neither Id nor SkuId and with "Patch.Variants" is read as one SkuId patch for each variant, with the Language of the patch when the variant has none. Its other values are not applied, because it names no product.
 A patch with both Id and SkuId identifies the product by Id, and SkuId is a value to update.
 A request cannot have both patches with Id and patches with SkuId and no Id. Such a request returns 400 and changes nothing.
 A request can have at most 1000 patches with SkuId and no Id. A patch with SkuId and no Id cannot set ProductId, or set Id, SkuId, ProductId or Language in "Patch.FieldsToForceNull".
@@ -37,11 +38,13 @@ This is especially useful for list or multi-select properties. Set this to "true
 
 See property summary under schema for more information.
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `excludeProductExport` | query | boolean | No | If this is set to true, Omnium will not export products to external systems |
 
-**Request body:** List<[`OmniumProductPatch`](../../schemas/OmniumProductPatch.md)> — Patch requests. Id or SkuId is required. If neither is set, the patch request will be skipped.
+**Request body:** List<[`OmniumProductPatch`](../../schemas/OmniumProductPatch.md)> — Patch requests. Id or SkuId is required, on the patch or on each of its variants. If neither is set, the patch request will be skipped.
 
 **Responses:**
 
@@ -55,6 +58,8 @@ See property summary under schema for more information.
 **Add multiple products to Omnium**
 
 Operation ID: `ProductsAddMany`
+
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`.
 
 **Request body:** List<[`OmniumProduct`](../../schemas/OmniumProduct.md)>
 
@@ -71,6 +76,8 @@ Operation ID: `ProductsAddMany`
 
 Operation ID: `ProductsDeleteMany`
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`.
+
 **Request body:** List<string> — The Ids of the products to delete (OmniumProduct.Id, e.g 12345_en)
 
 **Responses:**
@@ -86,6 +93,8 @@ Operation ID: `ProductsDeleteMany`
 **Update (add) many products, enriching existing products if they exist ExternalIds will be added or updated. PropertyItems will be overwritten.**
 
 Operation ID: `ProductsUpdateMany`
+
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|

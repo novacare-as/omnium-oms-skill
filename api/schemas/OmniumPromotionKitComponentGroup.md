@@ -1,5 +1,7 @@
 # OmniumPromotionKitComponentGroup
 
+A group of components in a promotion kit.
+
 **Fields:**
 
 - `requiredQuantity`: integer (int32), nullable — Required quantity of items from this component group in the kit. (null == 1 or more).

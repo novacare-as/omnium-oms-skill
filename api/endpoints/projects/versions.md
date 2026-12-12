@@ -15,6 +15,8 @@ Common conventions and standard error responses (429, 500) are in `api/_INDEX.md
 
 Operation ID: `ProjectsVersionsVersionList`
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProjectAdmin`, `ProjectRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `projectId` | path | string | Yes | Project ID to fetch version list for |
@@ -32,6 +34,8 @@ Operation ID: `ProjectsVersionsVersionList`
 **Get specific project version**
 
 Operation ID: `ProjectGetVersion`
+
+**Required role:** one of `ApiOwner`, `Admin`, `ProjectAdmin`, `ProjectRead`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|

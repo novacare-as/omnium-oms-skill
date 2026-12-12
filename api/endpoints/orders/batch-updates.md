@@ -94,6 +94,8 @@ Sample request:
         "orderType": "Online"
     }
 
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `runWorkflow` | query | boolean | No | If true, the workflow will be processed. |
@@ -193,6 +195,8 @@ Sample request:
         "orderType": "Online"
     }
 
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`.
+
 **Request body:** [`OmniumOrder`](../../schemas/OmniumOrder.md) — The order to update/overwrite.
 
 **Responses:**
@@ -210,6 +214,8 @@ Sample request:
 
 Operation ID: `OrdersUpdateMany`
 
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `runWorkflow` | query | boolean | No | If true, workflow will run based on order status. False, will only save updated order |
@@ -218,7 +224,7 @@ Operation ID: `OrdersUpdateMany`
 
 **Responses:**
 
-- 204: Success
+- 204: No Content
 - 400: string — Bad Request
 
 ---
@@ -229,11 +235,13 @@ Operation ID: `OrdersUpdateMany`
 
 Operation ID: `OrdersAddMany`
 
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`.
+
 **Request body:** List<[`OmniumOrder`](../../schemas/OmniumOrder.md)> — A list of Order objects that needs to be added to the OMS
 
 **Responses:**
 
-- 201: Success
+- 201: Created
 - 400: string — Bad Request
 
 ---
@@ -244,9 +252,11 @@ Operation ID: `OrdersAddMany`
 
 Operation ID: `OrdersImportMany`
 
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`.
+
 **Request body:** List<[`OmniumOrder`](../../schemas/OmniumOrder.md)> — A list of Order objects that needs to be imported to the OMS
 
 **Responses:**
 
-- 201: Success
+- 201: Created
 - 400: string — Bad Request

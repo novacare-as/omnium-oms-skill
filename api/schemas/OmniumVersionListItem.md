@@ -1,12 +1,14 @@
 # OmniumVersionListItem
 
+A version of an object in a list of versions. It does not contain the object.
+
 **Fields:**
 
-- `created`: string (date-time)
-- `id`: string, nullable
-- `type`: string, nullable
-- `createdBy`: string, nullable
-- `versionId`: string, nullable
+- `created`: string (date-time) — When the version was created (UTC).
+- `id`: string, nullable — The ID of the object.
+- `type`: string, nullable — The type of the object.
+- `createdBy`: string, nullable — The user who created the version.
+- `versionId`: string, nullable — The ID of the version.
 
 **Used directly by endpoints in:**
 

@@ -15,6 +15,8 @@ Common conventions and standard error responses (429, 500) are in `api/_INDEX.md
 
 Operation ID: `DatePlannersGet`
 
+**Required role:** one of `ApiOwner`, `Admin`, `StoreAdmin`, `StoreRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `id` | query | string | No |  |
@@ -33,6 +35,8 @@ Operation ID: `DatePlannersGet`
 
 Operation ID: `DatePlannersPut`
 
+**Required role:** one of `ApiOwner`, `Admin`, `StoreAdmin`.
+
 **Request body:** [`OmniumDatePlanner`](../schemas/OmniumDatePlanner.md)
 
 **Responses:**
@@ -47,6 +51,8 @@ Operation ID: `DatePlannersPut`
 **Delete a date planner**
 
 Operation ID: `DatePlannersDelete`
+
+**Required role:** one of `ApiOwner`, `Admin`, `StoreAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|

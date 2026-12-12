@@ -1,8 +1,10 @@
 # OmniumRecommendationsResult
 
+A list of recommended products.
+
 **Fields:**
 
-- `recommendations`: List<[`OmniumProductListItemViewModelRecommendation`](OmniumProductListItemViewModelRecommendation.md)>, nullable, max length 250
+- `recommendations`: List<[`OmniumProductListItemViewModelRecommendation`](OmniumProductListItemViewModelRecommendation.md)>, nullable — The recommended products.
 
 **Used directly by endpoints in:**
 

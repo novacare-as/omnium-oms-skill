@@ -15,6 +15,8 @@ Common conventions and standard error responses (429, 500) are in `api/_INDEX.md
 
 Operation ID: `ProjectReportsGetProjectDailyReports`
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProjectAdmin`, `ProjectRead`.
+
 **Request body:** [`OmniumProjectSearchRequest`](../../schemas/OmniumProjectSearchRequest.md) — Search request
 
 **Responses:**
@@ -29,6 +31,8 @@ Operation ID: `ProjectReportsGetProjectDailyReports`
 **Get project type stats for a given time-span. Stats exclude deleted projects and projects without ProjectTypeName. Stats only return stats on stores to which the user has access. Stats include all project created before toDate that are still ongoing or was cancelled or finished within the time-span.**
 
 Operation ID: `ProjectReportsGetProjectTypeReports`
+
+**Required role:** one of `ApiOwner`, `Admin`, `ProjectAdmin`, `ProjectRead`.
 
 **Request body:** [`OmniumProjectTypeReportRequest`](../../schemas/OmniumProjectTypeReportRequest.md) — Search request
 

@@ -15,6 +15,8 @@ Common conventions and standard error responses (429, 500) are in `api/_INDEX.md
 
 Operation ID: `CartCreateCartFromOrderLine`
 
+**Required role:** one of `ApiOwner`, `Admin`, `CartAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `marketId` | query | string | No | Market ID for new cart (using default if null) |
@@ -38,7 +40,7 @@ This endpoint allows adding additional product options like engraving, customiza
 
 Below you'll find a sample request for adding two product options (engraving and font type) to a cart with id C1234, to order line with LineItemId "a43707ab-1ebf-4114-8c48-eb0374932a4c", which in this case is a diamond ring.
 
-The product options "P3" and "P5" should be valid SKUs for products in Omnium, with product type set to `ProductOption`.
+The product options "P3" and "P5" should be valid SKUs for products in Omnium, with product type set to ```ProductOption```.
 
 The price for the product option will set from A: a specific price set in the parameter price, as displayed below. B: The price specified for the product option. C: The price specified for the product matching the sku.
 
@@ -68,6 +70,8 @@ The price for the product option will set from A: a specific price set in the pa
 
 This would add three additional order lines to the cart, which would result in a diamond ring engraved with "omnium4ever" with font type "Big and bold", and also the option "P8" which in this case is an ultra nice gift box 💍
 
+**Required role:** one of `ApiOwner`, `Admin`, `CartAdmin`.
+
 **Request body:** [`OmniumAddProductOptionsRequest`](../../schemas/OmniumAddProductOptionsRequest.md)
 
 **Responses:**
@@ -83,6 +87,8 @@ This would add three additional order lines to the cart, which would result in a
 **Add item to new or existing cart**
 
 Operation ID: `CartAddItemToCart`
+
+**Required role:** one of `ApiOwner`, `Admin`, `CartAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -129,6 +135,8 @@ Operation ID: `CartAddItemsToCart`
 - `lineItemRequests[].unitId`, `priceStoreId`, `forceNewOrderLine`, `allowNoPriceItems`, `properties`.
 - `stopOnValidationError`: defaults to false. If true, the validators configured for the cart's order type and market run against the cart with all the new lines before it is saved, and nothing is saved when a validator reports an error. These include validators that check that a cart is ready for checkout, such as payments. The response is then 422 with the validation errors and the cart as it is stored, or no cart when the request would have created it. Validation warnings do not stop the change.
 
+**Required role:** one of `ApiOwner`, `Admin`, `CartAdmin`.
+
 **Request body:** [`OmniumCartUpdateRequest`](../../schemas/OmniumCartUpdateRequest.md) — CartId (existing cart - a new cart is created if empty), MarketId, StoreId and CustomerId (used for a new cart), PriceStoreId and AllowNoPriceItems (apply to all lines unless set on the line), LineItemRequests (SkuId, Quantity, UnitId, PriceStoreId, ForceNewOrderLine, AllowNoPriceItems, Properties) and StopOnValidationError. LineItemRequests is required.
 
 **Responses:**
@@ -146,6 +154,8 @@ Operation ID: `CartAddItemsToCart`
 **Add many items to new or existing cart**
 
 Operation ID: `CartAddManyItemsToCart`
+
+**Required role:** one of `ApiOwner`, `Admin`, `CartAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -174,6 +184,8 @@ Operation ID: `CartAddManyItemsToCart`
 
 Operation ID: `CartAddPackageItemToCart`
 
+**Required role:** one of `ApiOwner`, `Admin`, `CartAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `cartId` | query | string | No | ID of existing cart. If null, new cart will be created |
@@ -185,7 +197,7 @@ Operation ID: `CartAddPackageItemToCart`
 | `forceNewOrderLine` | query | boolean | No | If set to true, a new order line will be created even if there is an existing order line with the same sku |
 | `priceStoreId` | query | string | No | Only use when buying from a store with a higher unit price than the default price |
 
-**Request body:** List<[`OmniumProductComponent`](../../schemas/OmniumProductComponent.md)>
+**Request body:** List<[`OmniumProductComponent`](../../schemas/OmniumProductComponent.md)> — Product components
 
 **Responses:**
 
@@ -218,6 +230,8 @@ Example where one of the products in the bundle has variants. Selected variant f
         }
     ]
 
+**Required role:** one of `ApiOwner`, `Admin`, `CartAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `cartId` | query | string | No | ID of existing cart. If null, new cart will be created |
@@ -246,6 +260,8 @@ Example where one of the products in the bundle has variants. Selected variant f
 
 Operation ID: `CartAddOrderLineToCart`
 
+**Required role:** one of `ApiOwner`, `Admin`, `CartAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `cartId` | path | string | Yes |  |
@@ -267,6 +283,8 @@ Operation ID: `CartAddOrderLineToCart`
 
 Operation ID: `CartAddItemToExistingCart`
 
+**Required role:** one of `ApiOwner`, `Admin`, `CartAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `cartId` | path | string | Yes | ID of existing cart. If null, new cart will be created |
@@ -287,6 +305,8 @@ Operation ID: `CartAddItemToExistingCart`
 **Add customer ID to existing cart**
 
 Operation ID: `CartAddCustomerIdToCart`
+
+**Required role:** one of `ApiOwner`, `Admin`, `CartAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|

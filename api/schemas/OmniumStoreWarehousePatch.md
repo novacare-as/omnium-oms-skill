@@ -4,5 +4,5 @@ Available warehouse for a store
 
 **Fields:**
 
-- `warehouseCode`: string, nullable
-- `priority`: integer (int32)
+- `warehouseCode`: string, nullable — The code of the warehouse.
+- `priority`: integer (int32) — The priority of the warehouse for the store.

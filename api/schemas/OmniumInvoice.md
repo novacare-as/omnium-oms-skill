@@ -32,12 +32,12 @@ Invoices
 - `marketId`: string, nullable — Invoice market ID
 - `modified`: string (date-time) — Modified date
 - `created`: string (date-time) — Created date
-- `externalIds`: List<[`OmniumExternalId`](OmniumExternalId.md)>, nullable, max length 250 — External IDs
+- `externalIds`: List<[`OmniumExternalId`](OmniumExternalId.md)>, nullable — External IDs
 - `paymentMethodName`: string, nullable, **deprecated** — Payment method
-- `properties`: List<[`OmniumPropertyItem`](OmniumPropertyItem.md)>, nullable, max length 250 — Custom properties
-- `assets`: List<[`OmniumAsset`](OmniumAsset.md)>, nullable, max length 250 — Assets
-- `lineItems`: List<[`OmniumOrderLine`](OmniumOrderLine.md)>, nullable, max length 1000 — Invoiced order lines
-- `payments`: List<[`OmniumPayment`](OmniumPayment.md)>, nullable, max length 250 — All order payments
+- `properties`: List<[`OmniumPropertyItem`](OmniumPropertyItem.md)>, nullable — Custom properties
+- `assets`: List<[`OmniumAsset`](OmniumAsset.md)>, nullable — Assets
+- `lineItems`: List<[`OmniumOrderLine`](OmniumOrderLine.md)>, nullable — Invoiced order lines
+- `payments`: List<[`OmniumPayment`](OmniumPayment.md)>, nullable — All order payments
 - `invoiceSenderAddress`: [`OmniumOrderAddress`](OmniumOrderAddress.md)
 - `customerAddress`: [`OmniumOrderAddress`](OmniumOrderAddress.md)
 - `deliveryAddress`: [`OmniumOrderAddress`](OmniumOrderAddress.md)

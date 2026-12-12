@@ -15,6 +15,8 @@ Common conventions and standard error responses (429, 500) are in `api/_INDEX.md
 
 Operation ID: `ProductsGetActivePromotions`
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`, `ProductRead`.
+
 **Request body:** [`OmniumProductSearchRequest`](../schemas/OmniumProductSearchRequest.md)
 
 **Responses:**
@@ -29,6 +31,8 @@ Operation ID: `ProductsGetActivePromotions`
 **Returns a single promotion**
 
 Operation ID: `PromotionsGet`
+
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`, `ProductRead`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -46,6 +50,8 @@ Operation ID: `PromotionsGet`
 **Delete a promotion**
 
 Operation ID: `PromotionsDelete`
+
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`, `ProductRead`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -105,6 +111,8 @@ products or in promotion events (max 250 ids per request; set take to at least t
 
 For bulk extraction of large result sets, use POST /api/Promotions/Search/Scroll instead.
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`, `ProductRead`.
+
 **Request body:** [`OmniumPromotionSearchRequest`](../schemas/OmniumPromotionSearchRequest.md)
 
 **Responses:**
@@ -132,6 +140,8 @@ Scrolling is not intended for real time user requests, but rather for processing
         }
     }
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`, `ProductRead`.
+
 **Request body:** [`OmniumPromotionScrollSearchRequest`](../schemas/OmniumPromotionScrollSearchRequest.md)
 
 **Responses:**
@@ -148,7 +158,9 @@ Scrolling is not intended for real time user requests, but rather for processing
 Operation ID: `PromotionsScroll`
 
 The scroll Id can be obtained from a scroll search request.
-           Scrolling is not intended for real time user requests, but rather for processing large amounts of data.
+           Scrolling is not intended for real time user requests, but rather for processing large amounts of data. Continue until the scroll id is null. The last batch can be empty.
+
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`, `ProductRead`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -157,6 +169,8 @@ The scroll Id can be obtained from a scroll search request.
 **Responses:**
 
 - 200: [`OmniumPromotionOmniumResult`](../schemas/OmniumPromotionOmniumResult.md) — Success
+- 404: string — Not Found
+- 503: string — Server Error
 
 ---
 
@@ -165,6 +179,8 @@ The scroll Id can be obtained from a scroll search request.
 **Generate n number for promotion coupon codes. The codes will be only for single usage**
 
 Operation ID: `PromotionsGenerateSingleUsagePromotionCoupons`
+
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`, `ProductRead`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -186,6 +202,8 @@ Operation ID: `PromotionsGenerateSingleUsagePromotionCoupons`
 
 Operation ID: `PromotionsAdd`
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`, `ProductRead`.
+
 **Request body:** [`OmniumPromotionRequest`](../schemas/OmniumPromotionRequest.md) — OmniumPromotion
 
 **Responses:**
@@ -200,6 +218,8 @@ Operation ID: `PromotionsAdd`
 **Patch update a promotion**
 
 Operation ID: `PromotionsPatch`
+
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`, `ProductRead`.
 
 **Request body:** [`OmniumPromotionPatch`](../schemas/OmniumPromotionPatch.md) — OmniumPromotion
 
@@ -216,6 +236,8 @@ Operation ID: `PromotionsPatch`
 **Manually trigger conversion of a promotion's prices to regular prices with a configurable tag. This creates a new regular price list from the promotion's price list, activates it, and deactivates the promotion. Used for immediate conversion without waiting for the scheduled task.**
 
 Operation ID: `PromotionsConvert`
+
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`, `ProductRead`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -234,6 +256,8 @@ Operation ID: `PromotionsConvert`
 **Get potential-discount hints for a cart: promotions that would apply if more items were added, an order amount was met, a club member was attached, or a coupon was entered.**
 
 Operation ID: `PromotionsGetPotentialDiscounts`
+
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`, `ProductRead`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|

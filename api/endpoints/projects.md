@@ -9,11 +9,166 @@ Common conventions and standard error responses (429, 500) are in `api/_INDEX.md
 
 ---
 
+## `POST /api/Projects/Query`
+
+**🧪 [Preview] Query projects. Returns project models with explicit control over filters, sorting, pagination and field selection.**
+
+Operation ID: `ProjectQueryQuery` · **Preview**
+
+> **🧪 Preview** — early access! This endpoint is fully functional, but its shape may still change while we finalize it.
+
+Primary endpoint for fetching projects: single lookups, filtered lists, and paginated UI
+queries. Pagination is capped at offset (Take * Page) of 10,000 — past that, use
+POST /api/Projects/Query/Scroll.
+
+Comments are not returned unless `includeComments` is true.
+
+### Default values are omitted
+
+To keep responses small, a field is left out when it holds its default value: `false`, `0`,
+`null`, the empty date `0001-01-01T00:00:00`, the empty id
+`00000000-0000-0000-0000-000000000000`, or an enum's first value. **A missing field that was
+selected means that value, not "unknown".** `""` and `[]` are real values and are always
+returned.
+
+A field marked `nullable` in the schema has `null` as its default, so it is left out only
+when it is null — a nullable boolean holding `false`, or a nullable number holding `0`, is
+still returned.
+
+### Examples
+
+**1. Filtered list with a tight payload** (recommended).
+```json
+{
+  "take": 50,
+  "page": 1,
+  "statuses": ["Active"],
+  "storeIds": ["store-1"],
+  "sort": [{ "field": "modified", "direction": "desc" }],
+  "fields": { "exclude": ["workflowSteps", "logItems", "attachments"] }
+}
+```
+
+**2. Only the fields you need.**
+```json
+{
+  "customerId": "CUSTOMER-1",
+  "fields": { "include": ["projectNumber", "status", "projectValue"] }
+}
+```
+
+**Required role:** one of `ApiOwner`, `Admin`, `ProjectAdmin`, `ProjectRead`.
+
+**Request body:** [`OmniumProjectQueryRequest`](../schemas/OmniumProjectQueryRequest.md) — Query request with filters, pagination, and field selection
+
+**Responses:**
+
+- 200: [`OmniumProjectOmniumQueryResult`](../schemas/OmniumProjectOmniumQueryResult.md) — Query successful
+- 400: string — Invalid request parameters
+- 503: string — The search could not be completed
+
+---
+
+## `POST /api/Projects/Query/Scroll`
+
+**🧪 [Preview] Initiate a scroll session for retrieving large project datasets.**
+
+Operation ID: `ProjectQueryQueryScroll` · **Preview**
+
+> **🧪 Preview** — early access! This endpoint is fully functional, but its shape may still change while we finalize it.
+
+Bulk extraction endpoint — full syncs to other systems (ERP, BI), data exports. Also
+required past the 10,000 offset cap on POST /Query.
+
+Returns a `scrollId` and the first batch. Pass `scrollId` to
+GET /api/Projects/Query/Scroll/{scrollId} until it comes back null. The last batch can be
+empty. Sessions expire after 10 minutes of inactivity; per-tenant concurrency is capped.
+
+Same filter set as POST /Query (see request schema) and identical response shape, without
+comments. Field selection applies to both the initial batch and continuations.
+
+Deleted projects are never returned, so a delta sync with `modifiedFrom` does not show that
+a project was deleted. Do a full scroll at intervals to find deleted projects.
+
+### Default values are omitted
+
+To keep responses small, a field is left out when it holds its default value: `false`, `0`,
+`null`, the empty date `0001-01-01T00:00:00`, the empty id
+`00000000-0000-0000-0000-000000000000`, or an enum's first value. **A missing field that was
+selected means that value, not "unknown".** `""` and `[]` are real values and are always
+returned.
+
+A field marked `nullable` in the schema has `null` as its default, so it is left out only
+when it is null — a nullable boolean holding `false`, or a nullable number holding `0`, is
+still returned.
+
+### Canonical example
+Delta sync — every project modified since the last run, without the heavy fields:
+```json
+{
+  "modifiedFrom": "2026-01-08T10:15:00Z",
+  "scrollSize": 500,
+  "fields": { "exclude": ["workflowSteps", "logItems", "attachments"] }
+}
+```
+
+**Required role:** one of `ApiOwner`, `Admin`, `ProjectAdmin`, `ProjectRead`.
+
+**Request body:** [`OmniumProjectScrollQueryRequest`](../schemas/OmniumProjectScrollQueryRequest.md) — Query request with filters and field selection
+
+**Responses:**
+
+- 200: [`OmniumProjectOmniumScrollableQueryResult`](../schemas/OmniumProjectOmniumScrollableQueryResult.md) — Scroll initiated successfully
+- 400: string — Invalid request parameters
+- 503: string — The search could not be completed
+
+---
+
+## `GET /api/Projects/Query/Scroll/{scrollId}`
+
+**🧪 [Preview] Continue an active scroll session and fetch the next batch of projects.**
+
+Operation ID: `ProjectQueryScrollContinuation` · **Preview**
+
+> **🧪 Preview** — early access! This endpoint is fully functional, but its shape may still change while we finalize it.
+
+Call repeatedly with the latest returned `scrollId` until it comes back null. The last batch
+can be empty. Sessions expire after 10 minutes of inactivity. See
+`POST /api/Projects/Query/Scroll` for the initiation endpoint and full request shape.
+
+### Default values are omitted
+
+To keep responses small, a field is left out when it holds its default value: `false`, `0`,
+`null`, the empty date `0001-01-01T00:00:00`, the empty id
+`00000000-0000-0000-0000-000000000000`, or an enum's first value. **A missing field that was
+selected means that value, not "unknown".** `""` and `[]` are real values and are always
+returned.
+
+A field marked `nullable` in the schema has `null` as its default, so it is left out only
+when it is null — a nullable boolean holding `false`, or a nullable number holding `0`, is
+still returned.
+
+**Required role:** one of `ApiOwner`, `Admin`, `ProjectAdmin`, `ProjectRead`.
+
+| Param | In | Type | Required | Description |
+|-------|----|------|----------|-------------|
+| `scrollId` | path | string | Yes | The scroll ID from the previous response (initial Scroll call or a prior continuation) |
+
+**Responses:**
+
+- 200: [`OmniumProjectOmniumScrollableQueryResult`](../schemas/OmniumProjectOmniumScrollableQueryResult.md) — Scroll continuation successful
+- 404: string — The scroll does not exist or has expired
+- 503: string — The next batch could not be read
+
+---
+
 ## `GET /api/Projects/{projectId}`
 
 **Get single project**
 
 Operation ID: `ProjectsGet`
+
+**Required role:** one of `ApiOwner`, `Admin`, `ProjectAdmin`, `ProjectRead`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -32,6 +187,8 @@ Operation ID: `ProjectsGet`
 **Get all projects associated with supplier**
 
 Operation ID: `ProjectsGetProjectsByPartner`
+
+**Required role:** one of `ApiOwner`, `Admin`, `ProjectAdmin`, `ProjectRead`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -54,6 +211,8 @@ Operation ID: `ProjectsGetProjectsByPartner`
 
 Operation ID: `ProjectsGetProjectsByCustomer`
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProjectAdmin`, `ProjectRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `customerId` | query | string | No | Customer identification |
@@ -75,6 +234,8 @@ Operation ID: `ProjectsGetProjectsByCustomer`
 
 Operation ID: `ProjectsSearch`
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProjectAdmin`, `ProjectRead`.
+
 **Request body:** [`OmniumProjectSearchRequest`](../schemas/OmniumProjectSearchRequest.md) — Search request
 
 **Responses:**
@@ -88,6 +249,8 @@ Operation ID: `ProjectsSearch`
 **Add project to OMS.**
 
 Operation ID: `ProjectsCreate`
+
+**Required role:** one of `ApiOwner`, `Admin`, `ProjectAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -106,11 +269,13 @@ Operation ID: `ProjectsCreate`
 
 Operation ID: `ProjectsAddLogItem`
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProjectAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `projectId` | query | string | No |  |
 
-**Request body:** [`OmniumProjectLog`](../schemas/OmniumProjectLog.md)
+**Request body:** [`OmniumProjectLog`](../schemas/OmniumProjectLog.md) — The log item to add.
 
 **Responses:**
 
@@ -127,6 +292,8 @@ Operation ID: `ProjectsAddLogItem`
 
 Operation ID: `ProjectsActivate`
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProjectAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `projectId` | query | string | Yes |  |
@@ -141,12 +308,16 @@ Operation ID: `ProjectsActivate`
 
 ## `POST /api/Projects/UpdateProjectStatus`
 
+**Update project status**
+
 Operation ID: `ProjectsUpdateProjectStatus`
+
+**Required role:** one of `ApiOwner`, `Admin`, `ProjectAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `projectId` | query | string | No |  |
-| `status` | query | string | No |  |
+| `status` | query | string | No | Completed, WorkflowCompleted, Active, New, Cancelled, Deleted, OnHold, CancelledByCustomer, CancelledByPartner, CancelledByInternal |
 | `comment` | query | string | No |  |
 
 **Responses:**
@@ -161,6 +332,8 @@ Operation ID: `ProjectsUpdateProjectStatus`
 **Update the status of individual products in a project**
 
 Operation ID: `ProjectsUpdateProjectProductStatus`
+
+**Required role:** one of `ApiOwner`, `Admin`, `ProjectAdmin`.
 
 **Request body:** [`OmniumUpdateProjectProductStatusRequest`](../schemas/OmniumUpdateProjectProductStatusRequest.md) — Request containing project ID and per-product status updates
 
@@ -178,6 +351,8 @@ Operation ID: `ProjectsUpdateProjectProductStatus`
 **Update project**
 
 Operation ID: `ProjectsUpdateProject`
+
+**Required role:** one of `ApiOwner`, `Admin`, `ProjectAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -200,6 +375,8 @@ Operation ID: `ProjectsUpdateProject`
 
 Operation ID: `ProjectsPatchProject`
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProjectAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `runWorkflow` | query | boolean | No | If true, workflow will be processed |
@@ -221,6 +398,8 @@ Operation ID: `ProjectsPatchProject`
 
 Operation ID: `ProjectsAddPartnerToProject`
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProjectAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `projectId` | path | string | Yes |  |
@@ -241,6 +420,8 @@ Operation ID: `ProjectsAddPartnerToProject`
 
 Operation ID: `ProjectsDeletePartnerFromProject`
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProjectAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `projectId` | path | string | Yes |  |
@@ -260,6 +441,8 @@ Operation ID: `ProjectsDeletePartnerFromProject`
 
 Operation ID: `ProjectsGetProjectTypes`
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProjectAdmin`, `ProjectRead`.
+
 **Responses:**
 
 - 200: List<[`OmniumProjectType`](../schemas/OmniumProjectType.md)> — Projects found and returned
@@ -272,6 +455,8 @@ Operation ID: `ProjectsGetProjectTypes`
 **Add customer info to a project**
 
 Operation ID: `ProjectsAddCustomerToProject`
+
+**Required role:** one of `ApiOwner`, `Admin`, `ProjectAdmin`.
 
 **Request body:** [`OmniumProject`](../schemas/OmniumProject.md) — Project containing customer object to store
 
@@ -290,6 +475,8 @@ Operation ID: `ProjectsAddCustomerToProject`
 
 Operation ID: `ProjectsAddBusinessCustomerToProject`
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProjectAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `projectId` | query | string | Yes | ID of project |
@@ -307,6 +494,8 @@ Operation ID: `ProjectsAddBusinessCustomerToProject`
 **Add store id to a project**
 
 Operation ID: `ProjectsAddStoreToProject`
+
+**Required role:** one of `ApiOwner`, `Admin`, `ProjectAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -329,6 +518,8 @@ Operation ID: `ProjectsAddStoreToProject`
 
 Operation ID: `ProjectsAddFormElementsToProject`
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProjectAdmin`.
+
 **Request body:** [`OmniumProject`](../schemas/OmniumProject.md) — Project containing form data
 
 **Responses:**
@@ -345,6 +536,8 @@ Operation ID: `ProjectsAddFormElementsToProject`
 **Get all invoices associated with project**
 
 Operation ID: `ProjectsGetInvoicesForProject`
+
+**Required role:** one of `ApiOwner`, `Admin`, `ProjectAdmin`, `ProjectRead`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -367,6 +560,8 @@ Operation ID: `ProjectsGetInvoicesForProject`
 
 Operation ID: `ProjectsCancel`
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProjectAdmin`.
+
 **Request body:** [`OmniumProjectCancelRequest`](../schemas/OmniumProjectCancelRequest.md)
 
 **Responses:**
@@ -383,6 +578,8 @@ Operation ID: `ProjectsCancel`
 
 Operation ID: `ProjectsDecline`
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProjectAdmin`.
+
 **Request body:** [`OmniumWorkflowStepRequest`](../schemas/OmniumWorkflowStepRequest.md)
 
 **Responses:**
@@ -398,6 +595,8 @@ Operation ID: `ProjectsDecline`
 
 Operation ID: `ProjectsAccept`
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProjectAdmin`.
+
 **Request body:** [`OmniumWorkflowStepRequest`](../schemas/OmniumWorkflowStepRequest.md)
 
 **Responses:**
@@ -412,6 +611,8 @@ Operation ID: `ProjectsAccept`
 **Accept workflow step (go to next step)**
 
 Operation ID: `ProjectsAcceptPartnerRequest`
+
+**Required role:** one of `ApiOwner`, `Admin`, `ProjectAdmin`.
 
 **Request body:** [`OmniumWorkflowStepRequest`](../schemas/OmniumWorkflowStepRequest.md)
 
@@ -429,6 +630,8 @@ Operation ID: `ProjectsAcceptPartnerRequest`
 **Add partners to project**
 
 Operation ID: `ProjectsAddPartners`
+
+**Required role:** one of `ApiOwner`, `Admin`, `ProjectAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -450,6 +653,8 @@ Operation ID: `ProjectsAddPartners`
 
 Operation ID: `ProjectsDeletePartners`
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProjectAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `businessCustomerIds` | query | List<string> | No |  |
@@ -470,6 +675,8 @@ Operation ID: `ProjectsDeletePartners`
 
 Operation ID: `ProjectsDeclinePartnerRequest`
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProjectAdmin`.
+
 **Request body:** [`OmniumWorkflowStepRequest`](../schemas/OmniumWorkflowStepRequest.md)
 
 **Responses:**
@@ -486,6 +693,8 @@ Operation ID: `ProjectsDeclinePartnerRequest`
 **Go to specific workflow step**
 
 Operation ID: `ProjectsGoToWorkflowStep`
+
+**Required role:** one of `ApiOwner`, `Admin`, `ProjectAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -511,6 +720,8 @@ Leave ProjectTypeId empty to refresh the project from its current project type, 
 Unless ResetWorkflowSteps is true, steps and check list items that match keep their dates and completion, and a project that stays on
 its current step keeps its deadline.
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProjectAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `projectId` | path | string | Yes | ID of the project |
@@ -533,9 +744,11 @@ its current step keeps its deadline.
 
 Operation ID: `ProjectsAddRejectingPartner`
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProjectAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
-| `projectId` | path | string | Yes |  |
+| `projectId` | path | string | Yes | The ID of the project. |
 | `rejectingPartnerId` | query | string | No | PartnerId |
 
 **Responses:**
@@ -553,9 +766,11 @@ Operation ID: `ProjectsAddRejectingPartner`
 
 Operation ID: `ProjectsRemoveRejectingPartner`
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProjectAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
-| `projectId` | path | string | Yes |  |
+| `projectId` | path | string | Yes | The ID of the project. |
 | `rejectingPartnerId` | query | string | No | PartnerId |
 
 **Responses:**
@@ -573,9 +788,11 @@ Operation ID: `ProjectsRemoveRejectingPartner`
 
 Operation ID: `ProjectsSendEmail`
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProjectAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
-| `projectId` | path | string | Yes |  |
+| `projectId` | path | string | Yes | The ID of the project. |
 
 **Request body:** [`OmniumEmailMessage`](../schemas/OmniumEmailMessage.md) — E-mail-message to send
 
@@ -594,9 +811,11 @@ Operation ID: `ProjectsSendEmail`
 
 Operation ID: `ProjectsSendSms`
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProjectAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
-| `projectId` | path | string | Yes |  |
+| `projectId` | path | string | Yes | The ID of the project. |
 
 **Request body:** [`OmniumSmsMessage`](../schemas/OmniumSmsMessage.md) — SMS-message to send
 

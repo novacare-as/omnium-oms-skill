@@ -15,6 +15,8 @@ Common conventions and standard error responses (429, 500) are in `api/_INDEX.md
 
 Operation ID: `EventLogSearch`
 
+**Required role:** one of `ApiOwner`, `Admin`, `EventLogRead`.
+
 **Request body:** [`OmniumEventLogSearchRequest`](../schemas/OmniumEventLogSearchRequest.md)
 
 **Responses:**
@@ -30,6 +32,8 @@ Operation ID: `EventLogSearch`
 
 Operation ID: `EventLogSearchByPrevious`
 
+**Required role:** one of `ApiOwner`, `Admin`, `EventLogRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `eventLogModel` | path | [`OmniumEventLogModelType`](../schemas/OmniumEventLogModelType.md) | Yes | Type of the object the event occured for |
@@ -40,5 +44,5 @@ Operation ID: `EventLogSearchByPrevious`
 **Responses:**
 
 - 200: List<[`OmniumEventLogItem`](../schemas/OmniumEventLogItem.md)> — Success
-- 204: Success
+- 204: No Content
 - 400: string — Bad Request

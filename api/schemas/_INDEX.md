@@ -3,6 +3,7 @@
 Generated from the Omnium OpenAPI spec by `scripts/sync-api.ts` — do not edit by hand.
 Every schema with its description. Search this file for a name or keyword, then open the schema file.
 
+- [CustomerClubTierSettings](CustomerClubTierSettings.md) — Settings for customer club tiers.
 - [GenerateSAFTReportRequest](GenerateSAFTReportRequest.md)
 - [KitPromotionRewardType](KitPromotionRewardType.md) — Defines the type of reward [Percentage = 0, Fixed amount = 1, Fixed price = 2]
 - [LineItemIdMapping](LineItemIdMapping.md) — Mapping from old line item ID to new line item ID
@@ -13,52 +14,68 @@ Every schema with its description. Search this file for a name or keyword, then 
 - [OmniumAccountingPosting](OmniumAccountingPosting.md) — An accounting posting (voucher header) summarising a balanced set of ledger lines. Built either from a POS Z-report close or from a daily web-fulfillment batch.
 - [OmniumAccountingPostingOmniumSearchResult](OmniumAccountingPostingOmniumSearchResult.md) — Generic class for receiving search results with facets
 - [OmniumAccountingPostingSearchRequest](OmniumAccountingPostingSearchRequest.md) — Search request for accounting postings.
+- [OmniumAccountingSettings](OmniumAccountingSettings.md) — Accounting settings of the tenant: the chart of accounts, tax groups and the generation of accounting postings.
 - [OmniumAddProductOptionRequestValue](OmniumAddProductOptionRequestValue.md) — Model used when creating product options
 - [OmniumAddProductOptionsRequest](OmniumAddProductOptionsRequest.md) — For adding one or more product options to a product in cart
 - [OmniumAddRentalProductToCartRequest](OmniumAddRentalProductToCartRequest.md) — Request for adding a rental product as a line item to a cart
 - [OmniumAddress](OmniumAddress.md) — Address class
 - [OmniumAddressSearchRequest](OmniumAddressSearchRequest.md) — Search request object for OmniumAddress
+- [OmniumAdvancedSettings](OmniumAdvancedSettings.md) — Advanced settings of the tenant: event log retention, SCIM provisioning, sign-in frequency and CDN endpoints.
+- [OmniumAiAssistantSettings](OmniumAiAssistantSettings.md) — Omnium AI settings.
+- [OmniumAllocationDistanceSettings](OmniumAllocationDistanceSettings.md) — How allocation measures the distance between a warehouse and the delivery address. The values merge one by one over the layers, so a null value uses the value of the layer above.
 - [OmniumAllocationInventoryOverride](OmniumAllocationInventoryOverride.md) — Availability for one SKU at one warehouse, supplied by the caller.
+- [OmniumAllocationPerformanceSettings](OmniumAllocationPerformanceSettings.md) — Limits on how much work one allocation run does.
 - [OmniumAllocationPlan](OmniumAllocationPlan.md) — One way to serve the whole order: which warehouse sends which lines.
 - [OmniumAllocationPlannedLine](OmniumAllocationPlannedLine.md) — One order line placed at a warehouse.
 - [OmniumAllocationPlannedShipment](OmniumAllocationPlannedShipment.md) — One shipment in a plan: a warehouse and the lines it sends.
+- [OmniumAllocationProfile](OmniumAllocationProfile.md) — A named ranking policy: weighted objectives arranged in tiers. Tiers exist because a weighted sum cannot express a lexicographic business rule. With three allowed shipments and weights 0.6 for splits and 0.3 for distance, one far warehouse and two near warehouses both score 0.60, so the split wins whenever it holds deeper stock — the opposite of what "fewest warehouses wins" means. Putting split count alone in tier 1 says it outright, and stays true when the caps change.
 - [OmniumAllocationRankedPlan](OmniumAllocationRankedPlan.md) — A plan's standing under one profile.
 - [OmniumAllocationRanking](OmniumAllocationRanking.md) — The plans in order under one profile, best first.
+- [OmniumAllocationReallocationSettings](OmniumAllocationReallocationSettings.md) — Settings for reallocation of order lines that a warehouse rejected.
 - [OmniumAllocationResult](OmniumAllocationResult.md) — What the engine decided. The plans are shared by every ranking; a profile contributes an order over them rather than a different set, so one call can answer several policies at once.
+- [OmniumAllocationSettings](OmniumAllocationSettings.md) — Global allocation settings. Lives on TenantSettings, so it is edited and versioned through the existing tenant-settings partial save. Members that only make sense once for the tenant (the profile catalogue, retry policy, performance caps) live here and not on the override class.
+- [OmniumAllocationSettingsOverride](OmniumAllocationSettingsOverride.md) — The market and store layers. Everything is nullable: null means inherit from the layer above.
 - [OmniumAllocationSimulationRequest](OmniumAllocationSimulationRequest.md) — Asks Omnium's allocation engine where an order or basket should ship from. Nothing is written: a simulation never changes the order, the cart or inventory.
+- [OmniumAllocationSplitSettings](OmniumAllocationSplitSettings.md) — The split policy: whether and how allocation splits an order over several warehouses. The values merge one by one over the layers, so a null value uses the value of the layer above.
 - [OmniumAllocationTraceEntry](OmniumAllocationTraceEntry.md) — One step in the engine's reasoning.
 - [OmniumAllocationUnallocatableLine](OmniumAllocationUnallocatableLine.md) — A line no warehouse could serve, and why.
-- [OmniumAnalyticsAddress](OmniumAnalyticsAddress.md)
-- [OmniumAnalyticsContactPerson](OmniumAnalyticsContactPerson.md)
-- [OmniumAnalyticsCustomer](OmniumAnalyticsCustomer.md)
-- [OmniumAnalyticsOrder](OmniumAnalyticsOrder.md)
-- [OmniumAnalyticsOrderLine](OmniumAnalyticsOrderLine.md)
+- [OmniumAllocationZone](OmniumAllocationZone.md) — A named postal-code zone for allocation distance. Two places in the same zone count as near each other.
+- [OmniumAnalyticsAddress](OmniumAnalyticsAddress.md) — An address on an analytics order line.
+- [OmniumAnalyticsContactPerson](OmniumAnalyticsContactPerson.md) — The contact person on an analytics order line.
+- [OmniumAnalyticsCustomer](OmniumAnalyticsCustomer.md) — The customer on an analytics order line.
+- [OmniumAnalyticsOrder](OmniumAnalyticsOrder.md) — The order on an analytics order line.
+- [OmniumAnalyticsOrderLine](OmniumAnalyticsOrderLine.md) — An analytics line for an order line, a return order line or a shipment. It holds data about the order, product, customer, store and more.
 - [OmniumAnalyticsOrderLineGrouped](OmniumAnalyticsOrderLineGrouped.md) — Quantities for order aggregations
 - [OmniumAnalyticsOrderLineGroupedOmniumSearchResult](OmniumAnalyticsOrderLineGroupedOmniumSearchResult.md) — Generic class for receiving search results with facets
 - [OmniumAnalyticsOrderLineGroupedSearchResponse](OmniumAnalyticsOrderLineGroupedSearchResponse.md) — Response model for analytics search and aggregation data
-- [OmniumAnalyticsOrderLineInfo](OmniumAnalyticsOrderLineInfo.md)
+- [OmniumAnalyticsOrderLineInfo](OmniumAnalyticsOrderLineInfo.md) — The order line data on an analytics order line: quantities, prices, cost and profit.
 - [OmniumAnalyticsOrderLineOmniumSearchResult](OmniumAnalyticsOrderLineOmniumSearchResult.md) — Generic class for receiving search results with facets
 - [OmniumAnalyticsOrderLineSearchRequest](OmniumAnalyticsOrderLineSearchRequest.md) — Search analytics orders (analytics must be activated in configuration to yield results)
-- [OmniumAnalyticsPayment](OmniumAnalyticsPayment.md)
-- [OmniumAnalyticsProduct](OmniumAnalyticsProduct.md)
-- [OmniumAnalyticsPromotion](OmniumAnalyticsPromotion.md)
+- [OmniumAnalyticsPayment](OmniumAnalyticsPayment.md) — The payment on an analytics order line.
+- [OmniumAnalyticsProduct](OmniumAnalyticsProduct.md) — The product on an analytics order line.
+- [OmniumAnalyticsPromotion](OmniumAnalyticsPromotion.md) — The promotions on an analytics order line.
 - [OmniumAnalyticsPropertyItem](OmniumAnalyticsPropertyItem.md) — Custom property item for order
-- [OmniumAnalyticsReturnOrder](OmniumAnalyticsReturnOrder.md)
-- [OmniumAnalyticsShipment](OmniumAnalyticsShipment.md)
-- [OmniumAnalyticsStore](OmniumAnalyticsStore.md)
-- [OmniumAnalyticsSupplier](OmniumAnalyticsSupplier.md)
-- [OmniumAspectRatio](OmniumAspectRatio.md)
+- [OmniumAnalyticsReturnOrder](OmniumAnalyticsReturnOrder.md) — The return order on an analytics order line.
+- [OmniumAnalyticsShipment](OmniumAnalyticsShipment.md) — The shipment on an analytics order line.
+- [OmniumAnalyticsStore](OmniumAnalyticsStore.md) — A store or warehouse on an analytics order line.
+- [OmniumAnalyticsSupplier](OmniumAnalyticsSupplier.md) — The supplier on an analytics order line.
+- [OmniumAspectRatio](OmniumAspectRatio.md) — An image size.
 - [OmniumAsset](OmniumAsset.md)
 - [OmniumAssortmentCode](OmniumAssortmentCode.md) — Assortment code
+- [OmniumAtpProviderSettings](OmniumAtpProviderSettings.md) — An ATP (available to promise) provider.
+- [OmniumBackgroundTaskSettings](OmniumBackgroundTaskSettings.md) — The settings of a background task.
+- [OmniumBonusPointsApplyMode](OmniumBonusPointsApplyMode.md) — How redeemed bonus points are applied to an order
 - [OmniumBusinessCustomer](OmniumBusinessCustomer.md) — Business customer (Company)
-- [OmniumBusinessCustomerCredit](OmniumBusinessCustomerCredit.md)
+- [OmniumBusinessCustomerCredit](OmniumBusinessCustomerCredit.md) — Credit information for a business customer in one market.
 - [OmniumBusinessCustomerOmniumSearchResult](OmniumBusinessCustomerOmniumSearchResult.md) — Generic class for receiving search results with facets
 - [OmniumBusinessCustomerPatch](OmniumBusinessCustomerPatch.md) — Business customer patch request
 - [OmniumCampaign](OmniumCampaign.md) — Represents a campaign in the public API.
 - [OmniumCampaignOmniumSearchResult](OmniumCampaignOmniumSearchResult.md) — Generic class for receiving search results with facets
 - [OmniumCampaignRequest](OmniumCampaignRequest.md) — Request model for creating or updating a campaign.
 - [OmniumCampaignSearchRequest](OmniumCampaignSearchRequest.md) — Represents a search request for campaigns in the system.
+- [OmniumCampaignStatusConfig](OmniumCampaignStatusConfig.md) — Configurable campaign status definition stored in tenant settings.
 - [OmniumCampaignStatusUpdate](OmniumCampaignStatusUpdate.md) — Request model for updating a campaign's status.
+- [OmniumCancellationType](OmniumCancellationType.md) — An order line cancellation type. On a claim's product lines it is the reason code, and the project types it is linked to limit where it can be chosen once ProjectSettings.IsCancellationCodeFilterEnabled is on.
 - [OmniumCancelPurchaseOrderLinesRequest](OmniumCancelPurchaseOrderLinesRequest.md) — Request to cancel multiple lines on a single purchase order in one call.
 - [OmniumCart](OmniumCart.md) — The cart class is the main class used for handling both carts and offers given to a customer. Could be online carts, or offers from physical stores
 - [OmniumCartCheckoutRequest](OmniumCartCheckoutRequest.md) — Request model for checking out a cart (converting it to an order). Optionally applies a cart patch (which can also add/replace payments or shipments) in the same operation.
@@ -67,25 +84,32 @@ Every schema with its description. Search this file for a name or keyword, then 
 - [OmniumCartExportRequest](OmniumCartExportRequest.md) — Request model for exporting carts to a connector
 - [OmniumCartOmniumResult](OmniumCartOmniumResult.md) — Generic query result
 - [OmniumCartOmniumSearchResult](OmniumCartOmniumSearchResult.md) — Generic class for receiving search results with facets
-- [OmniumCartOmniumValidationResult](OmniumCartOmniumValidationResult.md)
+- [OmniumCartOmniumValidationResult](OmniumCartOmniumValidationResult.md) — The result of a validation, with the validated value.
 - [OmniumCartPatchUpdateResult](OmniumCartPatchUpdateResult.md) — Result of a cart patch operation.
 - [OmniumCartResponseModel](OmniumCartResponseModel.md) — Cart response with validation
 - [OmniumCartSearchRequest](OmniumCartSearchRequest.md) — Cart search request
+- [OmniumCartSettings](OmniumCartSettings.md) — Settings for carts.
 - [OmniumCartTemplate](OmniumCartTemplate.md) — A cart templates contains a cart and meta data
 - [OmniumCartTemplateCreateCartRequest](OmniumCartTemplateCreateCartRequest.md) — Cart template creation request
 - [OmniumCartTemplateOmniumSearchResult](OmniumCartTemplateOmniumSearchResult.md) — Generic class for receiving search results with facets
 - [OmniumCartTemplateSearchRequestModel](OmniumCartTemplateSearchRequestModel.md) — Cart templates search request
-- [OmniumCartUpdateRequest](OmniumCartUpdateRequest.md)
+- [OmniumCartUpdateRequest](OmniumCartUpdateRequest.md) — A request to add line items to a cart. When CartId is empty, Omnium creates a new cart.
 - [OmniumCartValidationRequest](OmniumCartValidationRequest.md) — Request model for validating a cart with optional validator selection
 - [OmniumCase](OmniumCase.md) — Class containing information for cases, e.g. a support case or customer inquiry
 - [OmniumCaseOmniumSearchResult](OmniumCaseOmniumSearchResult.md) — Generic class for receiving search results with facets
 - [OmniumCaseParticipant](OmniumCaseParticipant.md) — Participant in a case
 - [OmniumCasePatch](OmniumCasePatch.md) — Patch model for partial case updates. Only non-null values will be applied.
+- [OmniumCasePriority](OmniumCasePriority.md) — A priority that a case can have.
+- [OmniumCasePriorityRule](OmniumCasePriorityRule.md) — Sets the priority of a case created from an inbound e-mail when `Value` occurs in the text selected by `Field`. The match ignores case.
 - [OmniumCaseSearchRequest](OmniumCaseSearchRequest.md) — Search request for cases
+- [OmniumCaseSettings](OmniumCaseSettings.md) — Settings for the Cases module.
+- [OmniumCaseStatus](OmniumCaseStatus.md) — A status that a case can have.
 - [OmniumCaseStatusLogItem](OmniumCaseStatusLogItem.md) — Represents a single step in a case's status timeline, including the timestamp of the status change and the duration since the previous step.
 - [OmniumCashManagement](OmniumCashManagement.md) — Represents cash management details for a cash register, tracking expected vs. actual cash amounts.
-- [OmniumCategoryAndBrandFilter](OmniumCategoryAndBrandFilter.md)
-- [OmniumChangeCustomerId](OmniumChangeCustomerId.md)
+- [OmniumCashReasonCode](OmniumCashReasonCode.md) — A reason the cashier picks on a cash in or cash out in the In-Store App. Omnium.Public.Settings.Models.OmniumTranslationKeys.Id is what the transaction stores and what the chart of accounts matches a cash reason on. Omnium.Public.Settings.Models.OmniumTranslationKeys.TranslationKey is the text the cashier sees.
+- [OmniumCashReasonDirection](OmniumCashReasonDirection.md) — Which cash movements a Omnium.Public.Settings.Models.OmniumCashReasonCode is offered on.
+- [OmniumCategoryAndBrandFilter](OmniumCategoryAndBrandFilter.md) — Filters that select the products that a promotion applies to.
+- [OmniumChangeCustomerId](OmniumChangeCustomerId.md) — A change of a private customer ID. Omnium moves the customer and the data connected to the old ID to the new ID.
 - [OmniumChangeProjectTypeRequest](OmniumChangeProjectTypeRequest.md) — Request for changing the project type of a project, or for refreshing a project from the project type it already has
 - [OmniumCharge](OmniumCharge.md) — Omnium order charge object
 - [OmniumChart](OmniumChart.md) — Class for displaying generic charts from Omnium
@@ -93,63 +117,91 @@ Every schema with its description. Search this file for a name or keyword, then 
 - [OmniumChartDataset](OmniumChartDataset.md) — Chart data set
 - [OmniumChartOfAccountEntry](OmniumChartOfAccountEntry.md) — An account in a chart of accounts: the account that postings of one category book to.
 - [OmniumClaim](OmniumClaim.md) — Class containing connection between a claim project and a return
+- [OmniumClickAndCollectSettings](OmniumClickAndCollectSettings.md) — Deadlines and reminders for click and collect orders.
 - [OmniumComment](OmniumComment.md) — Object used for adding and getting comments on all models
 - [OmniumCommentMention](OmniumCommentMention.md) — An Omnium user tagged with @ in a comment
 - [OmniumCommentPatch](OmniumCommentPatch.md) — Object used for patching specific comment values
-- [OmniumCommentSearchRequest](OmniumCommentSearchRequest.md)
+- [OmniumCommentSearchRequest](OmniumCommentSearchRequest.md) — A request to search for comments.
+- [OmniumCommentSettings](OmniumCommentSettings.md) — Settings for comments, such as the sender of messages sent from comments and mentions of users.
+- [OmniumCommentTemplate](OmniumCommentTemplate.md) — A text template that users can pick when they write a comment.
 - [OmniumCommentType](OmniumCommentType.md) — Type of comment
+- [OmniumCompletionPropertyType](OmniumCompletionPropertyType.md) — A group of fields or properties that give points to the completion rate.
 - [OmniumCompletionRateFilter](OmniumCompletionRateFilter.md) — Filter options for product completion rate
+- [OmniumCompletionRateProperty](OmniumCompletionRateProperty.md) — A field or property that gives points to the completion rate when it has a value.
+- [OmniumCompletionRateSettings](OmniumCompletionRateSettings.md) — Settings for the completion rate, which shows how much of the content of a product is filled in.
 - [OmniumCompletionStatus](OmniumCompletionStatus.md) — Completion status for a product, tracking whether required fields are filled in.
 - [OmniumComponentOption](OmniumComponentOption.md) — Represents a selectable option for a package component.
+- [OmniumCompressionOptions](OmniumCompressionOptions.md) — Compression settings for images that Omnium converts to another format.
 - [OmniumConditionalPricingSettings](OmniumConditionalPricingSettings.md) — Configuration settings for conditional pricing behavior in MultiBuy promotions
 - [OmniumConditionOperator](OmniumConditionOperator.md) — Defines how multiple promotion conditions are combined
+- [OmniumConnectorImplementation](OmniumConnectorImplementation.md) — A connector implementation, such as "IOrderExporter", and the connector names that implement it.
+- [OmniumConnectorImplementationRegistration](OmniumConnectorImplementationRegistration.md) — Whether Omnium has a connector registered for one implementation a connector lists. Omnium computes this value from the code it runs. It is not a setting.
+- [OmniumConnectorOptions](OmniumConnectorOptions.md) — The settings of a connector to an external system.
 - [OmniumConsent](OmniumConsent.md) — Used for storing GDPR constens. All customers can have multiple consents of any kind.
 - [OmniumConsentHistory](OmniumConsentHistory.md) — Store historic consents
 - [OmniumConsentType](OmniumConsentType.md) — Represents a consent type configuration for customer consent management
 - [OmniumContactPerson](OmniumContactPerson.md) — Person class. Used for contact persons in businesses.
-- [OmniumCoordinate](OmniumCoordinate.md)
+- [OmniumCoordinate](OmniumCoordinate.md) — The coordinate of a pickup point.
 - [OmniumCostCalculationMethod](OmniumCostCalculationMethod.md) — How the cost of an order line for the product is found
 - [OmniumCostPrice](OmniumCostPrice.md) — Product cost price
-- [OmniumCostPriceDeleteRequest](OmniumCostPriceDeleteRequest.md)
+- [OmniumCostPriceDeleteRequest](OmniumCostPriceDeleteRequest.md) — A request to delete cost prices for a product.
 - [OmniumCostPriceOmniumResult](OmniumCostPriceOmniumResult.md) — Generic query result
 - [OmniumCostPriceSearchRequest](OmniumCostPriceSearchRequest.md) — Contains all parameters for doing a cost price search.
-- [OmniumCostPriceUpdateRequest](OmniumCostPriceUpdateRequest.md)
+- [OmniumCostPriceUpdateRequest](OmniumCostPriceUpdateRequest.md) — A request to add or update cost prices for a product.
 - [OmniumCreditPaymentRequest](OmniumCreditPaymentRequest.md) — Request for crediting (refunding) a payment on an order through the payment provider.
 - [OmniumCreditPaymentResult](OmniumCreditPaymentResult.md) — Result of crediting (refunding) a payment through the payment provider.
 - [OmniumCurrencyConversions](OmniumCurrencyConversions.md) — Represents foreign currency conversion details for registers handling multiple currencies.
+- [OmniumCustomerClubBirthdaySettings](OmniumCustomerClubBirthdaySettings.md) — Birthday points for members.
 - [OmniumCustomerClubConsents](OmniumCustomerClubConsents.md) — Consents for customer club
+- [OmniumCustomerClubInterest](OmniumCustomerClubInterest.md) — An interest that members can select.
 - [OmniumCustomerClubInterests](OmniumCustomerClubInterests.md) — List of Interest the user can subscribe to
+- [OmniumCustomerClubMarketBirthdaySettings](OmniumCustomerClubMarketBirthdaySettings.md) — Birthday points for a set of markets.
 - [OmniumCustomerClubMember](OmniumCustomerClubMember.md) — Class for customer club member
 - [OmniumCustomerClubMemberOmniumResult](OmniumCustomerClubMemberOmniumResult.md) — Generic query result
 - [OmniumCustomerClubMemberPatchRequest](OmniumCustomerClubMemberPatchRequest.md) — Used to update a customerClub member, with consents and interests
 - [OmniumCustomerClubMemberSearchRequest](OmniumCustomerClubMemberSearchRequest.md) — Customer club member search request
-- [OmniumCustomerClubMemberTier](OmniumCustomerClubMemberTier.md)
+- [OmniumCustomerClubMemberTier](OmniumCustomerClubMemberTier.md) — The tier (level) of a customer club member.
+- [OmniumCustomerClubPointBalanceEmailSettings](OmniumCustomerClubPointBalanceEmailSettings.md) — Settings for the messages that tell customer club members their point balance.
 - [OmniumCustomerClubPointsSummary](OmniumCustomerClubPointsSummary.md) — Summary for customer club member. Balance, used points, reserved points etc
+- [OmniumCustomerClubSettings](OmniumCustomerClubSettings.md) — Settings for the customer club.
+- [OmniumCustomerClubSignUpSettings](OmniumCustomerClubSignUpSettings.md) — Sign-up points for new members.
+- [OmniumCustomerClubTier](OmniumCustomerClubTier.md) — A customer club tier.
+- [OmniumCustomerClubTierProgram](OmniumCustomerClubTierProgram.md) — A tier program for a set of markets.
 - [OmniumCustomerClubValidPoints](OmniumCustomerClubValidPoints.md) — Class with information about valid points, and expire date
 - [OmniumCustomerCommentRequest](OmniumCustomerCommentRequest.md) — Request model for adding a comment to a customer
 - [OmniumCustomerConsents](OmniumCustomerConsents.md) — A single entry in a batch consent request: the customer to update and the consents to add for that customer.
+- [OmniumCustomerContactRole](OmniumCustomerContactRole.md) — A role that a contact person can have.
 - [OmniumCustomerGroup](OmniumCustomerGroup.md) — Customer group
 - [OmniumCustomerGroupOmniumSearchResult](OmniumCustomerGroupOmniumSearchResult.md) — Generic class for receiving search results with facets
 - [OmniumCustomerGroupReference](OmniumCustomerGroupReference.md) — Customer group reference
 - [OmniumCustomerGroupSearchRequest](OmniumCustomerGroupSearchRequest.md) — Customer group search request
 - [OmniumCustomerRelation](OmniumCustomerRelation.md) — Customer reference for defining customers relations
+- [OmniumCustomerRelationType](OmniumCustomerRelationType.md) — A type of relation between two customers.
 - [OmniumCustomerSearchRequest](OmniumCustomerSearchRequest.md) — Customer search request
-- [OmniumCustomerSettings](OmniumCustomerSettings.md)
+- [OmniumCustomerSettings](OmniumCustomerSettings.md) — Settings for customers.
 - [OmniumCustomerUpdateResult](OmniumCustomerUpdateResult.md) — Result of a customer patch/update operation, summarising how many records were processed and the outcome of each.
+- [OmniumCustomField](OmniumCustomField.md) — A field that the Click and Collect view by order lines, and its prints, show for each order line.
+- [OmniumCustomFont](OmniumCustomFont.md) — A font file of the tenant that templates can use. Omnium writes an @font-face rule for each font to `customFonts.css` in the template container, and the template editor lists the font.
+- [OmniumCustomReport](OmniumCustomReport.md) — A report with columns that the tenant defines. Users export it from the lists and report pages it is set up for.
+- [OmniumCustomReportProperty](OmniumCustomReportProperty.md) — A column of a custom report.
+- [OmniumCustomsCode](OmniumCustomsCode.md) — A customs code and its name. The proforma invoice of a pick list groups the goods by the customs code of each product.
 - [OmniumCustomSortIndex](OmniumCustomSortIndex.md) — Custom sort index for sorting on custom values such as popularity
-- [OmniumDatePlanner](OmniumDatePlanner.md)
-- [OmniumDatePlannerItem](OmniumDatePlannerItem.md)
+- [OmniumCustomTabFilter](OmniumCustomTabFilter.md) — A tab on the Click & Collect page that shows a filtered set of orders.
+- [OmniumDatePlanner](OmniumDatePlanner.md) — A date planner: a list of planned dates and date ranges.
+- [OmniumDatePlannerItem](OmniumDatePlannerItem.md) — A date or a date range in a date planner.
+- [OmniumDatePlannerSettings](OmniumDatePlannerSettings.md) — A tag with a colour. Promotion tags use it, and so do the item types of the store date planners.
 - [OmniumDecreaseReservedInventoryRequest](OmniumDecreaseReservedInventoryRequest.md) — Model for decreasing reserved inventory on an inventory item. Only the reserved inventory level is changed - physical inventory is left untouched. Reserved inventory will not go below zero.
 - [OmniumDefaultDimensions](OmniumDefaultDimensions.md) — Default package dimensions
 - [OmniumDefaultPackage](OmniumDefaultPackage.md) — Default package info sent to provider. Used if no specific info is added on cart/order
-- [OmniumDefaultPropertyItem](OmniumDefaultPropertyItem.md)
+- [OmniumDefaultPropertyItem](OmniumDefaultPropertyItem.md) — A predefined property with settings for its values, such as value options.
 - [OmniumDeleteRentalProductsRequest](OmniumDeleteRentalProductsRequest.md) — Request for deleting rental products
 - [OmniumDelivery](OmniumDelivery.md) — Delivery model for purchase orders
-- [OmniumDeliveryaddress](OmniumDeliveryaddress.md)
+- [OmniumDeliveryaddress](OmniumDeliveryaddress.md) — The delivery address of a pickup point.
 - [OmniumDeliveryGoodsReceptionLine](OmniumDeliveryGoodsReceptionLine.md) — Representing a line item for goods reception of purchase order deliveries
 - [OmniumDeliveryOmniumSearchResult](OmniumDeliveryOmniumSearchResult.md) — Generic class for receiving search results with facets
-- [OmniumDeliveryPatch](OmniumDeliveryPatch.md)
+- [OmniumDeliveryPatch](OmniumDeliveryPatch.md) — A partial update of a delivery. Only the fields that you set are changed.
 - [OmniumDeliverySearchRequest](OmniumDeliverySearchRequest.md) — Search model for deliveries
+- [OmniumDisableFeatures](OmniumDisableFeatures.md) — Features to turn off in the Omnium UI.
 - [OmniumDiscount](OmniumDiscount.md) — Represents a discount that can be applied to an order, line items, or shipping. Add discounts to orderForm.discounts for order-level or line-item discounts, or to shipment.discounts for shipping discounts.
 - [OmniumDiscountCoupon](OmniumDiscountCoupon.md) — Discount Coupon
 - [OmniumDiscountKitComponentGroup](OmniumDiscountKitComponentGroup.md) — A component group of a kit discount: the products that can fill one part of the kit.
@@ -158,6 +210,7 @@ Every schema with its description. Search this file for a name or keyword, then 
 - [OmniumDiscountRefund](OmniumDiscountRefund.md) — Represents a discount applied to return/refund transactions.
 - [OmniumDiscountSale](OmniumDiscountSale.md) — Represents a discount applied to sales transactions.
 - [OmniumEmailAttachment](OmniumEmailAttachment.md) — Attachment to emailmessage. There are two separate ways of using this model - Url or Base64EncodedContent. 1. Url - If you your attachment is already located in omnium specify the resource url of the attachment. 2. Base64EncodedContent - You can add the attachment as a Base64Encoded string. (Max length is set to  100 000)
+- [OmniumEmailClientSettings](OmniumEmailClientSettings.md) — The settings of an email provider.
 - [OmniumEmailMessage](OmniumEmailMessage.md) — Class for sending email
 - [OmniumEmployee](OmniumEmployee.md) — Class for storing employees
 - [OmniumEntityError](OmniumEntityError.md) — Generic entity error
@@ -175,12 +228,12 @@ Every schema with its description. Search this file for a name or keyword, then 
 - [OmniumEpcTagSearchRequest](OmniumEpcTagSearchRequest.md) — Search filters for EPC tags. All filters are optional and combined with AND.
 - [OmniumEpcTagUpdateResult](OmniumEpcTagUpdateResult.md) — Result of an EPC tag patch operation
 - [OmniumEpcTagVerification](OmniumEpcTagVerification.md) — Outcome of a physical verification (spot check) of a tag: whether the tagged item was found and confirmed as the store's own stock, when, where and by which device.
-- [OmniumEventDataAttachment](OmniumEventDataAttachment.md)
-- [OmniumEventLogCompareRequest](OmniumEventLogCompareRequest.md)
-- [OmniumEventLogItem](OmniumEventLogItem.md)
+- [OmniumEventDataAttachment](OmniumEventDataAttachment.md) — Additional data attached to an event.
+- [OmniumEventLogCompareRequest](OmniumEventLogCompareRequest.md) — A request to find events by their status and the status of the event before them.
+- [OmniumEventLogItem](OmniumEventLogItem.md) — An event in the event log of an object.
 - [OmniumEventLogItemOmniumResult](OmniumEventLogItemOmniumResult.md) — Generic query result
 - [OmniumEventLogModelType](OmniumEventLogModelType.md) — Event Log Model Types
-- [OmniumEventLogSearch](OmniumEventLogSearch.md)
+- [OmniumEventLogSearch](OmniumEventLogSearch.md) — Search criteria for one event.
 - [OmniumEventLogSearchRequest](OmniumEventLogSearchRequest.md) — Search request for event log items
 - [OmniumEventLogType](OmniumEventLogType.md) — Event log type
 - [OmniumEventSubscription](OmniumEventSubscription.md) — A subscription that forwards Omnium events to an external destination - a webhook endpoint, a queue or a message bus. Equivalent to what the Event Subscriptions page in the Omnium UI manages.
@@ -190,27 +243,38 @@ Every schema with its description. Search this file for a name or keyword, then 
 - [OmniumEventSubscriptionFilters](OmniumEventSubscriptionFilters.md) — Narrows which events a subscription receives. Each list is independent and is only applied when it has values, so an omitted list places no restriction on that dimension. Call GET /api/EventSubscriptions/Filters for the values this tenant accepts.
 - [OmniumEventSubscriptionTestResult](OmniumEventSubscriptionTestResult.md) — Outcome of delivering a single test event to a subscription's destination.
 - [OmniumExchangeOrderOptions](OmniumExchangeOrderOptions.md) — Options for creating an exchange order from a return
+- [OmniumExchangeSettings](OmniumExchangeSettings.md) — Settings for exchanges, where items on an order are exchanged for other items in a new exchange order.
 - [OmniumExcludedProductFieldOptions](OmniumExcludedProductFieldOptions.md) — Options for excluding fields
 - [OmniumExportLogItem](OmniumExportLogItem.md) — A single log entry produced during an export operation.
 - [OmniumExportResult](OmniumExportResult.md) — Result of an export operation for a single entity.
+- [OmniumExportSettings](OmniumExportSettings.md) — Settings for the export of orders and for order reports.
+- [OmniumExtendedPickListOptions](OmniumExtendedPickListOptions.md) — Options for the Extended print of the pick list. Each option leaves something out of the print.
 - [OmniumExternalId](OmniumExternalId.md) — IDs from a subsystem
+- [OmniumExternalIdLinkSetting](OmniumExternalIdLinkSetting.md) — A link button shown next to an external id on the order and on the customer cards.
 - [OmniumExternalPriceResponse](OmniumExternalPriceResponse.md) — The response to return when using an external price service
 - [OmniumFacet](OmniumFacet.md) — Facet
 - [OmniumFacetViewModel](OmniumFacetViewModel.md) — View model for facets
+- [OmniumFieldMapping](OmniumFieldMapping.md) — Maps a property in Omnium to a property in the connector.
 - [OmniumFieldSelection](OmniumFieldSelection.md) — Controls which fields are included or excluded in the response. The Include/Exclude lists work with any entity type. Entity-specific shorthand flags can be added in derived classes.
 - [OmniumFileDownloadRequest](OmniumFileDownloadRequest.md)
+- [OmniumFileTypeOptions](OmniumFileTypeOptions.md) — An image format that users can convert product images to when they upload or edit them.
+- [OmniumFormatting](OmniumFormatting.md) — The time zone, culture and date formats for texts that Omnium writes.
 - [OmniumGetMultipleResponse](OmniumGetMultipleResponse.md) — The response contains found orders and the IDs of orders not found (if any).
 - [OmniumGetRentalProductsBySourceRequest](OmniumGetRentalProductsBySourceRequest.md) — Request for getting rental products from source products
-- [OmniumGetTopSellingProductsRecommendationsRequest](OmniumGetTopSellingProductsRecommendationsRequest.md)
+- [OmniumGetTopSellingProductsRecommendationsRequest](OmniumGetTopSellingProductsRecommendationsRequest.md) — A request for the top-selling products.
 - [OmniumGiftCard](OmniumGiftCard.md) — Class for Gift card payment
 - [OmniumGiftCardOmniumResult](OmniumGiftCardOmniumResult.md) — Generic query result
 - [OmniumGiftCardOmniumSearchResult](OmniumGiftCardOmniumSearchResult.md) — Generic class for receiving search results with facets
-- [OmniumGiftCardSearchRequest](OmniumGiftCardSearchRequest.md)
+- [OmniumGiftCardSearchRequest](OmniumGiftCardSearchRequest.md) — A request to search for gift cards.
 - [OmniumGiftCardTransaction](OmniumGiftCardTransaction.md) — Transactions on gift cards
-- [OmniumGiftCardType](OmniumGiftCardType.md)
+- [OmniumGiftCardType](OmniumGiftCardType.md) — The type of a gift card.
+- [OmniumGuiExtension](OmniumGuiExtension.md) — An extension of the Omnium UI. It adds a button, menu item, panel or tab to an area of the UI, which can show a page in an iframe and a form, and which logs an event and can call a webhook when the user triggers it.
+- [OmniumGuiHelpMenuItem](OmniumGuiHelpMenuItem.md) — A link of the tenant in the help menu of the Omnium UI.
+- [OmniumGuiLanguage](OmniumGuiLanguage.md) — A language that users can select for the Omnium UI.
+- [OmniumGuiSettings](OmniumGuiSettings.md) — Settings for the Omnium UI: GUI extensions, links in the help menu and the languages that users can select.
 - [OmniumIncludedFieldsOptions](OmniumIncludedFieldsOptions.md) — Options for including fields
 - [OmniumIncreaseReservedInventoryRequest](OmniumIncreaseReservedInventoryRequest.md) — Model for increasing reserved inventory on an inventory item. Only the reserved inventory level is changed - physical inventory is left untouched.
-- [OmniumInheritablePropertyItem](OmniumInheritablePropertyItem.md)
+- [OmniumInheritablePropertyItem](OmniumInheritablePropertyItem.md) — A property of a product type.
 - [OmniumInsightsLoyaltyMemberDailyResponse](OmniumInsightsLoyaltyMemberDailyResponse.md) — Daily new-member registrations for the Insights API. Store granularity uses the first entry of Customer.StoreIds; customers with an empty StoreIds list emit StoreId = null and are filtered out when a storeId query parameter is provided.
 - [OmniumInsightsLoyaltyOrderDailyResponse](OmniumInsightsLoyaltyOrderDailyResponse.md) — Daily order statistics split by customer-club membership for the Insights API. Member status is captured at the time the order line was indexed, not as of today. MemberOrders + NonMemberOrders equals TotalOrders from the Orders endpoint.
 - [OmniumInsightsOrderDailyResponse](OmniumInsightsOrderDailyResponse.md) — Daily order statistics for the Insights API, grouped by store. One row per (date, store) bucket with non-zero activity.
@@ -224,40 +288,61 @@ Every schema with its description. Search this file for a name or keyword, then 
 - [OmniumInventoryAtp](OmniumInventoryAtp.md) — Available to promise - Available quantities of the requested product, and delivery due dates.
 - [OmniumInventoryAtpUpdate](OmniumInventoryAtpUpdate.md) — Model for updating ATP (Available-to-Promise) values on an inventory item
 - [OmniumInventoryBatch](OmniumInventoryBatch.md) — Represents a batch of inventory in the context of the FIFO principle, containing specific costs and currency details that were valid at the time of purchase.
+- [OmniumInventoryCount](OmniumInventoryCount.md) — A physical inventory count (stocktaking) of one warehouse. The count holds one line per SKU with the counted quantity. Completing the count applies the deviations to the inventory of the warehouse.
+- [OmniumInventoryCountCreateRequest](OmniumInventoryCountCreateRequest.md) — Request for creating an inventory count
+- [OmniumInventoryCountItem](OmniumInventoryCountItem.md) — One line of an inventory count: the counted quantity of one SKU in the counted warehouse
+- [OmniumInventoryCountItemOmniumResult](OmniumInventoryCountItemOmniumResult.md) — Generic query result
+- [OmniumInventoryCountItemOmniumSearchResult](OmniumInventoryCountItemOmniumSearchResult.md) — Generic class for receiving search results with facets
+- [OmniumInventoryCountItemSearchRequest](OmniumInventoryCountItemSearchRequest.md) — Contains all parameters for searching the lines of one inventory count
+- [OmniumInventoryCountItemUpdate](OmniumInventoryCountItemUpdate.md) — The counted quantity of one SKU. A SKU that is not in the count yet is added with the current inventory of the warehouse as its original quantity.
+- [OmniumInventoryCountOmniumSearchResult](OmniumInventoryCountOmniumSearchResult.md) — Generic class for receiving search results with facets
+- [OmniumInventoryCountSearchRequest](OmniumInventoryCountSearchRequest.md) — Contains all parameters for searching inventory counts
 - [OmniumInventoryItem](OmniumInventoryItem.md) — Inventory item for a specific SKU
 - [OmniumInventoryItemOmniumResult](OmniumInventoryItemOmniumResult.md) — Generic query result
 - [OmniumInventoryItemPatch](OmniumInventoryItemPatch.md) — Inventory item patch model for partial updates. Only the values present in the request are updated. Quantities (Inventory / ReservedInventory) are intentionally not patchable here - use the dedicated delta (ProcessInventoryTransactions) or total (UpdateMany) endpoints for those.
 - [OmniumInventoryItemUpdateResult](OmniumInventoryItemUpdateResult.md) — Result of an inventory item patch operation
+- [OmniumInventoryManagementSettings](OmniumInventoryManagementSettings.md) — Settings for inventory.
 - [OmniumInventorySearchRequest](OmniumInventorySearchRequest.md) — Contains all parameters for doing an inventory search. At least one parameter must be set
 - [OmniumInventoryTransaction](OmniumInventoryTransaction.md) — Represents an inventory transaction in the public API
 - [OmniumInventoryTransactionOmniumResult](OmniumInventoryTransactionOmniumResult.md) — Generic query result
 - [OmniumInventoryTransactionSearchRequest](OmniumInventoryTransactionSearchRequest.md) — Contains all parameters for doing an inventory transaction search
 - [OmniumInventoryUpdate](OmniumInventoryUpdate.md) — Model for modifying an inventory item in Omnium
 - [OmniumInventoryUpdateManyRequest](OmniumInventoryUpdateManyRequest.md) — Request model for updating a range of inventory items with an optional reason and reason code
+- [OmniumInventoryValueProviderSettings](OmniumInventoryValueProviderSettings.md) — An inventory value provider.
+- [OmniumInvites](OmniumInvites.md) — Texts and expiry for user invitations.
 - [OmniumInvoice](OmniumInvoice.md) — Invoices
 - [OmniumInvoiceOmniumInvoiceTotalsOmniumSearchResultWithTotals](OmniumInvoiceOmniumInvoiceTotalsOmniumSearchResultWithTotals.md) — Generic class for receiving search results with facets and totals
 - [OmniumInvoiceOmniumSearchResult](OmniumInvoiceOmniumSearchResult.md) — Generic class for receiving search results with facets
-- [OmniumInvoiceSearchRequest](OmniumInvoiceSearchRequest.md)
+- [OmniumInvoiceSearchRequest](OmniumInvoiceSearchRequest.md) — A request to search for invoices.
 - [OmniumInvoiceTotals](OmniumInvoiceTotals.md) — Response model for
 - [OmniumLineItemPropertiesPatch](OmniumLineItemPropertiesPatch.md) — Used for patch update properties on a orderline
 - [OmniumLineItemRequestModel](OmniumLineItemRequestModel.md) — Model for adding many line items to cart
 - [OmniumLineItemReturn](OmniumLineItemReturn.md) — Request object for adding return line items
 - [OmniumLineItemUpdate](OmniumLineItemUpdate.md) — Request model for updating line items
 - [OmniumLineItemUpdateRequest](OmniumLineItemUpdateRequest.md) — Model for adding many line items to cart
+- [OmniumLinkMobilitySmsSettings](OmniumLinkMobilitySmsSettings.md) — LINK Mobility "Common" platform settings. The send credentials live on the parent `SmsClientSettings`; everything here is either account identity that Support hands out, or two-way configuration that Omnium provisions through LINK's Gate and Keyword APIs.
 - [OmniumLocationInventory](OmniumLocationInventory.md) — Represents inventory at a specific location within a warehouse
 - [OmniumLocationTransferRequest](OmniumLocationTransferRequest.md) — Request model for transferring inventory between locations within a warehouse, or assigning unlocated stock to a location
+- [OmniumMarginOptions](OmniumMarginOptions.md) — The page margins of generated PDF documents, in pixels.
 - [OmniumMarket](OmniumMarket.md) — Market
+- [OmniumMarketCdnSettings](OmniumMarketCdnSettings.md) — A CDN endpoint for a set of markets, instead of the tenant-wide `CdnUrl`.
 - [OmniumMarketGroup](OmniumMarketGroup.md) — Market group
-- [OmniumMergePurchaseOrderRequest](OmniumMergePurchaseOrderRequest.md)
+- [OmniumMarketGroupSettings](OmniumMarketGroupSettings.md) — A group of markets. A market belongs to a group through its `MarketGroupId`.
+- [OmniumMarketSettings](OmniumMarketSettings.md) — The settings of one market.
+- [OmniumMergePurchaseOrderRequest](OmniumMergePurchaseOrderRequest.md) — A request to merge a purchase order into another purchase order.
+- [OmniumNumberOptions](OmniumNumberOptions.md) — A number series for orders, customers, products and other documents.
+- [OmniumObjectiveWeight](OmniumObjectiveWeight.md) — One objective's contribution to a profile, in a ranking tier.
 - [OmniumOmniStockLevel](OmniumOmniStockLevel.md) — Calculated stock level for a product in a specific store, used for online availability.
 - [OmniumOmniStockRules](OmniumOmniStockRules.md) — Rules that decide which of a store's products are exposed as OmniStock (stock made available to online channels), and what the store may be used for when stock is sourced from it. A product is exposed only when it passes every rule that is set; rules that are null or empty are ignored.
-- [OmniumOpeninghour](OmniumOpeninghour.md)
+- [OmniumOpeninghour](OmniumOpeninghour.md) — The opening hours of a pickup point on one day.
 - [OmniumOpeningHours](OmniumOpeningHours.md) — Class for storing store opening hours
 - [OmniumOpeningHoursInterval](OmniumOpeningHoursInterval.md) — A period the store is open, e.g. 13:00-17:00
 - [OmniumOpeningHoursPatch](OmniumOpeningHoursPatch.md) — Class for storing store opening hours
 - [OmniumOrder](OmniumOrder.md) — Omnium order object
+- [OmniumOrderAction](OmniumOrderAction.md) — An order action on an order status.
 - [OmniumOrderActionExecutionResult](OmniumOrderActionExecutionResult.md) — Result from single workflow action
 - [OmniumOrderAddress](OmniumOrderAddress.md) — Order address
+- [OmniumOrderAutomationSettings](OmniumOrderAutomationSettings.md) — Settings for the order automation scheduled task, which moves orders to a new status when a condition is met.
 - [OmniumOrderCommentRequest](OmniumOrderCommentRequest.md) — Request model for adding a comment to an order
 - [OmniumOrderExportModel](OmniumOrderExportModel.md) — Used for webhooks and export
 - [OmniumOrderExportRequest](OmniumOrderExportRequest.md) — Request model for exporting orders to a connector
@@ -270,47 +355,69 @@ Every schema with its description. Search this file for a name or keyword, then 
 - [OmniumOrderLineIdRequest](OmniumOrderLineIdRequest.md) — Request object for order ID and corresponding line items
 - [OmniumOrderLineOrderDiscount](OmniumOrderLineOrderDiscount.md) — An order line's share of one specific order level discount. Calculated and read-only: Omnium splits the line's OrderDiscountAmount over the order level discounts on every calculation, so anything sent in is ignored. The shares on a line sum to the line's OrderDiscountAmount; summing one discount's shares across all lines may differ from that discount's DiscountAmount by cents, because rounding is reconciled per line.
 - [OmniumOrderLinePatch](OmniumOrderLinePatch.md) — Order line patch
-- [OmniumOrderLineSettings](OmniumOrderLineSettings.md)
-- [OmniumOrderLineUpdateResult](OmniumOrderLineUpdateResult.md)
+- [OmniumOrderLineProductTypeItem](OmniumOrderLineProductTypeItem.md) — The properties the in-store app asks for when a product of one product type is added to a cart.
+- [OmniumOrderLinePropertyItem](OmniumOrderLinePropertyItem.md) — A property to fill on an order line for a product type.
+- [OmniumOrderLineSettings](OmniumOrderLineSettings.md) — Settings for order lines.
+- [OmniumOrderLineUpdateResult](OmniumOrderLineUpdateResult.md) — The result of an update of order lines.
 - [OmniumOrderOmniumResult](OmniumOrderOmniumResult.md) — Generic query result
 - [OmniumOrderOmniumSearchResult](OmniumOrderOmniumSearchResult.md) — Generic class for receiving search results with facets
-- [OmniumOrderOmniumVersion](OmniumOrderOmniumVersion.md)
+- [OmniumOrderOmniumVersion](OmniumOrderOmniumVersion.md) — A version of an object, with the object as it was in that version.
 - [OmniumOrderOmniumWorkflowActionRequest](OmniumOrderOmniumWorkflowActionRequest.md) — Represents a request to perform a workflow action in the Omnium system. This generic class allows for flexibility by supporting various models, such as orders, purchase orders, or products, in different workflows.
 - [OmniumOrderPatch](OmniumOrderPatch.md) — Omnium order patch object
-- [OmniumOrderPatchUpdateResult](OmniumOrderPatchUpdateResult.md)
+- [OmniumOrderPatchUpdateResult](OmniumOrderPatchUpdateResult.md) — The result of a patch update of orders.
 - [OmniumOrderSearchRequest](OmniumOrderSearchRequest.md) — Order search request
-- [OmniumOrderSettings](OmniumOrderSettings.md)
-- [OmniumOrderStatus](OmniumOrderStatus.md)
+- [OmniumOrderSettings](OmniumOrderSettings.md) — Settings for orders.
+- [OmniumOrderStatus](OmniumOrderStatus.md) — An order status of an order type, with the workflow steps that run for the status.
+- [OmniumOrderStatusAutomation](OmniumOrderStatusAutomation.md) — A rule of the order automation scheduled task. It moves shipments from one status to another when a condition is met.
 - [OmniumOrderStatusLogItem](OmniumOrderStatusLogItem.md) — Represents a single step in an order's status timeline, including the timestamp of the status change and the duration since the previous step.
-- [OmniumOrderType](OmniumOrderType.md)
+- [OmniumOrderType](OmniumOrderType.md) — An order type, with its order statuses and workflow steps.
 - [OmniumOrderWorkflowExecutionPatchResult](OmniumOrderWorkflowExecutionPatchResult.md) — Order workflow execution result
 - [OmniumOrderWorkflowExecutionResult](OmniumOrderWorkflowExecutionResult.md) — Order workflow execution result
-- [OmniumOrderWorkflowStep](OmniumOrderWorkflowStep.md)
-- [OmniumOrderWorkflowStepCondition](OmniumOrderWorkflowStepCondition.md)
+- [OmniumOrderWorkflowStep](OmniumOrderWorkflowStep.md) — A workflow step of an order status.
+- [OmniumOrderWorkflowStepCondition](OmniumOrderWorkflowStepCondition.md) — A condition that decides whether a workflow step runs.
+- [OmniumPaperFormat](OmniumPaperFormat.md) — The page size of a PDF.
 - [OmniumPatchLineItemIdsRequest](OmniumPatchLineItemIdsRequest.md) — Request model for patching line item IDs across order, shipments, and return forms
 - [OmniumPatchLineItemIdsResult](OmniumPatchLineItemIdsResult.md) — Result model for patching line item IDs
 - [OmniumPatchMergeMode](OmniumPatchMergeMode.md) — Controls how a list on an Omnium.Public.Orders.Models.Patch.OmniumOrderPatch (e.g. Payments, Shipments) is merged into the target.
 - [OmniumPayment](OmniumPayment.md) — Represents a payment transaction on an order or cart. Each payment record represents a single transaction with a payment provider. An order can have multiple payments (e.g., partial payment with gift card + credit card). Payment flow: 1. Customer completes checkout in your storefront 2. Frontend initiates payment with the provider (Klarna, Vipps, etc.) 3. Provider returns transaction details (TransactionId, Amount, Status) 4. Frontend calls Omnium API to register the payment on the cart 5. Cart is placed as an order 6. Omnium can later capture, refund, or void the payment through the provider Multiple payments: When an order has multiple payments (e.g., gift card + Klarna), they are processed in the order they appear in the payments list.
+- [OmniumPaymentAuthSettings](OmniumPaymentAuthSettings.md) — Credentials of a payment type for one store. A field left empty falls back to the credentials of the payment type itself.
+- [OmniumPaymentConfiguration](OmniumPaymentConfiguration.md) — General settings for payments.
 - [OmniumPaymentFilters](OmniumPaymentFilters.md) — Payment transaction filters - Specified filters for selecting one or more payments
 - [OmniumPaymentOption](OmniumPaymentOption.md) — Class for diffenret payment options
 - [OmniumPaymentOrderLineReference](OmniumPaymentOrderLineReference.md) — References an order line item associated with a payment. Used to correlate credit/refund payments with specific line items on return orders.
 - [OmniumPaymentPatch](OmniumPaymentPatch.md) — Payment transaction
+- [OmniumPaymentProviderCapabilities](OmniumPaymentProviderCapabilities.md) — The payment provider a payment type resolves to, and the operations the provider supports. Omnium computes these values from the code it runs. They are not settings.
 - [OmniumPaymentRefund](OmniumPaymentRefund.md) — Represents a payment method used for refund transactions.
 - [OmniumPaymentReportSearchRequest](OmniumPaymentReportSearchRequest.md) — Search request object for payment transactions
+- [OmniumPaymentSettings](OmniumPaymentSettings.md) — The settings of a payment method and the payment provider that it uses.
 - [OmniumPaymentSummary](OmniumPaymentSummary.md) — Payment summary report
 - [OmniumPaymentSummaryOmniumSearchResult](OmniumPaymentSummaryOmniumSearchResult.md) — Generic class for receiving search results with facets
 - [OmniumPaymentSummaryTaxRate](OmniumPaymentSummaryTaxRate.md) — Payment summary for tax rate
 - [OmniumPaymentTransaction](OmniumPaymentTransaction.md) — Payment transaction
 - [OmniumPaymentTransactionOmniumSearchResult](OmniumPaymentTransactionOmniumSearchResult.md) — Generic class for receiving search results with facets
+- [OmniumPdfSettings](OmniumPdfSettings.md) — Settings for the PDF templates and for the PDFs that Omnium makes from them.
 - [OmniumPendingNotification](OmniumPendingNotification.md) — Pending notification that should be picked up by the notification scheduler
+- [OmniumPhoneFormat](OmniumPhoneFormat.md) — A fallback phone number format for one country calling code.
+- [OmniumPhoneFormatSettings](OmniumPhoneFormatSettings.md) — How Omnium formats the phone number of a customer that it creates or updates from an order. A number that Omnium cannot read stays as it is.
 - [OmniumPickList](OmniumPickList.md) — A pick list for retrieving items from the warehouse.
 - [OmniumPickListOmniumSearchResult](OmniumPickListOmniumSearchResult.md) — Generic class for receiving search results with facets
-- [OmniumPickListOrderItem](OmniumPickListOrderItem.md)
-- [OmniumPickListPatch](OmniumPickListPatch.md)
+- [OmniumPickListOrderItem](OmniumPickListOrderItem.md) — An order or a shipment on a pick list.
+- [OmniumPickListPatch](OmniumPickListPatch.md) — A partial update of a pick list. Only the fields that you set are changed.
 - [OmniumPickListSearchRequest](OmniumPickListSearchRequest.md) — PickList search request.
-- [OmniumPickUpPoint](OmniumPickUpPoint.md)
-- [OmniumPickUpPointAddress](OmniumPickUpPointAddress.md)
-- [OmniumPickUpPointOpeningHour](OmniumPickUpPointOpeningHour.md)
+- [OmniumPickListSettings](OmniumPickListSettings.md) — Settings for pick lists and order prints.
+- [OmniumPickUpPoint](OmniumPickUpPoint.md) — A pickup point from a shipping provider.
+- [OmniumPickUpPointAddress](OmniumPickUpPointAddress.md) — The address of a pick-up point.
+- [OmniumPickUpPointOpeningHour](OmniumPickUpPointOpeningHour.md) — The opening hours of a pick-up point on one day.
+- [OmniumPosFiscalSettings](OmniumPosFiscalSettings.md) — How the In-Store App registers of the tenant meet the fiscal rules: the control system, the fiscal provider and the reports.
+- [OmniumPosGeneralSettings](OmniumPosGeneralSettings.md) — In-Store App settings that belong to no single area of the app.
+- [OmniumPosGiftCardSettings](OmniumPosGiftCardSettings.md) — How the In-Store App sells gift cards.
+- [OmniumPosOrderSettings](OmniumPosOrderSettings.md) — How the In-Store App handles orders.
+- [OmniumPosReceiptSettings](OmniumPosReceiptSettings.md) — How the In-Store App gives the customer the sales and return receipts.
+- [OmniumPosRegisterSettings](OmniumPosRegisterSettings.md) — How the In-Store App registers of the tenant handle the cash in the drawer.
+- [OmniumPosScanPrefix](OmniumPosScanPrefix.md) — A barcode prefix the In-Store App recognises when a code is scanned.
+- [OmniumPosScanPrefixType](OmniumPosScanPrefixType.md) — What the In-Store App does with a scanned code that starts with a Omnium.Public.Settings.Models.OmniumPosScanPrefix.
+- [OmniumPosSettings](OmniumPosSettings.md) — Settings for the Omnium In-Store App that apply to every register of the tenant.
+- [OmniumPostingExclusionRule](OmniumPostingExclusionRule.md) — A rule that excludes matching orders' sales and/or return side from Web-Fulfillment accounting postings. Within a rule, non-empty lists are AND'ed (an empty list matches anything); multiple rules are OR'ed. Applies only to the web-fulfillment flow, never the POS Z-report flow.
 - [OmniumPostingSource](OmniumPostingSource.md) — Discriminator for the source that produced an accounting posting.
 - [OmniumPotentialDiscountHint](OmniumPotentialDiscountHint.md) — A hint describing a promotion that does not currently apply to the cart but would if additional conditions were met (more items, higher order amount, club member, coupon, etc.).
 - [OmniumPotentialDiscountHintType](OmniumPotentialDiscountHintType.md) — Type of potential-discount hint returned by GetPotentialDiscounts.
@@ -322,31 +429,33 @@ Every schema with its description. Search this file for a name or keyword, then 
 - [OmniumPriceListItem](OmniumPriceListItem.md) — Represents an individual item in a price list within the OMS
 - [OmniumPriceListItemOmniumResult](OmniumPriceListItemOmniumResult.md) — Generic query result
 - [OmniumPriceListItemPatch](OmniumPriceListItemPatch.md) — Partial update model for a price list item. Only non-null fields will be applied.
-- [OmniumPriceListItemPatchUpdateResult](OmniumPriceListItemPatchUpdateResult.md)
-- [OmniumPriceListItemProduct](OmniumPriceListItemProduct.md)
+- [OmniumPriceListItemPatchUpdateResult](OmniumPriceListItemPatchUpdateResult.md) — The result of a patch update of price list items.
+- [OmniumPriceListItemProduct](OmniumPriceListItemProduct.md) — Product data on a price list item, copied from the product.
 - [OmniumPriceListItemSearchRequest](OmniumPriceListItemSearchRequest.md) — Price list item search request.
 - [OmniumPriceListOmniumSearchResult](OmniumPriceListOmniumSearchResult.md) — Generic class for receiving search results with facets
 - [OmniumPriceListSearchRequest](OmniumPriceListSearchRequest.md) — Price list search request
+- [OmniumPriceListSettings](OmniumPriceListSettings.md) — Settings for price lists.
 - [OmniumPriceListTypeEnum](OmniumPriceListTypeEnum.md) — The price list can be used to populate only prices, only cost prices or both. The default value is Price.
 - [OmniumPriceOmniumResult](OmniumPriceOmniumResult.md) — Generic query result
-- [OmniumPriceReference](OmniumPriceReference.md)
+- [OmniumPriceReference](OmniumPriceReference.md) — An entry in the lowest price history of a product.
 - [OmniumPriceSearchRequest](OmniumPriceSearchRequest.md) — Contains all parameters for doing a price search. At least one parameter must be set
-- [OmniumPriceTypeEnum](OmniumPriceTypeEnum.md)
+- [OmniumPriceTypeEnum](OmniumPriceTypeEnum.md) — The type of the price on a price list.
 - [OmniumPriceUpdateRequest](OmniumPriceUpdateRequest.md) — Price update request
 - [OmniumPriceUpdateResult](OmniumPriceUpdateResult.md) — Result of a price update. Only relevant when prices are sent without a ProductId, since Omnium then has to resolve the product from the SKU on each price and can report the SKUs it did not recognise.
 - [OmniumPrivateCustomer](OmniumPrivateCustomer.md) — Private customer
 - [OmniumPrivateCustomerInfo](OmniumPrivateCustomerInfo.md) — GDPR response object, containing user personal info (order, customer and project information)
 - [OmniumPrivateCustomerOmniumResult](OmniumPrivateCustomerOmniumResult.md) — Generic query result
 - [OmniumPrivateCustomerOmniumSearchResult](OmniumPrivateCustomerOmniumSearchResult.md) — Generic class for receiving search results with facets
-- [OmniumPrivateCustomerOmniumVersion](OmniumPrivateCustomerOmniumVersion.md)
+- [OmniumPrivateCustomerOmniumVersion](OmniumPrivateCustomerOmniumVersion.md) — A version of an object, with the object as it was in that version.
 - [OmniumPrivateCustomerPatch](OmniumPrivateCustomerPatch.md) — Private customer patch request
 - [OmniumPrivateCustomerTier](OmniumPrivateCustomerTier.md) — A tier from an external customer club system (CRM)
 - [OmniumPrivateCustomerViewModel](OmniumPrivateCustomerViewModel.md) — Info about customer and customer club membership
 - [OmniumProduct](OmniumProduct.md)
 - [OmniumProductAlert](OmniumProductAlert.md) — Class for product alert, for sending notifications to users when a product is back in stock
 - [OmniumProductAlertOmniumSearchResult](OmniumProductAlertOmniumSearchResult.md) — Generic class for receiving search results with facets
-- [OmniumProductAlertRequest](OmniumProductAlertRequest.md)
-- [OmniumProductAlertSearchRequest](OmniumProductAlertSearchRequest.md)
+- [OmniumProductAlertRequest](OmniumProductAlertRequest.md) — A request to create or update a product alert.
+- [OmniumProductAlertSearchRequest](OmniumProductAlertSearchRequest.md) — A request to search for product alerts.
+- [OmniumProductAlertSettings](OmniumProductAlertSettings.md) — Settings for product alerts.
 - [OmniumProductBadge](OmniumProductBadge.md) — Product badge or label to display on product
 - [OmniumProductCategory](OmniumProductCategory.md) — Product category
 - [OmniumProductCategoryOmniumResult](OmniumProductCategoryOmniumResult.md) — Generic query result
@@ -362,16 +471,16 @@ Every schema with its description. Search this file for a name or keyword, then 
 - [OmniumProductConditionGroup](OmniumProductConditionGroup.md) — An AND/OR group of product conditions in a rule-based promotion. Read a group as "all of these" (And), "any of these" (Or), "none of these" (Or with negate) or "not all of these" (And with negate).
 - [OmniumProductConditionLogicalOperator](OmniumProductConditionLogicalOperator.md) — How a condition group combines its parts.
 - [OmniumProductConditionOperator](OmniumProductConditionOperator.md) — How a product condition compares its attribute. The negative operators also hold for a product without the attribute.
-- [OmniumProductContentLanguage](OmniumProductContentLanguage.md)
-- [OmniumProductFacet](OmniumProductFacet.md)
+- [OmniumProductContentLanguage](OmniumProductContentLanguage.md) — A content language for products.
+- [OmniumProductFacet](OmniumProductFacet.md) — A field that product searches count in the results.
 - [OmniumProductFieldSelection](OmniumProductFieldSelection.md) — Product-specific field selection with shorthand flags for common product field exclusions. Extends the generic OmniumFieldSelection with product-specific convenience flags.
 - [OmniumProductGroup](OmniumProductGroup.md) — Product group
 - [OmniumProductGroupings](OmniumProductGroupings.md) — Represents sales grouped by product category or group.
 - [OmniumProductGroupRefund](OmniumProductGroupRefund.md) — Represents refunds/returns grouped by product category.
-- [OmniumProductInventory](OmniumProductInventory.md)
+- [OmniumProductInventory](OmniumProductInventory.md) — The inventory of a product in one warehouse.
 - [OmniumProductListItemViewModel](OmniumProductListItemViewModel.md) — View model for product list item
 - [OmniumProductListItemViewModelOmniumSearchResult](OmniumProductListItemViewModelOmniumSearchResult.md) — Generic class for receiving search results with facets
-- [OmniumProductListItemViewModelRecommendation](OmniumProductListItemViewModelRecommendation.md)
+- [OmniumProductListItemViewModelRecommendation](OmniumProductListItemViewModelRecommendation.md) — A recommended product and its score.
 - [OmniumProductOmniumQueryResult](OmniumProductOmniumQueryResult.md) — Generic result from a paginated Query endpoint. Contains plain entity objects. Works with any entity type: OmniumProduct, OmniumOrder, OmniumCustomer, OmniumCart, etc. For scroll-capable endpoints, see Omnium.Public.Search.Query.OmniumScrollableQueryResult`1.
 - [OmniumProductOmniumResult](OmniumProductOmniumResult.md) — Generic query result
 - [OmniumProductOmniumScrollableQueryResult](OmniumProductOmniumScrollableQueryResult.md) — Result from a scroll-capable Query endpoint. Adds a scroll continuation token to the standard Omnium.Public.Search.Query.OmniumQueryResult`1.
@@ -382,45 +491,57 @@ Every schema with its description. Search this file for a name or keyword, then 
 - [OmniumProductOptionValueViewModel](OmniumProductOptionValueViewModel.md) — The product option value is a pointer to a product in Omnium with the IsProductOption property set to 'true'. The view model also contains a price, which is populated by the reference sku.
 - [OmniumProductOptionViewModel](OmniumProductOptionViewModel.md) — Single product options view model
 - [OmniumProductPatch](OmniumProductPatch.md) — Product patch
-- [OmniumProductPriceContext](OmniumProductPriceContext.md) — Optional price scope for the product Query endpoints. Controls which prices are returned and how they are sorted — it never affects which products are returned (use the top-level {MarketIds}/{StoreIds}/{ProductCategoryIds} etc. for availability). Every field is optional and overrides the matching top-level field for pricing only; anything left null falls back to the top-level value. So the common case needs no price context at all — setting top-level {MarketIds} already scopes both availability and prices to that market. Reach for this object only when pricing should differ from availability, e.g. "products available in market A, priced for store group G" or "products in SWE, priced as NOR". A price is kept when, for every dimension, it either matches the requested value or is unscoped on that dimension (no store group, no store, …). Dimensions are combined with AND, so you get market-relevant and store-group-relevant prices, but never a store-group price belonging to a different market.
+- [OmniumProductPriceContext](OmniumProductPriceContext.md) — Optional price scope for the product Query endpoints. Controls which prices are returned and how they are sorted — it never affects which products are returned (use the top-level `MarketIds`/`StoreIds`/`ProductCategoryIds` etc. for availability). Every field is optional and overrides the matching top-level field for pricing only; anything left null falls back to the top-level value. So the common case needs no price context at all — setting top-level `MarketIds` already scopes both availability and prices to that market. Reach for this object only when pricing should differ from availability, e.g. "products available in market A, priced for store group G" or "products in SWE, priced as NOR". A price is kept when, for every dimension, it either matches the requested value or is unscoped on that dimension (no store group, no store, …). Dimensions are combined with AND, so you get market-relevant and store-group-relevant prices, but never a store-group price belonging to a different market.
 - [OmniumProductPromotionIdSearchResult](OmniumProductPromotionIdSearchResult.md) — Active promotions search result
 - [OmniumProductPromotionIdSearchResultOmniumSearchResult](OmniumProductPromotionIdSearchResultOmniumSearchResult.md) — Generic class for receiving search results with facets
 - [OmniumProductQueryRequest](OmniumProductQueryRequest.md) — Request model for the paginated product Query endpoint (POST /api/products/Query). Inherits all product filter fields from Omnium.Public.Products.Query.OmniumProductQueryRequestBase; adds pagination controls. For bulk extraction (full-catalog syncs, exports, reindexing), use Omnium.Public.Products.Query.OmniumProductScrollQueryRequest with the scroll endpoint instead.
+- [OmniumProductRatingSettings](OmniumProductRatingSettings.md) — Settings for product ratings.
 - [OmniumProductSales](OmniumProductSales.md) — Class used for product sales Statistics
 - [OmniumProductsAndVariantsUpdateResult](OmniumProductsAndVariantsUpdateResult.md) — Result for path update of product and variants
+- [OmniumProductsCompletionSettings](OmniumProductsCompletionSettings.md) — The groups of fields and properties that give points to the completion rate of a product. The completion rate is the points of the filled-in fields as a percentage of the points of all enabled fields.
 - [OmniumProductScrollQueryRequest](OmniumProductScrollQueryRequest.md) — Request model for the scroll product Query endpoint (POST /api/products/Query/Scroll). Inherits all product filter fields from Omnium.Public.Products.Query.OmniumProductQueryRequestBase; adds scroll batch sizing. Use this for bulk extraction — full-catalog syncs to other systems (PIM, ERP, marketplace), data exports, search-index reindexing pipelines. For UI-style paginated queries, use Omnium.Public.Products.Query.OmniumProductQueryRequest with the regular Query endpoint instead.
-- [OmniumProductSearchBoostedProperty](OmniumProductSearchBoostedProperty.md)
+- [OmniumProductSearchBoostedProperty](OmniumProductSearchBoostedProperty.md) — A field and its weight in free-text product searches.
 - [OmniumProductSearchRequest](OmniumProductSearchRequest.md) — Search request object for products
-- [OmniumProductSearchSettings](OmniumProductSearchSettings.md)
-- [OmniumProductSettings](OmniumProductSettings.md)
+- [OmniumProductSearchSettings](OmniumProductSearchSettings.md) — Settings for product searches.
+- [OmniumProductSettings](OmniumProductSettings.md) — Settings for products.
 - [OmniumProductStatisticsSearchRequest](OmniumProductStatisticsSearchRequest.md) — Search request object for products
+- [OmniumProductStatus](OmniumProductStatus.md) — A status that a product can have, with the workflow steps that run for products in the status. When the tenant has no product statuses, Omnium uses its default statuses.
 - [OmniumProductStatusUpdate](OmniumProductStatusUpdate.md) — Status update for a single product in a project
-- [OmniumProductSupplier](OmniumProductSupplier.md)
-- [OmniumProductTypeItem](OmniumProductTypeItem.md)
+- [OmniumProductSupplier](OmniumProductSupplier.md) — A supplier of a product.
+- [OmniumProductTypeItem](OmniumProductTypeItem.md) — A product type: a set of properties for the products of that type.
 - [OmniumProductUnit](OmniumProductUnit.md) — Model for additional product units with conversion factor
-- [OmniumProductUpdateResult](OmniumProductUpdateResult.md)
+- [OmniumProductUpdateResult](OmniumProductUpdateResult.md) — The result of an update of products.
 - [OmniumProductVariant](OmniumProductVariant.md) — Product variant
 - [OmniumProductVariantOmniumSearchResult](OmniumProductVariantOmniumSearchResult.md) — Generic class for receiving search results with facets
+- [OmniumProductWorkflowStep](OmniumProductWorkflowStep.md) — A step of the workflow that runs for a product in a product status.
 - [OmniumProject](OmniumProject.md) — Class containing information for projects, e.g. a claim from a customer, or a service provided to an end customer
-- [OmniumProjectCancelRequest](OmniumProjectCancelRequest.md)
+- [OmniumProjectAction](OmniumProjectAction.md) — An action that a step of a project workflow can run, such as a notification or an export of the project.
+- [OmniumProjectCancelRequest](OmniumProjectCancelRequest.md) — A request to cancel a project.
 - [OmniumProjectChangeOrder](OmniumProjectChangeOrder.md) — Project change order
 - [OmniumProjectCheckListItem](OmniumProjectCheckListItem.md) — Project type check list item for tasks to be performed on each project
 - [OmniumProjectCustomer](OmniumProjectCustomer.md) — Project customer (private or business)
 - [OmniumProjectDailyReport](OmniumProjectDailyReport.md) — Daily project summary
+- [OmniumProjectFacet](OmniumProjectFacet.md) — A filter on the project list.
 - [OmniumProjectFormEntry](OmniumProjectFormEntry.md) — Key / values for additional project information
-- [OmniumProjectFormEntryAdvancedSearch](OmniumProjectFormEntryAdvancedSearch.md)
+- [OmniumProjectFormEntryAdvancedSearch](OmniumProjectFormEntryAdvancedSearch.md) — Advanced filters on the form entries of projects.
 - [OmniumProjectLog](OmniumProjectLog.md) — Project log items (added by Omnium upon project updates)
 - [OmniumProjectLogOmniumSearchResult](OmniumProjectLogOmniumSearchResult.md) — Generic class for receiving search results with facets
-- [OmniumProjectLogSearchRequest](OmniumProjectLogSearchRequest.md)
+- [OmniumProjectLogSearchRequest](OmniumProjectLogSearchRequest.md) — A request to search the log of a project.
+- [OmniumProjectOmniumQueryResult](OmniumProjectOmniumQueryResult.md) — Generic result from a paginated Query endpoint. Contains plain entity objects. Works with any entity type: OmniumProduct, OmniumOrder, OmniumCustomer, OmniumCart, etc. For scroll-capable endpoints, see Omnium.Public.Search.Query.OmniumScrollableQueryResult`1.
+- [OmniumProjectOmniumScrollableQueryResult](OmniumProjectOmniumScrollableQueryResult.md) — Result from a scroll-capable Query endpoint. Adds a scroll continuation token to the standard Omnium.Public.Search.Query.OmniumQueryResult`1.
 - [OmniumProjectOmniumSearchResult](OmniumProjectOmniumSearchResult.md) — Generic class for receiving search results with facets
-- [OmniumProjectOmniumVersion](OmniumProjectOmniumVersion.md)
+- [OmniumProjectOmniumVersion](OmniumProjectOmniumVersion.md) — A version of an object, with the object as it was in that version.
 - [OmniumProjectPart](OmniumProjectPart.md) — Project part
-- [OmniumProjectPartner](OmniumProjectPartner.md)
+- [OmniumProjectPartner](OmniumProjectPartner.md) — A partner on a project, for example a carpenter.
 - [OmniumProjectPatch](OmniumProjectPatch.md) — Class containing information for projects, e.g. a claim from a customer, or a service provided to an end customer
 - [OmniumProjectProductReference](OmniumProjectProductReference.md) — Used for listing products associated to a project
-- [OmniumProjectSearchRequest](OmniumProjectSearchRequest.md)
+- [OmniumProjectQueryRequest](OmniumProjectQueryRequest.md) — Request model for the paginated project Query endpoint (POST /api/Projects/Query). Inherits all project filter fields from Omnium.Public.Projects.Query.OmniumProjectQueryRequestBase; adds pagination controls. For bulk extraction (full syncs, exports), use Omnium.Public.Projects.Query.OmniumProjectScrollQueryRequest with the scroll endpoint instead.
+- [OmniumProjectScrollQueryRequest](OmniumProjectScrollQueryRequest.md) — Request model for the scroll project Query endpoint (POST /api/Projects/Query/Scroll). Inherits all project filter fields from Omnium.Public.Projects.Query.OmniumProjectQueryRequestBase; adds scroll batch sizing. Use this for bulk extraction — full syncs to other systems (ERP, BI), data exports. For UI-style paginated queries, use Omnium.Public.Projects.Query.OmniumProjectQueryRequest with the regular Query endpoint instead.
+- [OmniumProjectSearchRequest](OmniumProjectSearchRequest.md) — A request to search for projects.
+- [OmniumProjectSettings](OmniumProjectSettings.md) — Settings for projects.
 - [OmniumProjectStore](OmniumProjectStore.md) — Store referenced by project
 - [OmniumProjectTask](OmniumProjectTask.md) — Project task item
+- [OmniumProjectTemplateReferences](OmniumProjectTemplateReferences.md) — The notification templates for comments on projects. A template set on the market wins over the one on its market group, and the market group wins over the tenant default.
 - [OmniumProjectTransaction](OmniumProjectTransaction.md) — Project revenue or cost transaction
 - [OmniumProjectTransactionSummary](OmniumProjectTransactionSummary.md) — Project transaction summaries
 - [OmniumProjectType](OmniumProjectType.md) — A type of project, with definitions of workflow steps. Used as template when Omnium is creating new projects.
@@ -429,41 +550,44 @@ Every schema with its description. Search this file for a name or keyword, then 
 - [OmniumProjectTypeReportRequest](OmniumProjectTypeReportRequest.md) — Request for generating project type stats
 - [OmniumProjectUpdateRequest](OmniumProjectUpdateRequest.md) — Class used for updating projects
 - [OmniumProjectWorkflowStep](OmniumProjectWorkflowStep.md) — A single step of the project workflow
-- [OmniumPromotion](OmniumPromotion.md)
+- [OmniumPromotion](OmniumPromotion.md) — A promotion: the discount rules, and where and for whom they apply.
 - [OmniumPromotionAdvancedReward](OmniumPromotionAdvancedReward.md)
-- [OmniumPromotionAmount](OmniumPromotionAmount.md)
-- [OmniumPromotionAmountStep](OmniumPromotionAmountStep.md)
+- [OmniumPromotionAmount](OmniumPromotionAmount.md) — An amount in one market and currency.
+- [OmniumPromotionAmountStep](OmniumPromotionAmountStep.md) — A step that gives a fixed discount amount when a total reaches a limit.
 - [OmniumPromotionCoupon](OmniumPromotionCoupon.md) — Represents a coupon for a promotion
 - [OmniumPromotionFixedPriceReward](OmniumPromotionFixedPriceReward.md) — Configuration for fixed price promotions (e.g., "4 items for 99.90"). Used when the discount's RewardType is "FixedPrice". The promotion calculator will prioritize items from highest to lowest price. Example: FixedPriceQuantity=4, FixedPricePrice=99.90 means "Buy any 4 items from the promotion for 99.90 total"
 - [OmniumPromotionKitBundle](OmniumPromotionKitBundle.md) — One complete kit definition inside a kit promotion - its own component groups and its own reward. A kit promotion can hold several bundles, e.g. "ski + binding for 4000" and "ski + binding + poles for 5000" as two bundles of the same promotion. When a cart matches more than one bundle, the one giving the customer the largest discount is applied.
-- [OmniumPromotionKitComponentGroup](OmniumPromotionKitComponentGroup.md)
+- [OmniumPromotionKitComponentGroup](OmniumPromotionKitComponentGroup.md) — A group of components in a promotion kit.
 - [OmniumPromotionKitReward](OmniumPromotionKitReward.md) — Reward model for promotion kits (i.e., “Buy a one of each component and get a discount on the kit”).
 - [OmniumPromotionKitRewardPatch](OmniumPromotionKitRewardPatch.md) — Reward patch model for kit promotions.
+- [OmniumPromotionManagementSettings](OmniumPromotionManagementSettings.md) — Settings for promotions.
 - [OmniumPromotionMultiBuyReward](OmniumPromotionMultiBuyReward.md) — Configuration for multi-buy promotions (e.g., "Buy 2, get 1 free" / "3 for 2"). Used when the discount's RewardType is "MultiBuys". By default, the calculator prioritizes items from lowest to highest price (cheapest item is discounted). This can be changed with the SortMultibuyItemsDescending setting. Example "3 for 2": RequiredBuyAmount=2, NumberOfDiscountedItems=1, Percentage=100
 - [OmniumPromotionMultiBuyRewardPatch](OmniumPromotionMultiBuyRewardPatch.md) — Reward model for multi-buy promotions (i.e., "2 for the price of 1"). Only used if reward type is "MultiBuys".
 - [OmniumPromotionOmniumResult](OmniumPromotionOmniumResult.md) — Generic query result
 - [OmniumPromotionOmniumSearchResult](OmniumPromotionOmniumSearchResult.md) — Generic class for receiving search results with facets
 - [OmniumPromotionPatch](OmniumPromotionPatch.md) — Request for adding a promotion
-- [OmniumPromotionPatchUpdateResult](OmniumPromotionPatchUpdateResult.md)
-- [OmniumPromotionPercentageStep](OmniumPromotionPercentageStep.md)
-- [OmniumPromotionProduct](OmniumPromotionProduct.md)
+- [OmniumPromotionPatchUpdateResult](OmniumPromotionPatchUpdateResult.md) — The result of a patch update of promotions.
+- [OmniumPromotionPercentageStep](OmniumPromotionPercentageStep.md) — A step that gives a percentage discount when the total of the matching order lines reaches an amount.
+- [OmniumPromotionProduct](OmniumPromotionProduct.md) — A product or a variant in a promotion.
 - [OmniumPromotionQuantityTier](OmniumPromotionQuantityTier.md) — Represents a quantity-based pricing tier for MultiBuy promotions in the public API. Enables tiered discounts like "2 for 499 NOK, 3 for 649 NOK, 4 for 799 NOK".
 - [OmniumPromotionRequest](OmniumPromotionRequest.md) — Request for adding a promotion
 - [OmniumPromotionReward](OmniumPromotionReward.md) — Reward for a promotion
 - [OmniumPromotionRewardPatch](OmniumPromotionRewardPatch.md) — Reward for a promotion
 - [OmniumPromotionScrollSearchRequest](OmniumPromotionScrollSearchRequest.md) — Request model for the scroll promotion search endpoint (POST /api/Promotions/Search/Scroll). Inherits all promotion filter fields from Omnium.Public.Promotions.Search.OmniumPromotionSearchRequestBase; adds scroll batch sizing. Use this for bulk extraction — exporting large promotion sets, syncing to other systems. The response returns a ScrollId; pass it to GET /api/Promotions/Scroll/{id} to fetch subsequent batches until no ScrollId is returned. For UI-style paginated search, use Omnium.Public.Promotions.Search.OmniumPromotionSearchRequest with the regular search endpoint instead.
 - [OmniumPromotionSearchRequest](OmniumPromotionSearchRequest.md) — Request model for the paginated promotion search endpoint (POST /api/Promotions/Search). Inherits all promotion filter fields from Omnium.Public.Promotions.Search.OmniumPromotionSearchRequestBase; adds pagination controls. For bulk extraction of large result sets (exports, system syncs), use Omnium.Public.Promotions.Search.OmniumPromotionScrollSearchRequest with the scroll endpoint instead.
-- [OmniumPromotionSelectedShipmentMethods](OmniumPromotionSelectedShipmentMethods.md)
-- [OmniumPromotionTranslation](OmniumPromotionTranslation.md)
-- [OmniumPromotionType](OmniumPromotionType.md)
+- [OmniumPromotionSelectedShipmentMethods](OmniumPromotionSelectedShipmentMethods.md) — The shipping methods of a shipping promotion in one market.
+- [OmniumPromotionTranslation](OmniumPromotionTranslation.md) — The title and description of a promotion in one market.
+- [OmniumPromotionType](OmniumPromotionType.md) — The type of a promotion and its settings. The fields that apply depend on PromotionType.
 - [OmniumPromotionTypePatch](OmniumPromotionTypePatch.md) — Promotion type data
 - [OmniumPromotionTypeRequest](OmniumPromotionTypeRequest.md) — Promotion type data
 - [OmniumPropertyItem](OmniumPropertyItem.md) — Generic property item (key values)
 - [OmniumPropertyItemValue](OmniumPropertyItemValue.md) — One value of a property's Items: a key and a value, with the value type.
+- [OmniumPropertyList](OmniumPropertyList.md) — A named set of product property keys. A product search or query with `PropertyListId` returns only the product properties whose keys are in the set.
 - [OmniumPropertyOption](OmniumPropertyOption.md) — A single value belonging to a centrally managed dropdown option group.
 - [OmniumPropertyOptionOmniumResult](OmniumPropertyOptionOmniumResult.md) — Generic query result
+- [OmniumPropertyOptions](OmniumPropertyOptions.md) — A value in a list that users choose from, such as a brand for products.
 - [OmniumPropertyOptionSearchRequest](OmniumPropertyOptionSearchRequest.md) — Search request for property options.
-- [OmniumPunchOutSettings](OmniumPunchOutSettings.md)
+- [OmniumPunchOutSettings](OmniumPunchOutSettings.md) — Settings for punch-out.
 - [OmniumPurchaseOrder](OmniumPurchaseOrder.md) — Purchase orders from suppliers
 - [OmniumPurchaseOrderActionExecutionResult](OmniumPurchaseOrderActionExecutionResult.md) — Result from single workflow action
 - [OmniumPurchaseOrderExportModel](OmniumPurchaseOrderExportModel.md) — Used for webhooks and export
@@ -482,14 +606,18 @@ Every schema with its description. Search this file for a name or keyword, then 
 - [OmniumPurchaseOrderQueryRequest](OmniumPurchaseOrderQueryRequest.md) — Request model for the paginated purchase order Query endpoint (POST /api/PurchaseOrders/Query). Inherits all purchase order filter fields from Omnium.Public.PurchaseOrders.Query.OmniumPurchaseOrderQueryRequestBase; adds pagination controls. For bulk extraction (full syncs, exports), use Omnium.Public.PurchaseOrders.Query.OmniumPurchaseOrderScrollQueryRequest with the scroll endpoint instead.
 - [OmniumPurchaseOrderScrollQueryRequest](OmniumPurchaseOrderScrollQueryRequest.md) — Request model for the scroll purchase order Query endpoint (POST /api/PurchaseOrders/Query/Scroll). Inherits all purchase order filter fields from Omnium.Public.PurchaseOrders.Query.OmniumPurchaseOrderQueryRequestBase; adds scroll batch sizing. Use this for bulk extraction — full syncs to other systems (ERP, BI), data exports. For UI-style paginated queries, use Omnium.Public.PurchaseOrders.Query.OmniumPurchaseOrderQueryRequest with the regular Query endpoint instead.
 - [OmniumPurchaseOrderSearchRequest](OmniumPurchaseOrderSearchRequest.md) — Search model for purchase orders
+- [OmniumPurchaseOrderSettings](OmniumPurchaseOrderSettings.md) — Settings for purchase orders, deliveries, goods reception and reorder suggestions.
+- [OmniumPurchaseOrderStatus](OmniumPurchaseOrderStatus.md) — A status of a purchase order, with the workflow steps that run for the status.
 - [OmniumPurchaseOrderWorkflowExecutionResult](OmniumPurchaseOrderWorkflowExecutionResult.md) — Purchase order workflow execution result
 - [OmniumPurchaseOrderWorkflowRequest](OmniumPurchaseOrderWorkflowRequest.md) — Purchase order workflow execution request
 - [OmniumRating](OmniumRating.md) — Class for rating other entities, like products, customers, stores, etc
 - [OmniumRatingOmniumResult](OmniumRatingOmniumResult.md) — Generic query result
 - [OmniumRatingOmniumSearchResult](OmniumRatingOmniumSearchResult.md) — Generic class for receiving search results with facets
 - [OmniumRatingReply](OmniumRatingReply.md) — Class for creating a comment/answer to a rating/review
-- [OmniumRecommendationsResult](OmniumRecommendationsResult.md)
-- [OmniumRelatedEntity](OmniumRelatedEntity.md) — A typed link from a cart or order to another entity it depends on, e.g. an order added to a POS sale ("PaysFor") and, on that order, the POS order that paid for it ("PaidBy").
+- [OmniumRecommendationPriceBand](OmniumRecommendationPriceBand.md) — How aggressively recommendation candidates are constrained to the seed product's price range.
+- [OmniumRecommendationsResult](OmniumRecommendationsResult.md) — A list of recommended products.
+- [OmniumRecommendationsSettings](OmniumRecommendationsSettings.md) — Settings for product recommendations.
+- [OmniumRelatedEntity](OmniumRelatedEntity.md) — A typed link from a cart or order to another entity it depends on, e.g. an order added to a POS sale ("PaysFor") and, on that order, the POS order that paid for it ("PaidBy"), or a customer the cart is also priced for ("CustomerContext") and the business customer a sale is attributed to for kickback ("KickbackReceiver").
 - [OmniumRelatedProduct](OmniumRelatedProduct.md) — Representing a collection of related product items by a given key. A key could be "Siblings", "Accessories", etc
 - [OmniumRelatedProductItem](OmniumRelatedProductItem.md)
 - [OmniumRentalAvailabilityPeriod](OmniumRentalAvailabilityPeriod.md) — A time period specifying which products are available for rental
@@ -504,24 +632,37 @@ Every schema with its description. Search this file for a name or keyword, then 
 - [OmniumReorderSuggestionSearchRequest](OmniumReorderSuggestionSearchRequest.md) — Search and filtering of reorder suggestions
 - [OmniumReorderSuggestionUpdateResult](OmniumReorderSuggestionUpdateResult.md) — Result of a reorder suggestion patch operation
 - [OmniumReplacementRequestModel](OmniumReplacementRequestModel.md) — Request model for replacement order
-- [OmniumReplacementSettings](OmniumReplacementSettings.md)
+- [OmniumReplacementSettings](OmniumReplacementSettings.md) — Settings for replacement orders.
+- [OmniumReportSettings](OmniumReportSettings.md) — Settings for reports.
 - [OmniumReturnCharge](OmniumReturnCharge.md) — Return charge
+- [OmniumReturnCharges](OmniumReturnCharges.md) — Default fees charged to the customer for returns and for shipments that are not picked up.
 - [OmniumReturnOrderForm](OmniumReturnOrderForm.md) — Return order form
 - [OmniumReturnOrderFormPatch](OmniumReturnOrderFormPatch.md) — Return order form
 - [OmniumReturnOrderSearchRequest](OmniumReturnOrderSearchRequest.md) — Search request object for return orders
 - [OmniumReturnOrderViewModel](OmniumReturnOrderViewModel.md) — Model for return lists
 - [OmniumReturnOrderViewModelOmniumSearchResult](OmniumReturnOrderViewModelOmniumSearchResult.md) — Generic class for receiving search results with facets
 - [OmniumReturnRequestModel](OmniumReturnRequestModel.md) — Request model for order/order line returns
-- [OmniumReturnSettings](OmniumReturnSettings.md)
-- [OmniumReturnType](OmniumReturnType.md)
+- [OmniumReturnSettings](OmniumReturnSettings.md) — Settings for returns.
+- [OmniumReturnStatus](OmniumReturnStatus.md) — A status of a return, with the workflow steps that run for the status.
+- [OmniumReturnType](OmniumReturnType.md) — A reason for a return.
+- [OmniumReturnTypeCharge](OmniumReturnTypeCharge.md) — A fee for a return type in one currency.
+- [OmniumRfidSettings](OmniumRfidSettings.md) — Settings for RFID tags.
 - [OmniumRole](OmniumRole.md) — The OmniumRole contains data about roles in Omnium
+- [OmniumRoundingPolicy](OmniumRoundingPolicy.md) — A named set of rules that rounds a price. Promotions and discounts refer to the policy by its key and round the discounted price with it.
+- [OmniumRoundingRangeRule](OmniumRoundingRangeRule.md) — A rounding rule for one price range of a rounding policy.
+- [OmniumRoundingSettings](OmniumRoundingSettings.md) — Settings for price rounding.
+- [OmniumRuleBasedPromotionSettings](OmniumRuleBasedPromotionSettings.md) — How rule-based promotions keep the prices they generate up to date as products change.
 - [OmniumSalesLimitation](OmniumSalesLimitation.md) — Class for Sales Limitation
 - [OmniumSalesType](OmniumSalesType.md) — Represents sales breakdown by item type (products, services, gift cards). Note: This is not a standard POS concept and may be specific to certain systems like Sitoo.
+- [OmniumScheduledTaskSettings](OmniumScheduledTaskSettings.md) — The settings of a scheduled task.
+- [OmniumScheduledTaskStatus](OmniumScheduledTaskStatus.md) — The status of one scheduled task of the tenant. All times are UTC.
+- [OmniumScheduledTaskType](OmniumScheduledTaskType.md) — A scheduled task a tenant can add to its scheduled task settings.
 - [OmniumSearchRatingRequest](OmniumSearchRatingRequest.md) — Search request for ratings
-- [OmniumSearchRecommendationsRequest](OmniumSearchRecommendationsRequest.md)
+- [OmniumSearchRecommendationsRequest](OmniumSearchRecommendationsRequest.md) — A request for product recommendations, based on products, a cart or a customer.
 - [OmniumSearchRequest](OmniumSearchRequest.md) — Generic search request
 - [OmniumSeoInfo](OmniumSeoInfo.md) — Product info for search engine optimization
 - [OmniumSetDefaultLocationRequest](OmniumSetDefaultLocationRequest.md) — Request model for setting the default location for a SKU in a warehouse
+- [OmniumSettingsCatalog](OmniumSettingsCatalog.md) — What a tenant can configure: the workflow steps with the properties each step reads, the scheduled tasks, the payment providers with the operations they support, and the connectors Omnium has for each implementation. The catalog describes the code Omnium runs, so it is the same for every tenant.
 - [OmniumShipment](OmniumShipment.md) — Representing a shipment
 - [OmniumShipmentDimensions](OmniumShipmentDimensions.md) — Shipment package dimensions
 - [OmniumShipmentLineItemsUpdateModel](OmniumShipmentLineItemsUpdateModel.md) — Shipment line items update model for adding existing line items to a shipment
@@ -533,6 +674,9 @@ Every schema with its description. Search this file for a name or keyword, then 
 - [OmniumShipmentTracking](OmniumShipmentTracking.md) — Tracking for each package/colli. Used if shipping provider returns more than one trackinglink/number. Some providers does not support one tracking for shipment with multiple packages
 - [OmniumShippingOption](OmniumShippingOption.md) — Shipping option to use on cart / order
 - [OmniumShippingPickUpPoint](OmniumShippingPickUpPoint.md) — Object describing a pickUpPoint for a shipment
+- [OmniumShippingProviderAuthSettings](OmniumShippingProviderAuthSettings.md) — Auth settings for store or market
+- [OmniumShippingProviderSettings](OmniumShippingProviderSettings.md) — Settings from a shipping provider(Bring, Postnord, Gls, Consignor, Logistra, etc)
+- [OmniumSmsClientSettings](OmniumSmsClientSettings.md) — The settings of an SMS provider.
 - [OmniumSmsMessage](OmniumSmsMessage.md) — Class for sending sms
 - [OmniumSortField](OmniumSortField.md) — Sort field and direction for query endpoints. Available field names are entity-specific.
 - [OmniumSpecialOpeningHours](OmniumSpecialOpeningHours.md) — Class for storing special opening hours
@@ -542,33 +686,44 @@ Every schema with its description. Search this file for a name or keyword, then 
 - [OmniumStatsAggregateOmniumBucket](OmniumStatsAggregateOmniumBucket.md) — Bucket
 - [OmniumStore](OmniumStore.md) — Physical store, Web shop, Warehouse, or other department of the company
 - [OmniumStoreAddress](OmniumStoreAddress.md) — Class to store a stores physical address
+- [OmniumStoreGroup](OmniumStoreGroup.md) — A group of stores.
 - [OmniumStoreOmniumResult](OmniumStoreOmniumResult.md) — Generic query result
 - [OmniumStoreOmniumSearchResult](OmniumStoreOmniumSearchResult.md) — Generic class for receiving search results with facets
 - [OmniumStorePatch](OmniumStorePatch.md) — Physical store, Web shop, Warehouse, or other department of the company
+- [OmniumStoreRole](OmniumStoreRole.md) — A role that stores can have. Workflow steps and allocation settings can limit the warehouses to stores with given roles.
 - [OmniumStoreSearchRequest](OmniumStoreSearchRequest.md) — Search request object for stores
-- [OmniumStoreUpdateResult](OmniumStoreUpdateResult.md)
+- [OmniumStoreSettings](OmniumStoreSettings.md) — Settings for stores.
+- [OmniumStoreUpdateResult](OmniumStoreUpdateResult.md) — The result of an update of stores.
 - [OmniumStoreWarehouse](OmniumStoreWarehouse.md) — Available warehouse for a store
 - [OmniumStoreWarehousePatch](OmniumStoreWarehousePatch.md) — Available warehouse for a store
 - [OmniumSubPayment](OmniumSubPayment.md) — Represents a sub-category of a payment method with detailed breakdown.
 - [OmniumSubscription](OmniumSubscription.md) — Omnium subscription model
 - [OmniumSubscriptionOmniumSearchResult](OmniumSubscriptionOmniumSearchResult.md) — Generic class for receiving search results with facets
 - [OmniumSubscriptionSearchRequest](OmniumSubscriptionSearchRequest.md) — Subscription search request
+- [OmniumSubscriptionSettings](OmniumSubscriptionSettings.md) — Settings for subscriptions.
+- [OmniumSubscriptionStatus](OmniumSubscriptionStatus.md) — A status of a subscription, with the workflow steps that run for the status.
 - [OmniumSupplier](OmniumSupplier.md) — Company that delivers purchase orders
 - [OmniumSupplierOmniumSearchResult](OmniumSupplierOmniumSearchResult.md) — Generic class for receiving search results with facets
 - [OmniumSupplierPatch](OmniumSupplierPatch.md) — Supplier patch model for partial updates. Only the fields with a value are updated, the rest of the supplier is left unchanged.
 - [OmniumSupplierSearchRequest](OmniumSupplierSearchRequest.md) — Supplier search request
+- [OmniumSupplierSettings](OmniumSupplierSettings.md) — Settings for suppliers.
 - [OmniumSupplierUpdateResult](OmniumSupplierUpdateResult.md) — Result of a supplier patch operation. TotalCount is the sum of UpdatedCount, UnchangedCount, NotFoundCount and ErrorCount.
-- [OmniumTagSettings](OmniumTagSettings.md)
+- [OmniumTagSettings](OmniumTagSettings.md) — A tag that users can set.
 - [OmniumTaxGroup](OmniumTaxGroup.md) — A VAT rate (tax group): the rate, the VAT code of the ERP and the days it is valid on.
+- [OmniumTemplateReferenceSettings](OmniumTemplateReferenceSettings.md) — A template file that users can print with or attach to an email, with the name that the menus show.
+- [OmniumTemplateSettings](OmniumTemplateSettings.md) — Template files for email notifications and printed documents. The tenant has default template settings, and a market or a market group can have its own.
+- [OmniumTenantSettings](OmniumTenantSettings.md) — The settings of a tenant.
 - [OmniumTermsAggregationData](OmniumTermsAggregationData.md) — Terms aggregations
 - [OmniumTermsAggregationDataListOmniumBucket](OmniumTermsAggregationDataListOmniumBucket.md) — Bucket
 - [OmniumTimeEntry](OmniumTimeEntry.md) — Time entry related to project.
-- [OmniumTimeEntrySearchRequest](OmniumTimeEntrySearchRequest.md)
-- [OmniumTokenResponse](OmniumTokenResponse.md)
-- [OmniumTranslationKeys](OmniumTranslationKeys.md)
+- [OmniumTimeEntrySearchRequest](OmniumTimeEntrySearchRequest.md) — A request to search for time entries.
+- [OmniumTimeZoneOverride](OmniumTimeZoneOverride.md) — A time zone for some stores, markets or market groups, instead of the tenant time zone. For a store, Omnium first looks for an override that lists the store, then one that lists a market of the store, then one that lists a market group of those markets.
+- [OmniumTokenRequest](OmniumTokenRequest.md) — The credentials of an API user, sent to the token endpoint in the request body.
+- [OmniumTokenResponse](OmniumTokenResponse.md) — The access token that the token endpoint returns.
+- [OmniumTranslationKeys](OmniumTranslationKeys.md) — An ID with a translation key for its text.
 - [OmniumTriggerRequest](OmniumTriggerRequest.md) — Used for triggering actions specifically configured for the tenant
-- [OmniumUnitConversion](OmniumUnitConversion.md)
-- [OmniumUnitConversionList](OmniumUnitConversionList.md)
+- [OmniumUnitConversion](OmniumUnitConversion.md) — A conversion between an ISO unit code and an OCI unit code.
+- [OmniumUnitConversionList](OmniumUnitConversionList.md) — A list of unit conversions.
 - [OmniumUpdateLineItemStatusPatch](OmniumUpdateLineItemStatusPatch.md) — Update line item
 - [OmniumUpdateProjectProductStatusRequest](OmniumUpdateProjectProductStatusRequest.md) — Request model for updating the status of individual products in a project
 - [OmniumUpdateRentalProductPriceRequest](OmniumUpdateRentalProductPriceRequest.md) — Request for updating a single price (daily rate or deposit) on a rental product
@@ -576,29 +731,31 @@ Every schema with its description. Search this file for a name or keyword, then 
 - [OmniumUpdateStatusPatch](OmniumUpdateStatusPatch.md) — Update status patch
 - [OmniumUserModel](OmniumUserModel.md) — The OmniumUserModel contains data about users in Omnium
 - [OmniumUserPatch](OmniumUserPatch.md) — OmniumUserPatch is used to patch existing omnium users
-- [OmniumValidationError](OmniumValidationError.md)
-- [OmniumValidationResult](OmniumValidationResult.md)
+- [OmniumValidationError](OmniumValidationError.md) — An error or a warning from a validation.
+- [OmniumValidationResult](OmniumValidationResult.md) — The result of a validation.
 - [OmniumValueAggregate](OmniumValueAggregate.md) — Value aggregations
 - [OmniumValueAggregateOmniumBucket](OmniumValueAggregateOmniumBucket.md) — Bucket
 - [OmniumVariantPatch](OmniumVariantPatch.md) — SkuId is required. If not set, the patch request will be skipped
 - [OmniumVatGroup](OmniumVatGroup.md) — Represents sales grouped by VAT rate or tax code.
 - [OmniumVatGroupRefund](OmniumVatGroupRefund.md) — Represents refunds/returns grouped by VAT rate.
-- [OmniumVersionListItem](OmniumVersionListItem.md)
+- [OmniumVersionListItem](OmniumVersionListItem.md) — A version of an object in a list of versions. It does not contain the object.
 - [OmniumVersionListResult](OmniumVersionListResult.md) — One page of versions, newest first.
 - [OmniumVirtualWarehouseAllocation](OmniumVirtualWarehouseAllocation.md) — Virtual Warehouse Allocation
 - [OmniumVirtualWarehouseAllocationToSplit](OmniumVirtualWarehouseAllocationToSplit.md) — Virtual Warehouse Allocation identifier for split operations. Use either Id or WarehouseCode to identify which allocation to split.
-- [OmniumVisitingaddress](OmniumVisitingaddress.md)
+- [OmniumVisitingaddress](OmniumVisitingaddress.md) — The visiting address of a pickup point.
 - [OmniumVoucher](OmniumVoucher.md) — Vouchers
 - [OmniumVoucherOmniumResult](OmniumVoucherOmniumResult.md) — Generic query result
 - [OmniumVoucherOmniumSearchResult](OmniumVoucherOmniumSearchResult.md) — Generic class for receiving search results with facets
-- [OmniumVoucherSearchRequest](OmniumVoucherSearchRequest.md)
+- [OmniumVoucherSearchRequest](OmniumVoucherSearchRequest.md) — A request to search for vouchers.
 - [OmniumWarehouseInventory](OmniumWarehouseInventory.md)
-- [OmniumWorkflowStep](OmniumWorkflowStep.md)
+- [OmniumWorkflowStep](OmniumWorkflowStep.md) — A step in a workflow.
+- [OmniumWorkflowStepDefinition](OmniumWorkflowStepDefinition.md) — A workflow step a status can run, and the properties the step reads.
 - [OmniumWorkflowStepRequest](OmniumWorkflowStepRequest.md) — Workflow step response
 - [OmniumZipCodeRange](OmniumZipCodeRange.md) — Class representing an interval of zip codes
 - [OmniumZReport](OmniumZReport.md) — Represents a Z-Report, a financial summary report generated when closing a cash register or POS terminal. Contains sales, returns, payment methods, and cash management information for a specific register period.
 - [OmniumZReportFilter](OmniumZReportFilter.md)
 - [OmniumZReportPayment](OmniumZReportPayment.md) — Represents a payment method used for sales transactions.
+- [OmniumZReportStoreTotal](OmniumZReportStoreTotal.md) — The Z-reports of one store's registers in a period, and the store total they add up to. The store total is a summary for the store, not a Z-report: a Z-report belongs to one register, with its own number, operator and accumulated grand total, so those are only on the register Z-reports in Omnium.Public.Orders.Models.ZreportModels.OmniumZReportStoreTotal.ZReports.
 - [OmniumZReportTotal](OmniumZReportTotal.md) — Represents a total with amount and count (used for sales, returns, grand totals).
 - [OrderLineReplacementRequestModel](OrderLineReplacementRequestModel.md) — Orderline replacement request model
 - [PatchLineItemIdsDetails](PatchLineItemIdsDetails.md) — Details of line item ID updates by location

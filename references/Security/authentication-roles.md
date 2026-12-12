@@ -238,3 +238,26 @@ Once enabled globally, control which components require sign-in frequency. By de
 *   Omnium requests a fresh login from the identity provider
 *   Your organization's authentication policies (including MFA requirements) apply during re-authentication
 *   This provides an additional layer of session control on top of any Conditional Access or session lifetime policies configured in your identity provider
+
+* * *
+
+## Require Single Sign-On
+
+When your organization signs in to Omnium through SSO (Entra ID or Auth0), you can require that users sign in only through your identity provider. Users then cannot sign in with an Omnium password (Azure AD B2C), so your organization's authentication policies, including MFA, always apply.
+
+### How It Works
+
+*   The requirement applies to sign-in in the Omnium UI and in the In-Store App
+*   A user who signs in with an Omnium password is refused, and gets a link to your organization's SSO sign-in page
+*   A user with an open invite accepts it by signing in through SSO
+*   Omnium staff can still sign in with an Omnium password
+
+### Configuration
+
+Navigate to **Administration → Settings → Users & access → Security & authentication**:
+
+| Setting | Default | Description |
+| --- | --- | --- |
+| Require single sign-on | Off | Users can sign in only through single sign-on, not with an Omnium password |
+
+Set up SSO for the environment before you turn on this setting. See [Entra ID](authentication-roles.md#entra-id) or [Auth0](authentication-roles.md#auth0).

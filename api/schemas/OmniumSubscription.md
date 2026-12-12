@@ -18,10 +18,10 @@ Omnium subscription model
 - `schedule`: string, nullable, **deprecated** — Subscription schedule - Cron expression
 - `status`: string, required — Subscription current status
 - `cartTemplate`: [`OmniumCart`](OmniumCart.md), required
-- `properties`: List<[`OmniumPropertyItem`](OmniumPropertyItem.md)>, nullable, max length 250 — Custom properties
-- `errors`: List<[`OmniumEntityError`](OmniumEntityError.md)>, nullable, max length 250 — Errors and warnings
-- `externalIds`: List<[`OmniumExternalId`](OmniumExternalId.md)>, nullable, max length 250 — External IDs
-- `payments`: List<[`OmniumPayment`](OmniumPayment.md)>, nullable, max length 250 — Subscription payment - recurring payment reference
+- `properties`: List<[`OmniumPropertyItem`](OmniumPropertyItem.md)>, nullable — Custom properties
+- `errors`: List<[`OmniumEntityError`](OmniumEntityError.md)>, nullable — Errors and warnings
+- `externalIds`: List<[`OmniumExternalId`](OmniumExternalId.md)>, nullable — External IDs
+- `payments`: List<[`OmniumPayment`](OmniumPayment.md)>, nullable — Subscription payment - recurring payment reference
 - `modifiedBy`: string, nullable — User (or system) that last modified the entity
 - `isAnonymized`: boolean — Marked as anonymized              s
 - `modified`: string (date-time) — Last time the subscription was updated

@@ -58,6 +58,8 @@ The Ongoing integration is configured via connector options in the tenant settin
 | **ShippedOrderStatus** | string | Omnium status a shipped order is set to when Ongoing reports it as shipped. Defaults to `ShippedFromWarehouse`. Set this when your workflow uses a different status name for shipped orders (for example `Ship`). See [Shipped Order Status](Ongoing.md#shipped-order-status). |
 | **UseWayOfDeliveryMapping** | bool | When `true`, the shipment's shipping method name is sent as the Ongoing way of delivery, and Ongoing maps it to a transporter on their side. When `false`, the transporter is sent as described in [Transporter Mapping](Ongoing.md#transporter-mapping). |
 | **KeepShortPickedRemainderOpen** | bool | When `true`, the remainder of a partly picked order line stays open on the shipment, so it is delivered when the warehouse ships the rest order. When `false` (default), the remainder is canceled. Turn it on only when your warehouse creates rest orders. |
+| **LockShipmentFromStatus** | int | Ongoing order status from which the shipment is locked in Omnium, for example `320`. Later statuses up to `500` also lock the shipment. Leave it empty to turn off locking. See [Warehouse Lock and Order Updates](Ongoing.md#warehouse-lock-and-order-updates). |
+| **WebhookToken** | string | The token Ongoing sends in the `X-Auth-Token` header of the webhook. Omnium rejects every webhook call while it is empty. Stored as a secret. |
 
 #### Example Configuration
 
@@ -155,6 +157,75 @@ The integration supports multiple transporter integrations:
 ### Order Cancellation
 
 When an order or shipment is canceled in Omnium, the integration updates the Ongoing order status to `1000` (Canceled).
+
+## Warehouse Lock and Order Updates
+
+Three settings work together so that changes made in Omnium reach Ongoing until the warehouse starts working on the order:
+
+| Part | What it does |
+| --- | --- |
+| **Lock status** (`LockShipmentFromStatus`) | The Ongoing status from which the warehouse has started, for example `320`. |
+| **Webhook** (`WebhookToken`) | Ongoing calls Omnium when the order status changes. When the new status is in the lock range, Omnium locks the shipment. |
+| **Update exported orders** | Sends the changes of an exported shipment to Ongoing until the shipment is locked. |
+
+Update exported orders requires the lock status and the webhook token. Without the lock, a change made while the warehouse picks the order is refused by Ongoing and must be handled manually.
+
+### Set Up the Webhook in Ongoing
+
+1.  In Ongoing, open the webhooks in the administration menu and create a regular webhook, not an automation webhook.
+2.  Set the webhook template to `OrderStatusIsChanged`.
+3.  Set the status after the change to an interval from the lock status (for example `320`) to `500`. Keep the status before the change at all statuses.
+4.  Set the authentication to a fixed X-Auth-Token, and set the token to the same value as `WebhookToken` in Omnium.
+5.  Set the URL for your Omnium environment. `{tenantId}` is your Omnium tenant ID.
+
+| Environment | URL |
+| --- | --- |
+| **Test** | `https://apitest.omnium.no/api/OngoingWebhook/{tenantId}` |
+| **Production** | `https://api.omnium.no/api/OngoingWebhook/{tenantId}` |
+
+Ongoing sends the webhook as a `POST`.
+
+6.  Keep the recommended retry policy and all filters, and activate the webhook.
+
+Omnium answers the webhook as follows:
+
+| Response | Cause |
+| --- | --- |
+| `200` | The call is accepted. The shipment is locked shortly after. |
+| `401` | The `X-Auth-Token` header is missing or different from `WebhookToken`, or `WebhookToken` is empty in Omnium. |
+| `400` | The goods owner in the call is not configured on any Ongoing warehouse in Omnium, or the body is not valid JSON. |
+
+### Shipment Lock
+
+When Ongoing reports a status from `LockShipmentFromStatus` to `500`, Omnium sets the property `IsLockedByWarehouse` to `true` on the shipment and logs an event on the order (operation `401208`). Other shipments on the same order are not affected.
+
+In the Omnium UI, a locked shipment shows **Locked by the warehouse**, and editing its lines, address and shipping method is blocked. Delivery confirmations, tracking and deviations from Ongoing are still received.
+
+The API does not block changes to a locked shipment. A change made through the API after the lock is saved in Omnium but is not sent to Ongoing, and the order gets no error. Check `IsLockedByWarehouse` on the shipment before you change it, or subscribe to event operation `401208` to be notified when a shipment is locked.
+
+### Update Exported Orders
+
+Turn on **Update exported orders** in **Configuration → Integrations → Ongoing**. The switch can only be turned on when the lock status and the webhook token are set, and Omnium sends nothing while either is missing.
+
+When an order is saved, Omnium sends every exported shipment that changed to Ongoing again, as long as it is not locked or shipped. Every change to what Ongoing receives is sent:
+
+*   Order lines, quantities and prices, including canceled quantities
+*   Delivery address and delivery information
+*   Order notes (sent as the order remark)
+
+Ongoing replaces the order with the one sent, so a line that is no longer on the shipment is removed in Ongoing. A save that does not change what Ongoing receives sends nothing. A change reaches Ongoing within about one minute.
+
+The Ongoing order is canceled (status `1000`) when:
+
+*   The shipment gets a canceled status
+*   Every line on the shipment is canceled
+*   The shipment is removed from the order, for example when all its lines are moved to another shipment
+
+A new shipment, for example after a split, is not sent by this setting. It is exported by the `ExportOrder` step, so give it a status that runs `ExportOrder`, such as `New`.
+
+When Ongoing refuses a change, for example because the warehouse has started on the order, the order gets the error `OngoingUpdate_{shipmentId}` with the answer from Ongoing, and an event is logged. The same change is not sent again. Make the change in Ongoing or with the warehouse.
+
+Shipments exported before the setting was turned on are sent again on their next save. If the warehouse has already started on one of them, the order gets an error.
 
 ## Order Synchronization
 
@@ -396,6 +467,7 @@ Exports products with available inventory that have been modified since the last
 | --- | --- | --- |
 | `IsOngoingStore` | Store | Marks store as Ongoing warehouse |
 | `IsDeliveredShipment` | Shipment | Marks shipment as delivered from Ongoing |
+| `IsLockedByWarehouse` | Shipment | `true` when the Ongoing webhook has locked the shipment |
 | `IsOrderLineDelivered` | OrderLine | Marks line as delivered |
 | `OngoingPurchaseOrderStatus` | Delivery | Current Ongoing PO status |
 | `ReturnedByOngoing` | Order | Return created by Ongoing sync |
@@ -422,6 +494,9 @@ The integration implements comprehensive error handling:
 | Return sync fails | Line item mismatch | Check `OngoingReturnError` property |
 | Orders stuck at `InProgressWarehouse` | Shipped status name not present in the workflow | Set `ShippedOrderStatus` to a status that exists in your workflow, or name the shipped status `ShippedFromWarehouse` |
 | Return created but order status unchanged | Return workflow has no `UpdateOrderStatus` step | Add an `UpdateOrderStatus` step to the return workflow |
+| Shipments are never locked | Webhook missing in Ongoing, or token different | Check the webhook in Ongoing, and that its token equals `WebhookToken`. A `401` in the Ongoing webhook log means the token does not match. |
+| Changes do not reach Ongoing | Update exported orders is off, the lock status or token is empty, or the shipment is locked | Check the three settings, and `IsLockedByWarehouse` on the shipment |
+| Error `OngoingUpdate_{shipmentId}` on the order | Ongoing refused the change, usually because the warehouse has started | Make the change in Ongoing or with the warehouse |
 
 ### Debugging Tips
 

@@ -15,6 +15,8 @@ Common conventions and standard error responses (429, 500) are in `api/_INDEX.md
 
 Operation ID: `InsightsGetOrders`
 
+**Required role:** one of `ApiOwner`, `Admin`, `InsightsAdmin`, `InsightsRead`.
+
 **Request body:** [`OmniumInsightsRequest`](../schemas/OmniumInsightsRequest.md)
 
 **Responses:**
@@ -30,6 +32,8 @@ Operation ID: `InsightsGetOrders`
 **Daily product sales per store, grouped by top-level category. Returns the top 20 SKUs per category by revenue.**
 
 Operation ID: `InsightsGetProducts`
+
+**Required role:** one of `ApiOwner`, `Admin`, `InsightsAdmin`, `InsightsRead`.
 
 **Request body:** [`OmniumInsightsRequest`](../schemas/OmniumInsightsRequest.md)
 
@@ -47,6 +51,8 @@ Operation ID: `InsightsGetProducts`
 
 Operation ID: `InsightsGetProjectsActivity`
 
+**Required role:** one of `ApiOwner`, `Admin`, `InsightsAdmin`, `InsightsRead`.
+
 **Request body:** [`OmniumInsightsRequest`](../schemas/OmniumInsightsRequest.md)
 
 **Responses:**
@@ -62,6 +68,8 @@ Operation ID: `InsightsGetProjectsActivity`
 **Current snapshot of projects in progress (non-terminal status) created within the date window. Not a daily series.**
 
 Operation ID: `InsightsGetProjectsInProgress`
+
+**Required role:** one of `ApiOwner`, `Admin`, `InsightsAdmin`, `InsightsRead`.
 
 **Request body:** [`OmniumInsightsRequest`](../schemas/OmniumInsightsRequest.md)
 
@@ -79,6 +87,8 @@ Operation ID: `InsightsGetProjectsInProgress`
 
 Operation ID: `InsightsGetLoyaltyOrders`
 
+**Required role:** one of `ApiOwner`, `Admin`, `InsightsAdmin`, `InsightsRead`.
+
 **Request body:** [`OmniumInsightsRequest`](../schemas/OmniumInsightsRequest.md)
 
 **Responses:**
@@ -94,6 +104,8 @@ Operation ID: `InsightsGetLoyaltyOrders`
 **Daily new customer-club registrations per store, based on MemberSince.**
 
 Operation ID: `InsightsGetLoyaltyMembers`
+
+**Required role:** one of `ApiOwner`, `Admin`, `InsightsAdmin`, `InsightsRead`.
 
 **Request body:** [`OmniumInsightsRequest`](../schemas/OmniumInsightsRequest.md)
 
@@ -111,6 +123,8 @@ Operation ID: `InsightsGetLoyaltyMembers`
 
 Operation ID: `InsightsGetReturns`
 
+**Required role:** one of `ApiOwner`, `Admin`, `InsightsAdmin`, `InsightsRead`.
+
 **Request body:** [`OmniumInsightsRequest`](../schemas/OmniumInsightsRequest.md)
 
 **Responses:**
@@ -126,6 +140,8 @@ Operation ID: `InsightsGetReturns`
 **Daily promotion redemption statistics per store. DiscountValue covers only single-promotion order lines; DiscountValueCoverage reports the coverage ratio.**
 
 Operation ID: `InsightsGetPromotions`
+
+**Required role:** one of `ApiOwner`, `Admin`, `InsightsAdmin`, `InsightsRead`.
 
 **Request body:** [`OmniumInsightsRequest`](../schemas/OmniumInsightsRequest.md)
 

@@ -5,7 +5,7 @@ Order line
 **Fields:**
 
 - `lineItemId`: string, nullable — Line item ID / Order Line ID - REQUIRED
-- `externalIds`: List<[`OmniumExternalId`](OmniumExternalId.md)>, nullable, max length 250 — List of external order line IDs
+- `externalIds`: List<[`OmniumExternalId`](OmniumExternalId.md)>, nullable — List of external order line IDs
 - `code`: string, nullable — SKU
 - `ean`: string, nullable, **deprecated** — Product EAN / GTIN number
 - `gtins`: List<string>, nullable — GTIN numbers
@@ -37,7 +37,7 @@ Order line
 - `returnDate`: string (date-time), nullable — Date returned
 - `returnType`: string, nullable — Return type ID (should correspond to preconfigured list of return types)
 - `canceledQuantity`: number (decimal) — Number of items cancelled
-- `canceledDate`: string (date-time), nullable
+- `canceledDate`: string (date-time), nullable — Date cancelled
 - `cancelReason`: string, nullable — Reason / type of order line cancellation
 - `cancelComment`: string, nullable — Comment regarding cancellation
 - `deliveredQuantity`: number (decimal) — Number of items delivered
@@ -56,7 +56,7 @@ Order line
 - `taxTotal`: number (decimal) — Calculated - Total tax for order line
 - `taxRate`: number (decimal), nullable — Tax rate in percent. If tax is 25%, value here should be 25.00. If not set(null) tax from market will be used.
 - `campaignId`: string, nullable — Optional campaign id
-- `properties`: List<[`OmniumPropertyItem`](OmniumPropertyItem.md)>, nullable, max length 250 — Custom properties
+- `properties`: List<[`OmniumPropertyItem`](OmniumPropertyItem.md)>, nullable — Custom properties
 - `size`: string, nullable — Enriched by product data - item size
 - `color`: string, nullable — Enriched by product data - name of color
 - `brand`: string, nullable — Enriched by product data - name of brand
@@ -66,7 +66,7 @@ Order line
 - `supplierName`: string, nullable — Supplier name
 - `productId`: string, nullable — Enriched by product data: Product ID
 - `imageUrl`: string, nullable — Enriched by product data: Product image URL
-- `orderLineDiscounts`: List<[`OmniumOrderLineDiscount`](OmniumOrderLineDiscount.md)>, nullable, max length 250 — Discounts valid for this order line
+- `orderLineDiscounts`: List<[`OmniumOrderLineDiscount`](OmniumOrderLineDiscount.md)>, nullable — Discounts valid for this order line
 - `orderDiscounts`: List<[`OmniumOrderLineOrderDiscount`](OmniumOrderLineOrderDiscount.md)>, nullable — Calculated, read-only - this order line's share of each individual order level discount. The amounts sum to OrderDiscountAmount. Each discount takes the proportion it has of the order form's total discount amount; any rounding residual lands on the last discount, so summing one discount's shares across all lines may differ from its DiscountAmount by cents. Ignored on input, Omnium always recalculates it.
 - `orderLineBonusPoints`: [`OmniumOrderLineBonusPoints`](OmniumOrderLineBonusPoints.md)
 - `expectedDeliveryDate`: string (date-time), nullable — Expected delivery date for order line
@@ -94,7 +94,7 @@ Order line
 - `isConfigurableProduct`: boolean — Indicates whether the order line represents a configurable product. This value is set when a configurable product is created from the cart. Configurable products exist only as order lines and do not have standalone product entries
 - `modifiedReason`: string, nullable — Reason for order line modification
 - `createPurchaseOrder`: boolean, nullable — If true, purchase order should be created from order line
-- `components`: List<[`OmniumProductComponent`](OmniumProductComponent.md)>, nullable, max length 250 — Used for specification of package products
+- `components`: List<[`OmniumProductComponent`](OmniumProductComponent.md)>, nullable — Used for specification of package products
 - `reservedInventoryQuantity`: number (decimal) — Calculated: Reserved inventory
 - `isAwaitingPurchaseOrder`: boolean, nullable — If true, order line is reserved on an incoming purchase order. Order lines with this flag will not be reserved on regular inventory items.
 - `reservedInventoryPurchaseOrderId`: string, nullable — Calculated: Reserved inventory purchase order ID

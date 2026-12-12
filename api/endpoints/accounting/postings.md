@@ -13,6 +13,8 @@ Common conventions and standard error responses (429, 500) are in `api/_INDEX.md
 
 Operation ID: `AccountingGetPosting`
 
+**Required role:** one of `ApiOwner`, `Admin`, `AccountingAdmin`, `AccountingRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `id` | path | string | Yes | Posting ID |
@@ -31,6 +33,8 @@ Operation ID: `AccountingGetPosting`
 
 Operation ID: `AccountingGetPostingByZReport`
 
+**Required role:** one of `ApiOwner`, `Admin`, `AccountingAdmin`, `AccountingRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `zReportId` | path | string | Yes | Z-report ID |
@@ -48,6 +52,8 @@ Operation ID: `AccountingGetPostingByZReport`
 **Search accounting postings.**
 
 Operation ID: `AccountingSearchPostings`
+
+**Required role:** one of `ApiOwner`, `Admin`, `AccountingAdmin`, `AccountingRead`.
 
 **Request body:** [`OmniumAccountingPostingSearchRequest`](../../schemas/OmniumAccountingPostingSearchRequest.md) — Search request
 

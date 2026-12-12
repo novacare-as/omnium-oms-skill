@@ -10,4 +10,4 @@ Store referenced by project
 - `phone`: string, nullable — Store phone
 - `address`: [`OmniumStoreAddress`](OmniumStoreAddress.md)
 - `role`: string, nullable — Store role in project
-- `properties`: List<[`OmniumPropertyItem`](OmniumPropertyItem.md)>, nullable, max length 250 — Store properties
+- `properties`: List<[`OmniumPropertyItem`](OmniumPropertyItem.md)>, nullable — Store properties

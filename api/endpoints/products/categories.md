@@ -15,6 +15,8 @@ Common conventions and standard error responses (429, 500) are in `api/_INDEX.md
 
 Operation ID: `ProductCategoriesGetCategory`
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`, `ProductRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `categoryId` | path | string | Yes | ID or categoryId, i.e. the id with or without language code ("123" or "123_no"). |
@@ -33,6 +35,8 @@ Operation ID: `ProductCategoriesGetCategory`
 **Patch a product category - update only values in request**
 
 Operation ID: `ProductCategoriesPatchCategory`
+
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -54,6 +58,8 @@ Operation ID: `ProductCategoriesPatchCategory`
 
 Operation ID: `ProductCategoriesDelete`
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `categoryId` | path | string | Yes | ID of the category to delete (id including language) |
@@ -71,6 +77,8 @@ Operation ID: `ProductCategoriesDelete`
 **Get product categories. Returns all categories in all languages.**
 
 Operation ID: `ProductCategoriesGetCategories`
+
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`, `ProductRead`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -91,6 +99,8 @@ Operation ID: `ProductCategoriesGetCategories`
 
 Operation ID: `ProductCategoriesPost`
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`.
+
 **Request body:** [`OmniumProductCategory`](../../schemas/OmniumProductCategory.md) — Product category to be added to the OMS. CategoryId is required. If language is not given, default product language will be set.
 
 **Responses:**
@@ -105,6 +115,8 @@ Operation ID: `ProductCategoriesPost`
 **Put a product category to the OMS, CAUTION: overwriting existing product category**
 
 Operation ID: `ProductCategoriesPut`
+
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`.
 
 **Request body:** [`OmniumProductCategory`](../../schemas/OmniumProductCategory.md) — Product category to be put to the OMS
 
@@ -121,6 +133,8 @@ Operation ID: `ProductCategoriesPut`
 
 Operation ID: `ProductCategoriesGetCategoryTree`
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`, `ProductRead`.
+
 **Responses:**
 
 - 200: List<[`OmniumProductCategoryTreeViewModel`](../../schemas/OmniumProductCategoryTreeViewModel.md)> — Product category tree found and returned
@@ -134,6 +148,8 @@ Operation ID: `ProductCategoriesGetCategoryTree`
 **Get product category tree by product search**
 
 Operation ID: `ProductCategoriesGetCategoryTreeBySearch`
+
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`, `ProductRead`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -155,6 +171,8 @@ Operation ID: `ProductCategoriesGetCategoryTreeBySearch`
 
 Operation ID: `ProductCategoriesGetSubCategories`
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`, `ProductRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `parentId` | path | string | Yes | The ID of the parent category. For example, use the root category ID to fetch top-level categories. If the root category is not defined, you can pass "rootCategoryId" to retrieve the top-level categories. |
@@ -173,6 +191,8 @@ Operation ID: `ProductCategoriesGetSubCategories`
 
 Operation ID: `ProductCategoriesAddMany`
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`.
+
 **Request body:** List<[`OmniumProductCategory`](../../schemas/OmniumProductCategory.md)> — Product categories to be added to the OMS
 
 **Responses:**
@@ -188,6 +208,8 @@ Operation ID: `ProductCategoriesAddMany`
 
 Operation ID: `ProductCategoriesPatchMany`
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`.
+
 **Request body:** List<[`OmniumProductCategoryPatch`](../../schemas/OmniumProductCategoryPatch.md)> — List of patch requests. Id or CategoryId with Language is required to identify each category.
 
 **Responses:**
@@ -202,6 +224,8 @@ Operation ID: `ProductCategoriesPatchMany`
 **Scroll search categories. The response will contain a Scroll ID which can be used with the Scroll endpoint to fetch all remaining items. We accept max take size 10 000. Fallback to 5000 if greater than max, or not set**
 
 Operation ID: `ProductCategoriesScrollSearch`
+
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`, `ProductRead`.
 
 **Request body:** [`OmniumProductCategorySearchRequest`](../../schemas/OmniumProductCategorySearchRequest.md)
 
@@ -219,7 +243,9 @@ Operation ID: `ProductCategoriesScrollSearch`
 Operation ID: `ProductCategoriesScroll`
 
 The scroll Id can be obtained from a standard search request that supports scrolling.
-           Scrolling is not intended for real time user requests, but rather for processing large amounts of data.
+           Scrolling is not intended for real time user requests, but rather for processing large amounts of data. Continue until the scroll id is null. The last batch can be empty.
+
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`, `ProductRead`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -228,6 +254,8 @@ The scroll Id can be obtained from a standard search request that supports scrol
 **Responses:**
 
 - 200: [`OmniumProductCategoryOmniumResult`](../../schemas/OmniumProductCategoryOmniumResult.md) — Success
+- 404: string — Not Found
+- 503: string — Server Error
 
 ---
 
@@ -236,6 +264,8 @@ The scroll Id can be obtained from a standard search request that supports scrol
 **Add product categories to products by IDs**
 
 Operation ID: `ProductsAddCategoriesToProducts`
+
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`.
 
 **Request body:** List<[`OmniumProductCategoryRelationsRequest`](../../schemas/OmniumProductCategoryRelationsRequest.md)>
 

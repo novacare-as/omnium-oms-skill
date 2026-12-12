@@ -1,30 +1,90 @@
 # OmniumOrderSettings
 
+Settings for orders.
+
 **Fields:**
 
-- `shouldOrderStoreIdBeSavedOnCustomer`: boolean
-- `shouldOrderMarketIdBeSavedOnCustomer`: boolean
-- `shouldOrderExternalIdsBeSavedOnCustomer`: boolean
-- `shouldCustomerExternalIdsBeSavedOnOrder`: boolean
-- `shouldOrderPropertiesBeSavedOnCustomer`: boolean
-- `shouldCustomerPropertiesBeSavedOnOrder`: boolean
-- `isOrderCalculatorRunOnImport`: boolean
-- `giftCardTemplate`: string, nullable
-- `giftCardSku`: string, nullable
-- `giftCardCompletedStatus`: string, nullable
-- `defaultExchangeTerms`: string, nullable
+- `shouldOrderStoreIdBeSavedOnCustomer`: boolean — When true, Omnium saves the store ID of the order on the customer.
+- `shouldOrderMarketIdBeSavedOnCustomer`: boolean — When true, Omnium saves the market ID of the order on the customer.
+- `shouldOrderExternalIdsBeSavedOnCustomer`: boolean — When true, Omnium copies the external IDs of the order to the customer.
+- `shouldCustomerExternalIdsBeSavedOnOrder`: boolean — When true, Omnium copies the external IDs of the customer to the order.
+- `shouldOrderPropertiesBeSavedOnCustomer`: boolean — When true, Omnium copies the custom properties of the order to the customer.
+- `shouldCustomerPropertiesBeSavedOnOrder`: boolean — When true, Omnium copies the custom properties of the customer to the order.
+- `isOrderCalculatorRunOnImport`: boolean — When true, Omnium runs the order calculator on orders that are added in a batch through the API.
+- `giftCardTemplate`: string, nullable — The HTML template for the gift card email.
+- `giftCardSku`: string, nullable — The SKU or product ID that identifies gift card products in orders.
+- `giftCardCompletedStatus`: string, nullable — The order status that makes Omnium create the gift card.
+- `defaultExchangeTerms`: string, nullable — The default terms and conditions text for exchange orders.
 - `returnSettings`: [`OmniumReturnSettings`](OmniumReturnSettings.md)
 - `replacementSettings`: [`OmniumReplacementSettings`](OmniumReplacementSettings.md)
-- `showOrderTotalsExTax`: boolean
-- `showOrderLinesExTax`: boolean
-- `uneditableExternalIDs`: boolean
-- `availableManualWorkflowSteps`: List<[`OmniumOrderWorkflowStep`](OmniumOrderWorkflowStep.md)>, nullable, max length 250
+- `showOrderTotalsExTax`: boolean — When true, the charts and gadgets show revenue without tax.
+- `showOrderLinesExTax`: boolean — When true, the UI shows order line prices without tax.
+- `uneditableExternalIDs`: boolean — When true, users cannot change the external IDs of orders in the UI.
+- `availableManualWorkflowSteps`: List<[`OmniumOrderWorkflowStep`](OmniumOrderWorkflowStep.md)>, nullable — Workflow steps that users can run manually on an order.
 - `defaultReplacementOrderType`: string, nullable — If set, replacement orders that are created will get this type. If not set, the type will be inherited from the order that was replaced
-- `tagSettings`: List<[`OmniumTagSettings`](OmniumTagSettings.md)>, nullable, max length 250
-- `includedOrderTypesForRevenueStats`: List<string>, nullable, max length 250 — If set, these order types will be included in key numbers, average order values and revenue stats. If not set, default order types 'Pos' and 'Online' will be used.
-- `useStatsOrderQueues`: boolean — If set, orders will be copied to statsOrders
+- `tagSettings`: List<[`OmniumTagSettings`](OmniumTagSettings.md)>, nullable — Tags that users can set on orders.
+- `includedOrderTypesForRevenueStats`: List<string>, nullable — If set, these order types will be included in key numbers, average order values and revenue stats. If not set, default order types 'Pos' and 'Online' will be used.
 - `orderLineSettings`: [`OmniumOrderLineSettings`](OmniumOrderLineSettings.md)
-- `isInvoiceOriginal`: boolean
+- `isInvoiceOriginal`: boolean — When false, Omnium marks invoices as a copy.
+- `shouldOrderMarketGroupIdBeSavedOnCustomer`: boolean — When enabled, the market group ID from the order will be saved on the customer record. Only sets the value if the customer does not already have a market group ID.
+- `useVerboseLogging`: boolean — If set, the order logging will contain full workflow information. Should be used for debugging purposes only.
+- `queueReceiverMaxConcurrentCalls`: integer (int32), nullable — Orders from the order queue that the worker processes at the same time for this tenant. Null uses the global value (OmniumSettings.OrderQueueMaxConcurrentCalls). A value above 1 applies only when every active workflow step of every order type is safe to run beside another order's workflow; otherwise the worker logs a warning and processes one order at a time. The value is read when the worker starts. The steps are checked again while the worker runs: while a step that is not safe is active, the receiver of the tenant takes one order at a time, and it goes back to this value when the step is removed.
+- `allowCrossStoreOrderSearch`: boolean — When enabled, users may opt into searching orders across all stores (via a switch in the order list), including stores they don't have access to. Such orders open read-only.
+- `keepVirtualLinesWithPhysicalLines`: boolean — Keeps virtual lines (assembly, service) with the physical items in the purchase order splits of TryReallocateToPurchaseOrder and TrySplitUnreservedOrderLinesToNewShipment. Other splits are not affected.
+- `giftCardValidMonths`: integer (int32), nullable — Number of months a gift card should be valid from it is bought
+- `subscriptionSettings`: [`OmniumSubscriptionSettings`](OmniumSubscriptionSettings.md)
+- `exchangeSettings`: [`OmniumExchangeSettings`](OmniumExchangeSettings.md)
+- `showSalesPersonInitialsOnReceipt`: boolean — Receipt copies identify the sales person by initials only, so a customer-facing receipt does not carry the employee's full name.
+- `externalIdLinks`: List<[`OmniumExternalIdLinkSetting`](OmniumExternalIdLinkSetting.md)>, nullable — Per-external-id navigation links shown as a button next to the external id on the order and on the customer cards (private and business). A link applies when its ExternalIdKey exactly matches an external id's ProviderName, and the {externalIdValue} placeholder in the template is replaced with that external id's value.
+- `updateTotalsOnShipmentChange`: boolean — When enabled, shipment subtotal and order totals are recalculated when the shipment method is changed.
+- `showLegacyShipmentStatusButtons`: boolean — When enabled, multi-shipment orders show the per-shipment "Set to {status}" buttons in the order info panel in addition to the ones on the shipment cards in the order lines.
+- `transferInventoryFromSourceWarehousesOnSplitShipment`: boolean — Turns the "collect goods from the original warehouses" toggle in the split shipment dialog on by default. For tenants whose goods are collected from several warehouses and sent together: stock and reservations for the collected lines are moved to the sender when the split shipment is created.
+- `defaultCurrencyCode`: string, nullable — The default currency code that will be used for new orders if not specified. Example: NOK, SEK, EUR.
+- `isRentalEnabled`: boolean — Enables rental features in the UI (rental product creation, rental tabs, rental search filters).
+- `rentalProjectTypeId`: string, nullable — The project type used when creating rental projects from orders. When set, enables rental features in the UI.
+- `rentalDepositSku`: string, nullable — The SKU used for the rental deposit order line. If not set, defaults to the rental product SKU with "-deposit" appended.
+- `rentalReturnBufferMinutes`: integer (int32), nullable — Minutes a rental unit stays reserved after it is returned, for example for checking and cleaning. The time counts from the registered return, when the rental project is completed, and from the booked end until then. No rental can start in this time, a rental must be back this long before the next one starts, and adding a reserved unit to a cart is refused. Empty or 0 turns it off.
+- `isTagsHiddenOnReceipts`: boolean — When enabled, order tags will not be displayed on receipts and printed documents.
+- `isAlternativeNameHiddenOnReceipts`: boolean — When enabled, the alternative product name will not be displayed on receipts and printed documents.
+- `includedOrderStatusesForRevenueStats`: List<string>, nullable — If set, these order statuses will be included in key numbers, average order values and revenue stats.
+- `isCreditAmountSubtractedFromRemainingPayment`: boolean — If true, RemainingPayment on order is calculated by using (Auth-Credit)-(NetTotal). If false, RemainingPayment is set by using Auth-Total.
+- `defaultOmsCartOrigin`: string, nullable — The origin value that will set on carts created from within Omnium's UI
+- `defaultOrigin`: string, nullable — The default origin value set on returns, orders and carts created in Omnium.
+- `deleteOrdersThreshold`: integer (int32), nullable — If DeleteOldOrdersScheduledTask is running, set how old orders that should be deleted. Must be 2 years or higher
+- `keepCustomerClubMemberData`: boolean — If true, DeleteOldOrdersScheduledTask keeps orders belonging to customer club members (see CustomerClubMemberConsentType for what defines a member) instead of deleting them.
+- `anonymizeInactiveCustomers`: boolean — If true, DeleteOldOrdersScheduledTask also anonymizes private customers that are not customer club members and have had no activity since the DeleteOrdersThreshold cutoff.
+- `customerClubMemberConsentType`: string, nullable — Consent type (exact match against Customer.Consents) that defines a customer club member for data retention. When empty, IsCustomerClubMember on the customer is used instead.
+- `externalIdsRemovedOnAnonymization`: List<string>, nullable — Provider names of order external ids that identify the customer, such as a membership number. Anonymizing a customer removes them from the customer's orders and carts. The special event PrivateCustomerSpecialEvents/RemoveCustomerIdsFromAnonymizedOrders removes them from orders anonymized before they were listed here. Matched case-insensitively.
+- `isDiscountAmountRoundingDisabled`: boolean — If true, the disount amount will not be rounded
+- `isPriceDiscountRecordingDisabled`: boolean — If true, the discount carried by a product's price row (a sale price) is not recorded as a "Price" discount on the order form. The line still carries its discount amount, but order.OrderForm.Discounts holds only manual and campaign discounts, as it did before price discounts were recorded. Existing "Price" records are removed the next time the line is priced. Compatibility switch for consumers whose displays or integrations read the discount list and need time to handle the new entry; the calculator then cannot rebuild the price discount per remaining unit after a partial cancellation. Deliberately not exposed in the UI: it is set through the tenant settings JSON by Omnium when needed, and is meant to be removed once the recorded price discount has proven safe for every tenant.
+- `isLineItemAmountRoundingDisabled`: boolean — If true, the prices on line item level will not be rounded
+- `isOrderLineTotalTaxRoundingEnabled`: boolean — If true, the DiscountedPrice/ExtendedPrice (thus affecting total amounts) is calculated by using the DiscountPriceExTax * 1.25, instead of calulatd per unit (PlacedPrice + order line discount) This is probably the correct way of calculating order line totals using tax rouding, and we might use this a default for tenants going forward. Not sure if we need to actually have this in the UI (right now).
+- `cancelOrderIfAllLineItemsCancelled`: boolean — If true, the order is cancelled if all line items are cancelled
+- `isCancelAndReturnRestrictedByStatus`: boolean — When enabled, the order status decides what the Manage menu offers: a delivered status allows a return but no cancellation, any other status allows cancellation but no return, and a cancelled status allows neither.
+- `splitCancelledOrderlinesToStatus`: string, nullable — If this property is set then cancelled order lines will automatically be split into a new shipment which will get the specified status. This is typically used for reallocation logic.
+- `defaultQuickProcessOrderStatus`: string, nullable — Default Status to update workflow to when order is QuickProcessed
+- `hideShipmentLinesOnOrderList`: boolean, nullable — When enabled, shipment lines will be hidden from the order list view.
+- `highlightedExternalIds`: List<string>, nullable — The provider names of the order external IDs that the order list shows on each order and that order exports can include.
+- `highlightedShipmentExternalIds`: List<string>, nullable — The provider names of the shipment external IDs that order exports can include.
+- `cancellationTypes`: List<[`OmniumTranslationKeys`](OmniumTranslationKeys.md)>, nullable — Not in use. Omnium does not read this value. The cancellation reasons of order lines are in `OrderLineSettings.CancellationTypes`.
+- `commentTemplates`: List<[`OmniumCommentTemplate`](OmniumCommentTemplate.md)>, nullable — Create comment templates that can be selected from "edit order"
+- `isNotificationRequirementDisabledForComments`: boolean — This will disable the notification selection requirement (sms/email) for order comments
+- `defaultProperties`: List<[`OmniumDefaultPropertyItem`](OmniumDefaultPropertyItem.md)>, nullable — Property definitions for orders. Users can fill them in on the order, and order exports can include them.
+- `isLockShipmentsOnPickList`: boolean — Lock shipments from edit if part of a pick list
+- `highlightedProperties`: List<string>, nullable — Default property values to highlight on order
+- `facetProperties`: List<string>, nullable — Default property values to be searchable as facets in order search
+- `shipmentFacetProperties`: List<string>, nullable — Shipment property values (e.g. externally set by an ERP) to be searchable as facets in order search
+- `allocatedWarehouseFacet`: boolean — Enables a facet for the allocated warehouse (Shipment.WarehouseCode) in order search
+- `isOrderValidationEnabled`: boolean — If true, order validation will run on update order events.
+- `isOrderValidationOnOpenEnabled`: boolean — If true, order validation will run when order is opened in GUI.
+- `isUseSalespersonAsSender`: boolean — If trus, set order salesPerson as sender on public order comments (if available).
+- `shippingProfitPercent`: number (decimal), nullable — Profit percent from shipping subtotal. For statistic purposes.
+- `isAnalyticsLowestGeneralPriceEnabled`: boolean — When true, analytics order lines get the lowest general price of the item on the order date (the price the cart would charge a customer club member with no customer prices, in the order's store) and the extra discount the line got below it. A line keeps the value it got on its first index.
+- `analyticsLanguage`: string, nullable — The one product content language analytics order lines are indexed and read in. Empty indexes a copy of each line in the product content language of every market, and a report reads the copy of the language it asks for. Only a language that a market has as its product content language is used.
+- `useOrderDateExchangeRatesInReports`: boolean — When true, reports in the default currency convert sales in other currencies at the exchange rate on the order date (the return date for a return line), so a period already reported keeps its figures. Analytics order lines get the rate and their amounts in the default currency when they are indexed. Reports in another currency, and every report while this is false, convert at today's rate.
+- `isDiscountPercentageLockedByDefault`: boolean — Will recalculate the percentage discount if the price changes while it is locked in.
+- `orderAutomationSettings`: [`OmniumOrderAutomationSettings`](OmniumOrderAutomationSettings.md)
+- `useOrderStatusLog`: boolean — If enabled, status changes on shipments will be logged with timestamps, allowing tracking of handling times per status.
 
 **Used directly by endpoints in:**
 

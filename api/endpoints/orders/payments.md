@@ -50,6 +50,8 @@ Sample request for adding payments to an order:
 	        ]
      }
 
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`, `OrderRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `orderId` | path | string | Yes | The ID of the existing order. (Required) |
@@ -105,6 +107,8 @@ Sample request for adding payments to an order:
 		        }
 	        ]
      }
+
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`, `OrderRead`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -162,6 +166,8 @@ Sample request for setting payments to an order:
 	        ]
      }
 
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`, `OrderRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `orderId` | path | string | Yes | The ID of the existing order. (Required) |
@@ -184,6 +190,8 @@ Sample request for setting payments to an order:
 Operation ID: `OrdersGetPaymentOptions`
 
 Based on order market, this will return valid payment options. If order has storeId we will also filter on store
+
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`, `OrderRead`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -224,6 +232,8 @@ Sample request:
         "lineItemIds": [ "lineItem-1" ]
     }
 
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `orderId` | path | string | Yes | The ID of the order to credit. (Required) |
@@ -245,6 +255,8 @@ Sample request:
 
 Operation ID: `PaymentReportSearchPaymentTransactions`
 
+**Required role:** one of `ApiOwner`, `Admin`.
+
 **Request body:** [`OmniumPaymentReportSearchRequest`](../../schemas/OmniumPaymentReportSearchRequest.md) — Search request
 
 **Responses:**
@@ -259,6 +271,8 @@ Operation ID: `PaymentReportSearchPaymentTransactions`
 **Get payment report aggregated by date, store and payment method**
 
 Operation ID: `PaymentReportSearchPaymentTransactionsByDateAndPaymentMethod`
+
+**Required role:** one of `ApiOwner`, `Admin`.
 
 **Request body:** [`OmniumPaymentReportSearchRequest`](../../schemas/OmniumPaymentReportSearchRequest.md) — Search request
 

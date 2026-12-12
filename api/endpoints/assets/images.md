@@ -15,6 +15,8 @@ Common conventions and standard error responses (429, 500) are in `api/_INDEX.md
 
 Operation ID: `ImagesDeliveryGetImageUrl`
 
+**Required role:** one of `Admin`, `ApiUser`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `url` | query | string | No | Complete url to the image |

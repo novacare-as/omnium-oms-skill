@@ -8,8 +8,8 @@ Search request object for payment transactions
 - `createdTo`: string (date-time), nullable — Transaction created date to
 - `paidFrom`: string (date-time), nullable — Transaction paid date from
 - `paidTo`: string (date-time), nullable — Transaction paid date to
-- `storeIds`: List<string>, nullable, max length 1000 — Transaction store Ids
-- `marketIds`: List<string>, nullable, max length 250 — Transaction market Ids
+- `storeIds`: List<string>, nullable — Transaction store Ids
+- `marketIds`: List<string>, nullable — Transaction market Ids
 - `paymentMethodName`: string, nullable — Payment method
 - `shipmentMethodName`: string, nullable — Shipment method name
 

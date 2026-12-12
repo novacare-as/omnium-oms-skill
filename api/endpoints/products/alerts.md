@@ -15,11 +15,13 @@ Common conventions and standard error responses (429, 500) are in `api/_INDEX.md
 
 Operation ID: `ProductAlertsAdd`
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`.
+
 **Request body:** [`OmniumProductAlertRequest`](../../schemas/OmniumProductAlertRequest.md) — The product alert object
 
 **Responses:**
 
-- 201: Success
+- 201: Created
 - 400: string — Bad Request
 
 ---
@@ -30,13 +32,15 @@ Operation ID: `ProductAlertsAdd`
 
 Operation ID: `ProductAlertsDeactivate`
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `omniumProductAlertIds` | query | List<string> | Yes | Product alert Ids - The id of product alert objects to deactivate |
 
 **Responses:**
 
-- 201: Success
+- 201: Created
 - 400: string — Bad Request
 
 ---
@@ -46,6 +50,8 @@ Operation ID: `ProductAlertsDeactivate`
 **Get ProductAlerts.**
 
 Operation ID: `ProductAlertsGetProductAlerts`
+
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`, `ProductRead`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -65,6 +71,8 @@ Operation ID: `ProductAlertsGetProductAlerts`
 
 Operation ID: `ProductAlertsSearchProductAlerts`
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`, `ProductRead`.
+
 **Request body:** [`OmniumProductAlertSearchRequest`](../../schemas/OmniumProductAlertSearchRequest.md) — Request with search params
 
 **Responses:**
@@ -81,6 +89,8 @@ Operation ID: `ProductAlertsSearch`
 
 Same filters as SearchProductAlerts, but wrapped in the standard search envelope. Facets are
 returned for Source, ReferralStore and Store, plus one per custom property key.
+
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`, `ProductRead`.
 
 **Request body:** [`OmniumProductAlertSearchRequest`](../../schemas/OmniumProductAlertSearchRequest.md) — Request with search params
 

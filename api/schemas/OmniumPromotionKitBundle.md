@@ -9,6 +9,6 @@ than one bundle, the one giving the customer the largest discount is applied.
 
 - `id`: string, nullable — Stable id for the bundle. Optional - assign one to reference the bundle later, e.g. to distinguish it from other bundles in reporting.
 - `name`: string, nullable — Optional merchandiser-facing label for the bundle, e.g. "Ski + binding".
-- `promotionKitComponentGroups`: List<[`OmniumPromotionKitComponentGroup`](OmniumPromotionKitComponentGroup.md)>, nullable, max length 250 — Component groups that make up this bundle.
+- `promotionKitComponentGroups`: List<[`OmniumPromotionKitComponentGroup`](OmniumPromotionKitComponentGroup.md)>, nullable — Component groups that make up this bundle.
 - `rewardType`: [`KitPromotionRewardType`](KitPromotionRewardType.md)
 - `reward`: [`OmniumPromotionReward`](OmniumPromotionReward.md)

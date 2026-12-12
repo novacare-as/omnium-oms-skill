@@ -15,6 +15,8 @@ Common conventions and standard error responses (429, 500) are in `api/_INDEX.md
 
 Operation ID: `CartCreateOrderFromCartId` · **Deprecated**
 
+**Required role:** one of `ApiOwner`, `Admin`, `CartAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `cartId` | path | string | Yes |  |
@@ -22,9 +24,10 @@ Operation ID: `CartCreateOrderFromCartId` · **Deprecated**
 
 **Responses:**
 
-- 200: [`OmniumOrder`](../schemas/OmniumOrder.md) — Returning order
+- 200: [`OmniumOrder`](../schemas/OmniumOrder.md) — Returning order, also when the cart was checked out in the last 10 minutes
 - 400: string — Bad Request
 - 404: string — Cart does not exist
+- 409: string — The cart has been checked out, but its order cannot be read yet
 
 ---
 
@@ -33,6 +36,8 @@ Operation ID: `CartCreateOrderFromCartId` · **Deprecated**
 **Create a return with all or some of the line items. Will also credit payment.**
 
 Operation ID: `OrdersReturn` · **Deprecated**
+
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -52,6 +57,8 @@ Operation ID: `OrdersReturn` · **Deprecated**
 
 Operation ID: `PrivateCustomerFreeTextSearch` · **Deprecated**
 
+**Required role:** one of `ApiOwner`, `Admin`, `CustomerAdmin`, `CustomerRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `query` | query | string | No | Search query |
@@ -67,6 +74,8 @@ Operation ID: `PrivateCustomerFreeTextSearch` · **Deprecated**
 **Get all private customers**
 
 Operation ID: `PrivateCustomersGetAll` · **Deprecated**
+
+**Required role:** one of `ApiOwner`, `Admin`, `CustomerAdmin`, `CustomerRead`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -91,6 +100,8 @@ NB! Only to be used when customer club is enabled/added to the license for tenan
 
 Use: {id}/CustomerClubMember/AddWithConsentList instead.
 
+**Required role:** one of `ApiOwner`, `Admin`, `CustomerAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `id` | path | string | Yes | ID of the customer |
@@ -114,6 +125,8 @@ NB! Only to be used when customer club is enabled/added to the license for tenan
 
 Use: {id}/CustomerClubMember/UpdateConsentList instead.
 
+**Required role:** one of `ApiOwner`, `Admin`, `CustomerAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `id` | path | string | Yes | ID of the customer |
@@ -133,6 +146,8 @@ Use: {id}/CustomerClubMember/UpdateConsentList instead.
 
 Operation ID: `ProductsSearchVariants` · **Deprecated**
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`, `ProductRead`.
+
 **Request body:** [`OmniumProductSearchRequest`](../schemas/OmniumProductSearchRequest.md)
 
 **Responses:**
@@ -147,6 +162,8 @@ Operation ID: `ProductsSearchVariants` · **Deprecated**
 **Reindex variant index by product id**
 
 Operation ID: `ProductsReindexVariantIndexByProductIds` · **Deprecated**
+
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`.
 
 **Request body:** List<string>
 
@@ -166,6 +183,8 @@ Operation ID: `ProjectsAddCommentToProject` · **Deprecated**
 
 OBSOLETE - Use 'api/Comments/Add' instead
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProjectAdmin`.
+
 **Request body:** [`OmniumComment`](../schemas/OmniumComment.md) — Partner comment to add to project
 
 **Responses:**
@@ -184,6 +203,8 @@ OBSOLETE - Use 'api/Comments/Add' instead
 Operation ID: `ProjectsUpdateCustomerComment` · **Deprecated**
 
 OBSOLETE - Use 'api/Comments/Update' instead
+
+**Required role:** one of `ApiOwner`, `Admin`, `ProjectAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -208,6 +229,8 @@ OBSOLETE - Use 'api/Comments/Update' instead
 Operation ID: `ProjectsAddPartnerCommentToProject` · **Deprecated**
 
 OBSOLETE - Use 'api/Comments/Add' instead
+
+**Required role:** one of `ApiOwner`, `Admin`, `ProjectAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -234,6 +257,8 @@ Operation ID: `ProjectsUpdatePartnerComment` · **Deprecated**
 
 OBSOLETE - Use 'api/Comments/Update' instead
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProjectAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `projectId` | path | string | Yes | ProjectId of the comment's project |
@@ -258,6 +283,8 @@ Operation ID: `ProjectsAddCustomerCommentToProject` · **Deprecated**
 
 OBSOLETE - Use 'api/Comments/Add' instead
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProjectAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `projectId` | path | string | Yes | Project ID to add customer comment to |
@@ -281,6 +308,8 @@ OBSOLETE - Use 'api/Comments/Add' instead
 
 Operation ID: `ProjectsCancelByPartner` · **Deprecated**
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProjectAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `projectId` | query | string | No |  |
@@ -297,6 +326,8 @@ Operation ID: `ProjectsCancelByPartner` · **Deprecated**
 **Cancel project by customer**
 
 Operation ID: `ProjectsCancelByCustomer` · **Deprecated**
+
+**Required role:** one of `ApiOwner`, `Admin`, `ProjectAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|

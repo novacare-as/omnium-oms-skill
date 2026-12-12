@@ -8,7 +8,7 @@ Search model for purchase orders
 - `email`: string, nullable — Email address to search for.
 - `phone`: string, nullable — Phone number to search for.
 - `searchText`: string, nullable — Text to search for.
-- `selectedStatuses`: List<string>, nullable, max length 250 — Selected statuses to filter the search results.
+- `selectedStatuses`: List<string>, nullable — Selected statuses to filter the search results.
 - `supplierName`: string, nullable — Supplier name to search for.
 - `supplierId`: string, nullable — Supplier ID to search for.
 - `supplierWarehouseCode`: string, nullable — Supplier warehouse code (warehouse used for sending internal transfers)
@@ -20,14 +20,14 @@ Search model for purchase orders
 - `requestedDeliveryDateFrom`: string (date-time), nullable — Minimum requested delivery date to filter the search results.
 - `requestedDeliveryDateTo`: string (date-time), nullable — Maximum requested delivery date to filter the search results.
 - `urgent`: boolean — Indicates whether the search should include urgent orders only.
-- `selectedStores`: List<string>, nullable, max length 250 — Selected store names to filter the search results.
+- `selectedStores`: List<string>, nullable — Selected store names to filter the search results.
 - `take`: integer (int32) — Number of records to retrieve per page.
 - `page`: integer (int32) — Page number of the search results.
-- `productNumbers`: List<string>, nullable, max length 250 — List of product numbers to filter the search results.
-- `externalIds`: List<string>, nullable, max length 250 — Search purchase orders with external IDs
+- `productNumbers`: List<string>, nullable — List of product numbers to filter the search results.
+- `externalIds`: List<string>, nullable — Search purchase orders with external IDs
 - `sortOrder`: string, nullable — Sort order of the search results.
-- `tags`: List<string>, nullable, max length 250 — Filter by tags
-- `excludedTags`: List<string>, nullable, max length 250 — Filter by excluding tags
+- `tags`: List<string>, nullable — Filter by tags
+- `excludedTags`: List<string>, nullable — Filter by excluding tags
 - `hasDelivery`: boolean, nullable — Filter by whether the purchase order has at least one order line with a delivery assigned. True returns only purchase orders with a delivery on one or more lines; false returns only purchase orders with no deliveries on any line; null (default) returns both.
 
 **Used directly by endpoints in:**

@@ -15,6 +15,8 @@ Common conventions and standard error responses (429, 500) are in `api/_INDEX.md
 
 Operation ID: `AnalyticsOrdersSearchAnalyticsOrderLines`
 
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`, `OrderRead`.
+
 **Request body:** [`OmniumAnalyticsOrderLineSearchRequest`](../../schemas/OmniumAnalyticsOrderLineSearchRequest.md)
 
 **Responses:**
@@ -30,6 +32,8 @@ Operation ID: `AnalyticsOrdersSearchAnalyticsOrderLines`
 **Search for grouped analytics order lines**
 
 Operation ID: `AnalyticsOrdersSearchOrderLinesGrouped`
+
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`, `OrderRead`.
 
 **Request body:** [`OmniumAnalyticsOrderLineSearchRequest`](../../schemas/OmniumAnalyticsOrderLineSearchRequest.md)
 

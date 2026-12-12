@@ -8,7 +8,7 @@ Company that delivers purchase orders
 - `name`: string, nullable — Supplier company name
 - `omniumStoreId`: string, nullable — Only use if the supplier is a store in Omnium
 - `taxId`: string, nullable — Tax ID, or other governmental identification number
-- `contacts`: List<[`OmniumContactPerson`](OmniumContactPerson.md)>, nullable, max length 250 — Supplier contact persons
+- `contacts`: List<[`OmniumContactPerson`](OmniumContactPerson.md)>, nullable — Supplier contact persons
 - `address`: [`OmniumAddress`](OmniumAddress.md)
 - `addresses`: List<[`OmniumAddress`](OmniumAddress.md)>, nullable — Additional addresses associated with the supplier (e.g., billing, delivery).
 - `email`: string, nullable — Supplier e-mail
@@ -24,9 +24,9 @@ Company that delivers purchase orders
 - `incoterms`: string, nullable — The Incoterms agreement that applies to purchases from this supplier (e.g., FOB, DDP).
 - `shippingProvider`: string, nullable — The supplier’s standard freight provider (e.g., PostNord, DHL, Loomis).
 - `shipmentCost`: number (decimal) — Default shipment costs applied when ordering from this supplier. Can represent either a fixed cost or a baseline for freight calculation.
-- `storeIds`: List<string>, nullable, max length 1000 — Available store IDs
-- `properties`: List<[`OmniumPropertyItem`](OmniumPropertyItem.md)>, nullable, max length 500 — Customer properties, (key values)
-- `externalIds`: List<[`OmniumExternalId`](OmniumExternalId.md)>, nullable, max length 250 — List of external supplier IDs
+- `storeIds`: List<string>, nullable — Available store IDs
+- `properties`: List<[`OmniumPropertyItem`](OmniumPropertyItem.md)>, nullable — Customer properties, (key values)
+- `externalIds`: List<[`OmniumExternalId`](OmniumExternalId.md)>, nullable — List of external supplier IDs
 - `versionId`: string, nullable — Version ID
 - `previousVersionId`: string, nullable — Previous Version ID
 - `tags`: List<string>, nullable — Tags used for categorization or search purposes.

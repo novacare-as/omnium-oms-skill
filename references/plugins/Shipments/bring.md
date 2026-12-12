@@ -120,7 +120,7 @@ Returned data includes:
 Bookings are sent as JSON to:
 
 ```
-POST {BaseUrl}booking/api/booking
+POST {BaseUrl}booking/api/create
 ```
 
 ### Headers
@@ -137,8 +137,6 @@ POST {BaseUrl}booking/api/booking
 
 ```json
 {
-  "testIndicator": false,
-  "schemaVersion": 1,
   "consignments": [
     {
       "correlationId": "order-id",

@@ -15,6 +15,8 @@ Common conventions and standard error responses (429, 500) are in `api/_INDEX.md
 
 Operation ID: `CartGetAsPdf`
 
+**Required role:** one of `ApiOwner`, `Admin`, `CartAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `cartId` | path | string | Yes | ID of existing cart (required) |
@@ -32,6 +34,8 @@ Operation ID: `CartGetAsPdf`
 **Break down packages or bundle in cart. All components will be added as separate order lines.**
 
 Operation ID: `CartPackageBreakdown`
+
+**Required role:** one of `ApiOwner`, `Admin`, `CartAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -106,6 +110,8 @@ Notes:
 - Attachments are copied from ExternalUrl into Omnium's storage, and are not sent by SMS. To send the file content
   instead, use POST /api/Cart/AddCommentWithFiles.
 
+**Required role:** one of `ApiOwner`, `Admin`, `CartAdmin`.
+
 **Request body:** [`OmniumCartCommentRequest`](../../schemas/OmniumCartCommentRequest.md) — The comment request containing cart ID, comment type, text, attachments, and notification settings
 
 **Responses:**
@@ -139,6 +145,8 @@ Sample request:
     files: (binary) photo.jpg
 
 The notes on POST /api/Cart/AddComment apply here too.
+
+**Required role:** one of `ApiOwner`, `Admin`, `CartAdmin`.
 
 **Request body:** `multipart/form-data`
 

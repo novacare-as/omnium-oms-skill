@@ -1,5 +1,7 @@
 # OmniumAnalyticsOrder
 
+The order on an analytics order line.
+
 **Fields:**
 
 - `orderId`: string, nullable — The unique identifier for the order.

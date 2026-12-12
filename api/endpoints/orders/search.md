@@ -15,6 +15,8 @@ Common conventions and standard error responses (429, 500) are in `api/_INDEX.md
 
 Operation ID: `OrdersSearchOrders`
 
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`, `OrderRead`.
+
 **Request body:** [`OmniumOrderSearchRequest`](../../schemas/OmniumOrderSearchRequest.md)
 
 **Responses:**
@@ -41,6 +43,8 @@ Scrolling is not intended for real time user requests, but rather for processing
                "OrderType": "ClickAndCollect"
             }
 
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`, `OrderRead`.
+
 **Request body:** [`OmniumOrderSearchRequest`](../../schemas/OmniumOrderSearchRequest.md)
 
 **Responses:**
@@ -59,6 +63,8 @@ Operation ID: `OrdersScroll`
 The scroll Id can be obtained from a standard search request that supports scrolling.
            Scrolling is not intended for real time user requests, but rather for processing large amounts of data.
 
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`, `OrderRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `id` | path | string | Yes | The scroll id is passed on the request the next batch of data from the original request. |
@@ -66,6 +72,8 @@ The scroll Id can be obtained from a standard search request that supports scrol
 **Responses:**
 
 - 200: [`OmniumOrderOmniumResult`](../../schemas/OmniumOrderOmniumResult.md) — Success
+- 404: string — Not Found
+- 503: string — Server Error
 
 ---
 
@@ -74,6 +82,8 @@ The scroll Id can be obtained from a standard search request that supports scrol
 **Search orders by custom properties.**
 
 Operation ID: `OrdersGetOrdersByCustomProperties`
+
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`, `OrderRead`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -93,6 +103,8 @@ Operation ID: `OrdersGetOrdersByCustomProperties`
 **Returns a list of orders for a given customer, matching search text. Supports paging.**
 
 Operation ID: `OrdersSearchOrdersForCustomer`
+
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`, `OrderRead`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|

@@ -10,10 +10,10 @@ Product category
 - `description`: string, nullable — Product category short description
 - `parentId`: string, nullable — Parent category ID
 - `language`: string, nullable — Product category language code
-- `properties`: List<[`OmniumPropertyItem`](OmniumPropertyItem.md)>, nullable, max length 250 — Properties
+- `properties`: List<[`OmniumPropertyItem`](OmniumPropertyItem.md)>, nullable — Properties
 - `isMainCategory`: boolean — Is product category a primary category
 - `imageUrl`: string, nullable — Image Url
-- `assets`: List<[`OmniumAsset`](OmniumAsset.md)>, nullable, max length 250 — Product category media files
+- `assets`: List<[`OmniumAsset`](OmniumAsset.md)>, nullable — Product category media files
 - `isHidden`: boolean — True if category should be hidden to end users
 - `metaDescription`: string, nullable — Meta description
 - `metaTitle`: string, nullable — Meta title

@@ -11,5 +11,5 @@ and one required component group per product.
 - `rewardType`: [`KitPromotionRewardType`](KitPromotionRewardType.md)
 - `percentage`: number (decimal), nullable — The percentage discount applied to the discounted components (0-100). Used when RewardType is "Percentage".
 - `usePercentage`: boolean — Set to true if the kit gives a percentage discount. False if it gives a fixed amount or fixed price.
-- `promotionAmounts`: List<[`OmniumPromotionAmount`](OmniumPromotionAmount.md)>, nullable, max length 250 — Amount per currency. Used when RewardType is "Amount" (the amount off the kit) or "FixedPrice" (the price of the kit). The amount in the order's billing currency is used.
-- `promotionKitComponentGroups`: List<[`OmniumDiscountKitComponentGroup`](OmniumDiscountKitComponentGroup.md)>, nullable, max length 50 — Component groups that make up the kit.
+- `promotionAmounts`: List<[`OmniumPromotionAmount`](OmniumPromotionAmount.md)>, nullable — Amount per currency. Used when RewardType is "Amount" (the amount off the kit) or "FixedPrice" (the price of the kit). The amount in the order's billing currency is used.
+- `promotionKitComponentGroups`: List<[`OmniumDiscountKitComponentGroup`](OmniumDiscountKitComponentGroup.md)>, nullable — Component groups that make up the kit.

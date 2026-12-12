@@ -17,6 +17,8 @@ Operation ID: `ProjectsChangeOrdersGetProjectChangeOrder`
 
 Get project change order by project ID and project change order ID.
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProjectAdmin`, `ProjectRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `projectId` | path | string | Yes | Project ID |
@@ -39,6 +41,8 @@ Operation ID: `ProjectsChangeOrdersProjectChangeOrderDelete`
 
 Delete project change order by project and project change order ID.
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProjectAdmin`, `ProjectRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `projectId` | path | string | Yes | Project ID |
@@ -59,6 +63,8 @@ Delete project change order by project and project change order ID.
 Operation ID: `ProjectsChangeOrdersProjectChangeOrderAdd`
 
 Add project change order by project ID.
+
+**Required role:** one of `ApiOwner`, `Admin`, `ProjectAdmin`, `ProjectRead`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -82,6 +88,8 @@ Operation ID: `ProjectsChangeOrdersProjectChangeOrdersUpdate`
 
 Update or add project change order by project ID. Projects change orders with same ID will be overriden.
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProjectAdmin`, `ProjectRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `projectId` | path | string | Yes | Project ID |
@@ -104,6 +112,8 @@ Operation ID: `ProjectsChangeOrdersProjectChangeOrdersAddMany`
 
 Add project change orders by project ID.
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProjectAdmin`, `ProjectRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `projectId` | path | string | Yes | Project ID |
@@ -125,6 +135,8 @@ Add project change orders by project ID.
 Operation ID: `ProjectsChangeOrdersProjectChangeOrderUpdateMany`
 
 Update or add project change orders by project ID. Projects change orders with same ID will be overriden.
+
+**Required role:** one of `ApiOwner`, `Admin`, `ProjectAdmin`, `ProjectRead`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|

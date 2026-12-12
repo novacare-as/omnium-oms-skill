@@ -6,7 +6,7 @@ A single step of the project workflow
 
 - `id`: string, nullable — Step ID (provided by Omnium)
 - `index`: integer (int32) — Index (for sorting)
-- `externalIds`: List<[`OmniumExternalId`](OmniumExternalId.md)>, nullable, max length 250 — List of external order IDs
+- `externalIds`: List<[`OmniumExternalId`](OmniumExternalId.md)>, nullable — List of external order IDs
 - `name`: string, nullable — Name of the step
 - `description`: string, nullable — Description of the step (what should be done by users during this step)
 - `acceptText`: string, nullable — Text on accept button (moving forward to the next step)

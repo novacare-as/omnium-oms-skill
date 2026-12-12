@@ -17,6 +17,8 @@ Operation ID: `BusinessCustomerAssetsGetAssets`
 
 Get customer assets by asset IDs
 
+**Required role:** one of `ApiOwner`, `Admin`, `CustomerAdmin`, `CustomerRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `assetIds` | query | List<string> | No |  |
@@ -38,6 +40,8 @@ Get customer assets by asset IDs
 Operation ID: `BusinessCustomerAssetsAddAsset`
 
 Add new customer asset from stream
+
+**Required role:** one of `ApiOwner`, `Admin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -67,6 +71,8 @@ Operation ID: `BusinessCustomerAssetsAddAssets`
 
 Add new customer assets
 
+**Required role:** one of `ApiOwner`, `Admin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `businessCustomerId` | path | string | Yes |  |
@@ -90,6 +96,8 @@ Operation ID: `BusinessCustomerAssetsUpdateAssets`
 
 Update existing customer assets
 
+**Required role:** one of `ApiOwner`, `Admin`, `CustomerAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `businessCustomerId` | path | string | Yes |  |
@@ -112,6 +120,8 @@ Update existing customer assets
 Operation ID: `BusinessCustomerAssetsDeleteAssets`
 
 Delete customer assets by asset IDs
+
+**Required role:** one of `ApiOwner`, `Admin`, `CustomerAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|

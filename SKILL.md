@@ -105,7 +105,7 @@ or open `api/schemas/<SchemaName>.md` directly.
 | Obsolete | Obsolete | [api/_INDEX.md › Obsolete](api/_INDEX.md#obsolete) |
 | Orders | Analytics, Batch Updates, Click and Collect, Get, Gift Cards, Invoices, Order Lines, Others, Payments, Pick Lists, Returns, Search, Shipments, Subscriptions, Update, Workflow | [api/_INDEX.md › Orders](api/_INDEX.md#orders) |
 | POS | Reports | [api/_INDEX.md › POS](api/_INDEX.md#pos) |
-| Products | Products, Alerts, Assets, Batch Updates, Categories, Cost Prices, Get, Inventory, Price List Items, Price Lists, Prices, Query, Recommendations, Rentals, RFID Tags, Search, Update, Variants | [api/_INDEX.md › Products](api/_INDEX.md#products) |
+| Products | Products, Alerts, Assets, Batch Updates, Categories, Cost Prices, Get, Inventory, Inventory Counts, Price List Items, Price Lists, Prices, Query, Recommendations, Rentals, RFID Tags, Search, Update, Variants | [api/_INDEX.md › Products](api/_INDEX.md#products) |
 | Projects | Projects, Assets, Change orders, Logs, Parts, Project types, Reports, Time entries, Transactions, Versions | [api/_INDEX.md › Projects](api/_INDEX.md#projects) |
 | Promotions | Promotions, Campaigns | [api/_INDEX.md › Promotions](api/_INDEX.md#promotions) |
 | Purchase Orders | Purchase Orders, Deliveries, Reorder Suggestions, Workflows | [api/_INDEX.md › Purchase Orders](api/_INDEX.md#purchase-orders) |

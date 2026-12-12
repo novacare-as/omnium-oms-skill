@@ -15,6 +15,8 @@ Common conventions and standard error responses (429, 500) are in `api/_INDEX.md
 
 Operation ID: `CustomerGroupsGetCustomerGroup`
 
+**Required role:** one of `ApiOwner`, `Admin`, `CustomerAdmin`, `CustomerRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `customerGroupId` | path | string | Yes |  |
@@ -33,6 +35,8 @@ Operation ID: `CustomerGroupsSearch`
 
 Search customer groups.
 
+**Required role:** one of `ApiOwner`, `Admin`, `CustomerAdmin`, `CustomerRead`.
+
 **Request body:** [`OmniumCustomerGroupSearchRequest`](../../schemas/OmniumCustomerGroupSearchRequest.md) — Search request object for customer groups
 
 **Responses:**
@@ -50,6 +54,8 @@ Operation ID: `CustomerGroupsAdd`
 
 Add/update a customer group.
 
+**Required role:** one of `ApiOwner`, `Admin`, `CustomerAdmin`.
+
 **Request body:** [`OmniumCustomerGroup`](../../schemas/OmniumCustomerGroup.md) — Omnium CustomerGroup object
 
 **Responses:**
@@ -64,6 +70,8 @@ Add/update a customer group.
 **Delete customer group**
 
 Operation ID: `CustomerGroupsDelete`
+
+**Required role:** one of `ApiOwner`, `Admin`, `CustomerAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|

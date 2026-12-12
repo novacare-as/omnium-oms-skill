@@ -36,7 +36,7 @@ Purchase order line
 - `deliveredQuantity`: number (decimal) — Quantity of the line item that has been delivered
 - `canceledQuantity`: number (decimal) — Quantity of the line item that has been canceled
 - `countedQuantity`: number (decimal) — Quantity of the line item that has been counted
-- `properties`: List<[`OmniumPropertyItem`](OmniumPropertyItem.md)>, nullable, max length 250 — List of custom properties associated with the line item
+- `properties`: List<[`OmniumPropertyItem`](OmniumPropertyItem.md)>, nullable — List of custom properties associated with the line item
 - `comment`: string, nullable — Comment for the line item
 - `supplierSkuId`: string, nullable — ID of the supplier SKU
 - `supplierName`: string, nullable — Name of the supplier
@@ -45,7 +45,7 @@ Purchase order line
 - `estimatedTimeOfArrival`: string (date-time), nullable — Estimated time of arrival for the line item
 - `deliveredDate`: string (date-time), nullable — Date the line item was delivered. Set by Omnium when the line is delivered, read-only
 - `isPackage`: boolean — Specifies whether the line item is a package
-- `components`: List<[`OmniumProductComponent`](OmniumProductComponent.md)>, nullable, max length 250 — Used for specification of package products
+- `components`: List<[`OmniumProductComponent`](OmniumProductComponent.md)>, nullable — Used for specification of package products
 - `packageName`: string, nullable — Name of the package
 - `packageSkuId`: string, nullable — SKU ID of the package
 - `packageLineItemId`: string, nullable — Line item ID of the package
@@ -59,7 +59,7 @@ Purchase order line
 - `supplierPackagingQuantity`: number (decimal), nullable — Supplier packaging quantity (D-Pack)
 - `allowSupplierPackageBreak`: boolean, nullable — Indicates if supplier packages can be split to order quantities smaller than the full package size.
 - `allocateBasedOnRules`: boolean — Only for Virtual Stock Locations - When true the line item inventory will be allocated to the virtual stock locations based on relevant inventory rules.
-- `virtualWarehouseAllocations`: List<[`OmniumVirtualWarehouseAllocation`](OmniumVirtualWarehouseAllocation.md)>, nullable, max length 250 — Only for Virtual Stock Locations - When purchase order is created for warehouse with VSLs then this VirtualWarehouseAllocations can be used to specify how the goods are divided between VSLs
+- `virtualWarehouseAllocations`: List<[`OmniumVirtualWarehouseAllocation`](OmniumVirtualWarehouseAllocation.md)>, nullable — Only for Virtual Stock Locations - When purchase order is created for warehouse with VSLs then this VirtualWarehouseAllocations can be used to specify how the goods are divided between VSLs
 - `selectedUnit`: string, nullable — The selected unit of measurement on order line if product is sold in multiple units (Null if sold unit is default unit)
 - `selectedUnitConversionFactor`: number (decimal), nullable — Conversion factor from default unit to selected unit
 - `selectedUnitQuantity`: number (decimal), nullable — The quantity ordered in the selected unit of measurement.

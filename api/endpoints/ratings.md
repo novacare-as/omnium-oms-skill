@@ -15,11 +15,13 @@ Common conventions and standard error responses (429, 500) are in `api/_INDEX.md
 
 Operation ID: `RatingsPut`
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`.
+
 **Request body:** [`OmniumRating`](../schemas/OmniumRating.md) — The rating object
 
 **Responses:**
 
-- 201: Success
+- 201: Created
 - 400: string — Bad Request
 
 ---
@@ -30,13 +32,15 @@ Operation ID: `RatingsPut`
 
 Operation ID: `RatingsDelete`
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `id` | path | string | Yes |  |
 
 **Responses:**
 
-- 204: Success
+- 204: No Content
 - 400: string — Bad Request
 
 ---
@@ -46,6 +50,8 @@ Operation ID: `RatingsDelete`
 **Get ratings for an Omnium object**
 
 Operation ID: `RatingsGetRatings`
+
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`, `ProductRead`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -72,6 +78,8 @@ Operation ID: `RatingsGetRatings`
 
 Operation ID: `RatingsSearchRatings`
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`, `ProductRead`.
+
 **Request body:** [`OmniumSearchRatingRequest`](../schemas/OmniumSearchRatingRequest.md)
 
 **Responses:**
@@ -89,6 +97,8 @@ Operation ID: `RatingsScrollSearchRatings`
 
 The scroll Id obtained here should be passed to the scroll endpoint to continue the scroll operation (fetch the next page of results). Page/take not relevant default is 5000 ratings in each batch.
            Scrolling is not intended for real time user requests, but rather for processing large amounts of data.
+
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`, `ProductRead`.
 
 **Request body:** [`OmniumSearchRatingRequest`](../schemas/OmniumSearchRatingRequest.md)
 
@@ -108,6 +118,8 @@ Operation ID: `RatingsScroll`
 The scroll Id can be obtained from a standard search request that supports scrolling.
            Scrolling is not intended for real time user requests, but rather for processing large amounts of data.
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`, `ProductRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `id` | path | string | Yes | The scroll id is passed on the request the next batch of data from the original request. |
@@ -115,6 +127,8 @@ The scroll Id can be obtained from a standard search request that supports scrol
 **Responses:**
 
 - 200: [`OmniumRatingOmniumResult`](../schemas/OmniumRatingOmniumResult.md) — Success
+- 404: string — Not Found
+- 503: string — Server Error
 
 ---
 
@@ -123,6 +137,8 @@ The scroll Id can be obtained from a standard search request that supports scrol
 **Get average rating for an Omnium object**
 
 Operation ID: `RatingsGetAverageRatings`
+
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`, `ProductRead`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|

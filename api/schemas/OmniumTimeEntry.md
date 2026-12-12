@@ -17,7 +17,7 @@ Time entry related to project.
 - `timeCode`: string, nullable — Time code
 - `timeCodeName`: string, nullable — Time code name
 - `status`: string, nullable — Status [Active, Approved, Draft]
-- `externalIds`: List<[`OmniumExternalId`](OmniumExternalId.md)>, nullable, max length 250 — List of external ids connected to the time entry
+- `externalIds`: List<[`OmniumExternalId`](OmniumExternalId.md)>, nullable — List of external ids connected to the time entry
 
 **Used directly by endpoints in:**
 

@@ -16,9 +16,9 @@ Address class
 - `postalCode`: string, nullable — Postal / ZIP code
 - `regionCode`: string, nullable — Region code (optional)
 - `regionName`: string, nullable — Region name (optional)
-- `purposes`: List<string>, nullable, max length 250 — Home/Billing/Invoice/++. This should not be set from a text field, but be selected from a set of configurable options.
+- `purposes`: List<string>, nullable — Home/Billing/Invoice/++. This should not be set from a text field, but be selected from a set of configurable options.
 - `externalId`: string, nullable — Optional property - used for mapping addresses to other external systems
 - `email`: string, nullable — Optional property - Email address on billing address
 - `phone`: string, nullable — Optional property - Phone number on billing address
 - `locationName`: string, nullable — Name of location
-- `properties`: List<[`OmniumPropertyItem`](OmniumPropertyItem.md)>, nullable, max length 250 — Address properties, (key values)
+- `properties`: List<[`OmniumPropertyItem`](OmniumPropertyItem.md)>, nullable — Address properties, (key values)

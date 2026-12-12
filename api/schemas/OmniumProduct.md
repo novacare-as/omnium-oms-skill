@@ -2,10 +2,6 @@
 
 **Fields:**
 
-- `isSku`: boolean — True if product is stock keeping unit / product that can be sold. Should always be set to true for products without variants and false for products with variants.
-- `parentId`: string, nullable — The ParentId should only be set for products that has a third product level, which is above product and variant. For instance, if you have a product 'Awesome Sweater' that comes in 5 colors which each has 3 sizes, you should store this as five products with three variants each. You could then populate 'ParentId' in order to group the five products together.
-- `variants`: List<[`OmniumProductVariant`](OmniumProductVariant.md)>, nullable, max length 200 — List of variants
-- `isLocalProduct`: boolean, nullable — Only relevant when IsLocalProductsEnabled is enabled in productSettings. When enabled, both 'IsLocalProduct' must be activated and the user must have access to a selected store in order to edit the product
 - `id`: string, nullable — Required for products: Product unique ID. If your product catalog has multiple languages, the ID should be set with the following convention {ProductId}_{Language} ('12345_en'). For variants, the ID will be populated from SkuID, and should not be set manually. Valid format: Only letters (a-z, A-Z), digits (0-9), hyphens (-), and underscores (\_). Regex pattern: ^[a-zA-Z0-9\-_]+$
 - `skuId`: string, nullable — Product unique SKU (but equal for all language versions). This should only be set for variants, or if the product itself is sellable and is stored with 'IsSku=true' and has no variants.
 - `ean`: string, nullable, **deprecated** — EAN code
@@ -24,10 +20,10 @@
 - `catalog`: string, nullable — Label to categorize or group products. In Omnium this is used to show statistics grouped by this label. (This property is unrelated to the category tree.)
 - `mainCategoryId`: string, nullable — This is the main category for the product, and should be one of the CategoryIds in Categories. If Catalog is not used, this category's name will be used as grouping in statistics. If the main category is missing from the category list, it will automatically be added.
 - `mainCategoryName`: string, nullable — Calculated field: If MainCategoryId is given, and exists as a category in Omnium, this property will be overwritten by the name of that category.
-- `categories`: List<[`OmniumProductCategory`](OmniumProductCategory.md)>, nullable, max length 500 — Product categories. If category enrichment is turned on, only CategoryId are required when adding or updating products. The other information will be populated from the already existing category with the same id.
+- `categories`: List<[`OmniumProductCategory`](OmniumProductCategory.md)>, nullable — Product categories. If category enrichment is turned on, only CategoryId are required when adding or updating products. The other information will be populated from the already existing category with the same id.
 - `mainImageUrl`: string, nullable — Product main image url. If not set, this will be populated from the product assets, using the asset which has 'IsMainImage="true"' set. If none are set, the first asset in the list is selected.
-- `assets`: List<[`OmniumAsset`](OmniumAsset.md)>, nullable, max length 250 — Product media files
-- `seoInformation`: List<[`OmniumSeoInfo`](OmniumSeoInfo.md)>, nullable, **deprecated**, max length 250 — Product information for search engine optimization Obsolete - Use SeoInfo instead
+- `assets`: List<[`OmniumAsset`](OmniumAsset.md)>, nullable — Product media files
+- `seoInformation`: List<[`OmniumSeoInfo`](OmniumSeoInfo.md)>, nullable, **deprecated** — Product information for search engine optimization Obsolete - Use SeoInfo instead
 - `seoInfo`: [`OmniumSeoInfo`](OmniumSeoInfo.md)
 - `entryType`: string, nullable, **deprecated** — Product entry type
 - `isBundle`: boolean — True if product is a bundle of other products (unlike package, price is sum of components)
@@ -35,30 +31,30 @@
 - `isPackage`: boolean — True if product is package of other products (unlike bundle, price is specified for package)
 - `preventPackageSplit`: boolean, nullable — Controls whether this package/bundle's components may be allocated to different warehouses. True: components always ship together. False: components may be split, though components linked via ShipTogetherWithComponentId still stay together. Null: the allocation flow's default applies.
 - `isWriteProtected`: boolean — True if product is write protected by user. PIM integrations should not override product information.
-- `errors`: List<[`OmniumEntityError`](OmniumEntityError.md)>, nullable, max length 250 — A list of errors (or warnings) for the product. Typically this is used in integrations where there was a problem export products. The errors are searchable and displayed in Omnium's UI
+- `errors`: List<[`OmniumEntityError`](OmniumEntityError.md)>, nullable — A list of errors (or warnings) for the product. Typically this is used in integrations where there was a problem export products. The errors are searchable and displayed in Omnium's UI
 - `isInStock`: boolean — Calculated: This is populated automatically by default based on inventory and updated by a scheduled task which updates the products every 30 minutes.
 - `availableInventory`: number (decimal) — Calculated: Number of items available in stock. If this is a product with variants, it will be a sum of all variants. This is populated automatically by default based on inventory and updated by a scheduled task which updates the products every 30 minutes.
 - `inventory`: List<[`OmniumProductInventory`](OmniumProductInventory.md)>, nullable — Calculated: This is populated automatically by default based on inventory and updated by a scheduled task which updates the products every 30 minutes. The inventory list contains inventory information for each warehouse(store) defined in Omnium
 - `inventoryStatus`: string, nullable — Status of current inventory, based on AvailableInventory. Could be 'OutOfStock', 'LowInStock' or 'HighInStock'
-- `omniStock`: List<string>, nullable, max length 1000 — Calculated: List of store IDs where this product is available online (has stock and meets business rules for online sales)
-- `omniStockLevels`: List<[`OmniumOmniStockLevel`](OmniumOmniStockLevel.md)>, nullable, max length 1000 — Calculated: Stock levels per store, used for online availability.
-- `warehouseInventories`: List<[`OmniumWarehouseInventory`](OmniumWarehouseInventory.md)>, nullable, **deprecated**, max length 250 — Warehouse inventories Obsolete - Use Inventory api endpoint instead
-- `catalogNodes`: List<string>, nullable, max length 250 — Catalog nodes/categories. Simple list of strings of category names. Consider using the Categories property instead as this also contains IDs and category metadata.
+- `omniStock`: List<string>, nullable — Calculated: List of store IDs where this product is available online (has stock and meets business rules for online sales)
+- `omniStockLevels`: List<[`OmniumOmniStockLevel`](OmniumOmniStockLevel.md)>, nullable — Calculated: Stock levels per store, used for online availability.
+- `warehouseInventories`: List<[`OmniumWarehouseInventory`](OmniumWarehouseInventory.md)>, nullable, **deprecated** — Warehouse inventories Obsolete - Use Inventory api endpoint instead
+- `catalogNodes`: List<string>, nullable — Catalog nodes/categories. Simple list of strings of category names. Consider using the Categories property instead as this also contains IDs and category metadata.
 - `minQuantity`: number (decimal), **deprecated** — Minimum inventory quantity (point of reordering)
 - `maxQuantity`: number (decimal), **deprecated** — Max inventory quantity (what should be in stock after new supply)
 - `weight`: number (double), nullable — Product weight in kilograms (kg)
 - `taxCategory`: string, nullable, **deprecated** — Product tax category
 - `taxGroupCode`: string, nullable — References a TaxGroup.Code in the tenant's chart of tax groups. When null, the tenant's DefaultTaxGroupCode applies (if feature is enabled). Has no effect when AccountingSettings.TaxGroupsEnabled = false.
 - `taxRate`: number (decimal), nullable — Per-product VAT rate used as a fallback when tax groups are not configured. Applied to any price that has no TaxRate of its own at save time. Tax-group resolution takes precedence when enabled.
-- `siblings`: List<string>, nullable, **deprecated**, max length 250 — List of sibling product IDs Obsolete - Use RelatedProducts instead
-- `associatedProducts`: List<string>, nullable, **deprecated**, max length 250 — Associated product IDs Obsolete - Use RelatedProducts instead
+- `siblings`: List<string>, nullable, **deprecated** — List of sibling product IDs Obsolete - Use RelatedProducts instead
+- `associatedProducts`: List<string>, nullable, **deprecated** — Associated product IDs Obsolete - Use RelatedProducts instead
 - `price`: [`OmniumPrice`](OmniumPrice.md)
-- `prices`: List<[`OmniumPrice`](OmniumPrice.md)>, nullable, max length 3000 — List of all product prices - all currencies, campaigns, customer prices etc
-- `properties`: List<[`OmniumPropertyItem`](OmniumPropertyItem.md)>, nullable, max length 500 — List of properties. Key value pairs with any non strongly typed properties.
-- `tags`: List<string>, nullable, max length 250 — List of tags.
-- `marketIds`: List<string>, nullable, max length 500 — List of available market IDs. If not set, the product will be available for all markets.
-- `storeIds`: List<string>, nullable, max length 1000 — List of available store IDs. If not set, the product will be available for all stores.
-- `marketGroupIds`: List<string>, nullable, max length 1000 — List of available market group IDs
+- `prices`: List<[`OmniumPrice`](OmniumPrice.md)>, nullable — List of all product prices - all currencies, campaigns, customer prices etc
+- `properties`: List<[`OmniumPropertyItem`](OmniumPropertyItem.md)>, nullable — List of properties. Key value pairs with any non strongly typed properties.
+- `tags`: List<string>, nullable — List of tags.
+- `marketIds`: List<string>, nullable — List of available market IDs. If not set, the product will be available for all markets.
+- `storeIds`: List<string>, nullable — List of available store IDs. If not set, the product will be available for all stores.
+- `marketGroupIds`: List<string>, nullable — List of available market group IDs
 - `language`: string, nullable — Product language code. This should match 'ProductContentLanguage' on a stored market in Omnium. Typically the values would be 'en' (english) or 'no' (norwegian).
 - `location`: string, nullable — The location of the product in the warehouse.
 - `color`: string, nullable — Product color
@@ -89,11 +85,11 @@
 - `freightClass`: string, nullable — Freight class
 - `sizeType`: string, nullable — Product size type
 - `unit`: string, nullable — Product unit, used for describing what unit the quantities are in
-- `units`: List<[`OmniumProductUnit`](OmniumProductUnit.md)>, nullable, max length 250 — List of additional units
-- `colli`: List<[`OmniumProductColli`](OmniumProductColli.md)>, nullable, max length 250 — List of colli, used for shipment
-- `relatedProducts`: List<[`OmniumRelatedProduct`](OmniumRelatedProduct.md)>, nullable, max length 250 — Related products
+- `units`: List<[`OmniumProductUnit`](OmniumProductUnit.md)>, nullable — List of additional units
+- `colli`: List<[`OmniumProductColli`](OmniumProductColli.md)>, nullable — List of colli, used for shipment
+- `relatedProducts`: List<[`OmniumRelatedProduct`](OmniumRelatedProduct.md)>, nullable — Related products
 - `season`: string, nullable — Product season
-- `badges`: List<[`OmniumProductBadge`](OmniumProductBadge.md)>, nullable, max length 250 — List of product badges or labels to display on product
+- `badges`: List<[`OmniumProductBadge`](OmniumProductBadge.md)>, nullable — List of product badges or labels to display on product
 - `sortIndex`: integer (int32), read-only — Calculated sort index
 - `sortIndexBoost`: integer (int32) — Sort index set by API / GUI
 - `sortIndexBase`: integer (int32) — Calculated sort index base set by Omnium services
@@ -108,25 +104,29 @@
 - `rentalSourceProductId`: string, nullable — The SKU ID of the original product this rental product was created from
 - `alternativeProductName`: string, nullable — Alternative product name
 - `popularityStandardSortIndex`: [`OmniumCustomSortIndex`](OmniumCustomSortIndex.md)
-- `popularitySortIndices`: List<[`OmniumCustomSortIndex`](OmniumCustomSortIndex.md)>, nullable, max length 250 — Calculated: List of market specific popularity indices
+- `popularitySortIndices`: List<[`OmniumCustomSortIndex`](OmniumCustomSortIndex.md)>, nullable — Calculated: List of market specific popularity indices
 - `cost`: number (decimal) — Product net cost
 - `costCurrency`: string, nullable — Currency code. E.g. USD, EUR, NOK
 - `costInDefaultCurrency`: number (decimal), nullable — Cost in default currency
-- `components`: List<[`OmniumProductComponent`](OmniumProductComponent.md)>, nullable, max length 250 — Product components (used when product is a package)
-- `productOptions`: List<[`OmniumProductOption`](OmniumProductOption.md)>, nullable, max length 250 — Available product options for the product
+- `components`: List<[`OmniumProductComponent`](OmniumProductComponent.md)>, nullable — Product components (used when product is a package)
+- `productOptions`: List<[`OmniumProductOption`](OmniumProductOption.md)>, nullable — Available product options for the product
 - `productType`: string, nullable — Optional: Specifies if this product is of a specific kind. An example of this is the type "ProductOption" A Product Option is a sold as an additional item or service to an other product, and is not sold by itself. Inscriptions or other types of customization could be this sort of option. It could also be a service, such as assembling, or it could be an additional item which would not make sense so sell on it's own
-- `promotionIds`: List<string>, nullable, max length 250 — Promotions associated with the product
-- `externalIds`: List<[`OmniumExternalId`](OmniumExternalId.md)>, nullable, max length 250 — List of external product IDs. Could be ids in eCommerce platform etc
-- `locationOverstock`: List<string>, nullable, max length 250 — Overstock locations (extra inventory locations)
+- `promotionIds`: List<string>, nullable — Promotions associated with the product
+- `externalIds`: List<[`OmniumExternalId`](OmniumExternalId.md)>, nullable — List of external product IDs. Could be ids in eCommerce platform etc
+- `locationOverstock`: List<string>, nullable — Overstock locations (extra inventory locations)
 - `isVirtual`: boolean, nullable — Virtual products will not affect inventory.
 - `gender`: string, nullable — Gender
 - `countryOfOrigin`: string, nullable — Country of origin
 - `customsCode`: string, nullable — Customs code for the product
-- `lowestPriceHistory`: List<[`OmniumPriceReference`](OmniumPriceReference.md)>, nullable, max length 250 — Price history: the lowest price for each market and unit. In each market the entry without a unit comes first, and the other units follow by price.
-- `assortmentCodes`: List<[`OmniumAssortmentCode`](OmniumAssortmentCode.md)>, nullable, max length 250 — Assortment codes for the product
+- `lowestPriceHistory`: List<[`OmniumPriceReference`](OmniumPriceReference.md)>, nullable — Price history: the lowest price for each market and unit. In each market the entry without a unit comes first, and the other units follow by price.
+- `assortmentCodes`: List<[`OmniumAssortmentCode`](OmniumAssortmentCode.md)>, nullable — Assortment codes for the product
 - `expectedDeliveryDate`: string (date-time), nullable — Date when the product is expected back in stock. Calculated by purchase order services, or set externally.
 - `status`: string, nullable — Status is set by Omnium. "Published" is default. When delete a product in GUI. Status will be updated to "Deleted"
 - `completionStatus`: [`OmniumCompletionStatus`](OmniumCompletionStatus.md)
+- `isSku`: boolean — True if product is stock keeping unit / product that can be sold. Should always be set to true for products without variants and false for products with variants.
+- `parentId`: string, nullable — The ParentId should only be set for products that has a third product level, which is above product and variant. For instance, if you have a product 'Awesome Sweater' that comes in 5 colors which each has 3 sizes, you should store this as five products with three variants each. You could then populate 'ParentId' in order to group the five products together.
+- `variants`: List<[`OmniumProductVariant`](OmniumProductVariant.md)>, nullable — List of variants
+- `isLocalProduct`: boolean, nullable — Only relevant when IsLocalProductsEnabled is enabled in productSettings. When enabled, both 'IsLocalProduct' must be activated and the user must have access to a selected store in order to edit the product
 
 **Used directly by endpoints in:**
 

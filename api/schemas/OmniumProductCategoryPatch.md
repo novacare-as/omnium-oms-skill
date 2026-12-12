@@ -10,11 +10,11 @@ Product category patch model for partial updates
 - `description`: string, nullable — Product category short description
 - `parentId`: string, nullable — Parent category ID
 - `language`: string, nullable — Product category language code
-- `properties`: List<[`OmniumPropertyItem`](OmniumPropertyItem.md)>, nullable, max length 250 — Properties
+- `properties`: List<[`OmniumPropertyItem`](OmniumPropertyItem.md)>, nullable — Properties
 - `keepExistingProperties`: boolean, nullable — Set to 'false' if you want to update the whole 'properties' list. If true, new properties will be added to the existing list of properties. 'True' by default.
 - `isMainCategory`: boolean, nullable — Is product category a primary category
 - `imageUrl`: string, nullable — Image Url
-- `assets`: List<[`OmniumAsset`](OmniumAsset.md)>, nullable, max length 250 — Product category media files
+- `assets`: List<[`OmniumAsset`](OmniumAsset.md)>, nullable — Product category media files
 - `keepExistingAssets`: boolean, nullable — Set to 'false' if you want to update the whole 'Assets' list. If true, new assets will be added to the existing list of assets. 'True' by default.
 - `isHidden`: boolean, nullable — True if category should be hidden to end users
 - `metaDescription`: string, nullable — Meta description

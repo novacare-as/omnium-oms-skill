@@ -15,6 +15,8 @@ Common conventions and standard error responses (429, 500) are in `api/_INDEX.md
 
 Operation ID: `CampaignsGet`
 
+**Required role:** one of `ApiOwner`, `Admin`, `PromotionAdmin`, `PromotionRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `id` | path | string | Yes | ID of the campaign to return |
@@ -31,6 +33,8 @@ Operation ID: `CampaignsGet`
 **Update an existing campaign**
 
 Operation ID: `CampaignsUpdate`
+
+**Required role:** one of `ApiOwner`, `Admin`, `PromotionAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -52,13 +56,15 @@ Operation ID: `CampaignsUpdate`
 
 Operation ID: `CampaignsDelete`
 
+**Required role:** one of `ApiOwner`, `Admin`, `PromotionAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `id` | path | string | Yes | ID of the campaign to delete |
 
 **Responses:**
 
-- 204: Success
+- 204: No Content
 - 404: [`ProblemDetails`](../../schemas/ProblemDetails.md) — Not Found
 
 ---
@@ -68,6 +74,8 @@ Operation ID: `CampaignsDelete`
 **Search for campaigns**
 
 Operation ID: `CampaignsSearch`
+
+**Required role:** one of `ApiOwner`, `Admin`, `PromotionAdmin`, `PromotionRead`.
 
 **Request body:** [`OmniumCampaignSearchRequest`](../../schemas/OmniumCampaignSearchRequest.md) — Search filters
 
@@ -84,11 +92,13 @@ Operation ID: `CampaignsSearch`
 
 Operation ID: `CampaignsCreate`
 
+**Required role:** one of `ApiOwner`, `Admin`, `PromotionAdmin`.
+
 **Request body:** [`OmniumCampaignRequest`](../../schemas/OmniumCampaignRequest.md) — Campaign data
 
 **Responses:**
 
-- 201: [`OmniumCampaign`](../../schemas/OmniumCampaign.md) — Success
+- 201: [`OmniumCampaign`](../../schemas/OmniumCampaign.md) — Created
 - 400: string — Bad Request
 
 ---
@@ -98,6 +108,8 @@ Operation ID: `CampaignsCreate`
 **Update the status of a campaign**
 
 Operation ID: `CampaignsUpdateStatus`
+
+**Required role:** one of `ApiOwner`, `Admin`, `PromotionAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -118,6 +130,8 @@ Operation ID: `CampaignsUpdateStatus`
 **Get promotion IDs linked to a campaign**
 
 Operation ID: `CampaignsGetLinkedPromotions`
+
+**Required role:** one of `ApiOwner`, `Admin`, `PromotionAdmin`, `PromotionRead`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|

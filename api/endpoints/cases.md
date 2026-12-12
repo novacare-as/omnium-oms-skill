@@ -15,6 +15,8 @@ Common conventions and standard error responses (429, 500) are in `api/_INDEX.md
 
 Operation ID: `CasesGet`
 
+**Required role:** one of `ApiOwner`, `Admin`, `CaseAdmin`, `CaseRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `id` | path | string | Yes | Case ID |
@@ -33,6 +35,8 @@ Operation ID: `CasesGet`
 
 Operation ID: `CasesDelete`
 
+**Required role:** one of `ApiOwner`, `Admin`, `CaseAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `id` | path | string | Yes | Case ID |
@@ -50,6 +54,8 @@ Operation ID: `CasesDelete`
 
 Operation ID: `CasesPost`
 
+**Required role:** one of `ApiOwner`, `Admin`, `CaseAdmin`.
+
 **Request body:** [`OmniumCase`](../schemas/OmniumCase.md) — Case to create
 
 **Responses:**
@@ -64,6 +70,8 @@ Operation ID: `CasesPost`
 **Full update of an existing case**
 
 Operation ID: `CasesPut`
+
+**Required role:** one of `ApiOwner`, `Admin`, `CaseAdmin`.
 
 **Request body:** [`OmniumCase`](../schemas/OmniumCase.md) — Case with updated values
 
@@ -81,6 +89,8 @@ Operation ID: `CasesPut`
 
 Operation ID: `CasesPatch`
 
+**Required role:** one of `ApiOwner`, `Admin`, `CaseAdmin`.
+
 **Request body:** [`OmniumCasePatch`](../schemas/OmniumCasePatch.md) — Patch with values to update
 
 **Responses:**
@@ -97,11 +107,14 @@ Operation ID: `CasesPatch`
 
 Operation ID: `CasesSearch`
 
+**Required role:** one of `ApiOwner`, `Admin`, `CaseAdmin`, `CaseRead`.
+
 **Request body:** [`OmniumCaseSearchRequest`](../schemas/OmniumCaseSearchRequest.md) — Search request
 
 **Responses:**
 
 - 200: [`OmniumCaseOmniumSearchResult`](../schemas/OmniumCaseOmniumSearchResult.md) — Search results returned
+- 400: string — Search request is missing
 
 ---
 
@@ -110,6 +123,8 @@ Operation ID: `CasesSearch`
 **Assign a case to a user**
 
 Operation ID: `CasesAssignTo`
+
+**Required role:** one of `ApiOwner`, `Admin`, `CaseAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -130,6 +145,8 @@ Operation ID: `CasesAssignTo`
 **Change the status of a case**
 
 Operation ID: `CasesChangeStatus`
+
+**Required role:** one of `ApiOwner`, `Admin`, `CaseAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|

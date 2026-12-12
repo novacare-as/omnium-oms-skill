@@ -28,6 +28,8 @@ Sample request for patching order line with lineItemId "1". Updating color and p
         ]
     }
 
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `orderId` | path | string | Yes | ID of existing order. (Required) |
@@ -46,6 +48,8 @@ Sample request for patching order line with lineItemId "1". Updating color and p
 **Cancel order line**
 
 Operation ID: `OrdersCancelOrderLine`
+
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -67,6 +71,8 @@ Operation ID: `OrdersCancelOrderLine`
 
 Operation ID: `OrdersCancelOrderLines`
 
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `sendNotifications` | query | boolean | No | If true, notification about cancellation is sent to customer |
@@ -86,6 +92,8 @@ Operation ID: `OrdersCancelOrderLines`
 **Add order line**
 
 Operation ID: `OrdersAddOrderLine`
+
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -107,6 +115,8 @@ Operation ID: `OrdersAddOrderLine`
 **Add many order lines**
 
 Operation ID: `OrdersAddManyOrderLines`
+
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -160,6 +170,8 @@ Sample request:
             ]
         }
     ]
+
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|

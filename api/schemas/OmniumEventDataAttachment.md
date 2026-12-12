@@ -1,5 +1,7 @@
 # OmniumEventDataAttachment
 
+Additional data attached to an event.
+
 **Fields:**
 
 - `value`: string, nullable — The content of the attachment (e.g. SMS text, email body)

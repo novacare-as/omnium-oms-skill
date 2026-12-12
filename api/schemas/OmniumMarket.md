@@ -22,8 +22,8 @@ Market
 - `defaultStoreId`: string, nullable — If set, this store is used as default store on new carts for this market. Prioritized over the customer's stores and the default warehouse, but not over the user's own store context.
 - `websiteUrl`: string, nullable — Public website url
 - `documentFooter`: string, nullable — Footer in documents like order receipt pdf. Used as fallback if store does not have value in DocumentFooter prop
-- `properties`: List<[`OmniumPropertyItem`](OmniumPropertyItem.md)>, nullable, max length 250 — Custom properties
-- `shipmentOptions`: List<[`OmniumShipmentOption`](OmniumShipmentOption.md)>, nullable, max length 250 — List of shipment options available for market
+- `properties`: List<[`OmniumPropertyItem`](OmniumPropertyItem.md)>, nullable — Custom properties
+- `shipmentOptions`: List<[`OmniumShipmentOption`](OmniumShipmentOption.md)>, nullable — List of shipment options available for market
 
 **Used directly by endpoints in:**
 

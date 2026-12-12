@@ -1,44 +1,109 @@
 # OmniumProductSettings
 
+Settings for products.
+
 **Fields:**
 
-- `readOnly`: boolean
-- `showFilters`: boolean
-- `rootCategoryId`: string, nullable
-- `productContentLanguages`: List<[`OmniumProductContentLanguage`](OmniumProductContentLanguage.md)>, nullable, max length 250
-- `seasonCategoryId`: string, nullable
-- `productFacets`: List<[`OmniumProductFacet`](OmniumProductFacet.md)>, nullable, max length 250
-- `hasPackages`: boolean
+- `readOnly`: boolean — When true, the UI does not let users create products or inventory counts, and hides Create SKU on the product page. Users can still edit products. The API is not affected.
+- `showFilters`: boolean — When true, product searches in the UI and the API return the facets in ProductFacets. A request can turn them off.
+- `rootCategoryId`: string, nullable — The ID of the top category. New categories without a parent go below it. Omnium does not store it on products. Empty means that categories without a parent are on the top level.
+- `productContentLanguages`: List<[`OmniumProductContentLanguage`](OmniumProductContentLanguage.md)>, nullable — The languages that products can have. Omnium adds the language code to the product ID of each language version, for example 1001_sv.
+- `seasonCategoryId`: string, nullable — The category below which the season category scheduled task makes a hidden category for each season on products. Empty means that the task does nothing.
+- `productFacets`: List<[`OmniumProductFacet`](OmniumProductFacet.md)>, nullable — The fields that product searches count in the results, for example Brand, Color or a property key.
+- `hasPackages`: boolean — When true, Omnium supports packages and bundles: it calculates bundle prices from their components in carts, and breaks packages down into component lines on orders.
 - `isProductStatisticsEnabled`: boolean — No longer used. Always false; kept so the response keeps its shape.
-- `isProductOptionsEnabled`: boolean
-- `isDefaultPriceOverridingPrices`: boolean
-- `defaultProductCostCurrency`: string, nullable
-- `currencies`: List<string>, nullable, max length 250
-- `isIncompleteProductsEnabled`: boolean
-- `isProductLanguagesEnabled`: boolean
-- `isAssortmentStoreIdRequired`: boolean
-- `isOmniumUrlProviderEnabled`: boolean
-- `omniumUrlProviderTemplate`: string, nullable
-- `priceManagement`: boolean
+- `isProductOptionsEnabled`: boolean — When true, products can have options: add-ons, such as engraving or gift wrap, linked to an option product with its own price.
+- `isDefaultPriceOverridingPrices`: boolean — When true, product Excel imports replace all prices of a product with its default price.
+- `defaultProductCostCurrency`: string, nullable — The currency for inventory value, inventory batches, kit cost and exports, and the default currency for new purchase orders and new price lists. For example NOK.
+- `currencies`: List<string>, nullable — The ISO currency codes that the UI offers in the currency lists on price lists, purchase orders, inventory batches, suppliers and products.
+- `isIncompleteProductsEnabled`: boolean — When true, users can register incomplete products: damaged or defective units, with a reason and a value reduction.
+- `isProductLanguagesEnabled`: boolean — When true, Omnium stores each product once for each content language, with the ID {productId}_{language}. The API then requires a language on products.
+- `isAssortmentStoreIdRequired`: boolean — When true, a product search limited to a store leaves out products without stores. When false, products without stores are sold in all stores.
+- `isOmniumUrlProviderEnabled`: boolean — When true, Omnium sets the URL segment and the URL of a product each time the product is saved, from the name and from OmniumUrlProviderTemplate. Omnium also fills in an empty SEO title, description and keywords.
+- `omniumUrlProviderTemplate`: string, nullable — The template for product URLs. Placeholders: {productId}, {productName}, {productLanguage} and {productCategory}. Empty means that Omnium makes no URL.
+- `priceManagement`: boolean — When true, Omnium calculates line prices, discounts, tax, shipping and totals on carts, orders and returns. When false, Omnium keeps the amounts that an external system sent.
 - `isPriceUpdateOperationDelayed`: boolean — No longer used. Always false; kept so the response keeps its shape.
-- `isVariantPricesJoined`: boolean
+- `isVariantPricesJoined`: boolean — When true, Omnium also stores imported variant prices on the product, and copies the variant prices to the product when the product is saved.
 - `isProductPriceSetToLowestVariantPrice`: boolean — If set to true, product price will be updated to the lowest variant price when the product is enriched.
 - `isUpdatePricesAlwaysMarkedAsModified`: boolean — Set to true to force price updates with new "Modified" date, even if price has not changed
-- `isLocationEqualForAllVariants`: boolean
-- `hasExternalPrices`: boolean
-- `hasCustomerSpecificPrices`: boolean
-- `isVariantSearchEnabled`: boolean
-- `relatedProductKeys`: List<string>, nullable, max length 250
-- `imageAspectRatios`: List<[`OmniumAspectRatio`](OmniumAspectRatio.md)>, nullable, max length 250
-- `isImagesAutoResizedOnUpload`: boolean
+- `isLocationEqualForAllVariants`: boolean — When true, all variants get the warehouse location of the product when the product is saved.
+- `hasExternalPrices`: boolean — When true, prices in product searches, on products and on cart and order lines come from the external price connector.
+- `hasCustomerSpecificPrices`: boolean — When true, the UI asks the user whether to load the prices of the customer when the customer of a cart with order lines changes.
+- `isVariantSearchEnabled`: boolean — When true, Omnium keeps one search document for each variant, for the variant search in the API and the in- store app. After a change, the product index must be rebuilt.
+- `relatedProductKeys`: List<string>, nullable — The types of related products, for example Accessories or SpareParts. Each key is also the translation key for the name of its tab in the UI.
+- `imageAspectRatios`: List<[`OmniumAspectRatio`](OmniumAspectRatio.md)>, nullable — The crop sizes in the image editor. Omnium also makes preview images in these sizes when IsImagesAutoResizedOnUpload is true.
+- `isImagesAutoResizedOnUpload`: boolean — When true, Omnium makes a copy in each size in ImageAspectRatios when a product gets an image from an image URL through the API or an import.
 - `imageMaxSize`: [`OmniumAspectRatio`](OmniumAspectRatio.md)
-- `assetPurposeKeys`: List<string>, nullable, max length 250
-- `defaultProperties`: List<[`OmniumDefaultPropertyItem`](OmniumDefaultPropertyItem.md)>, nullable, max length 250
-- `highlightedProperties`: List<string>, nullable, max length 250
+- `assetPurposeKeys`: List<string>, nullable — The options for the purpose of images and files on a product, for example MainImage or Lifestyle. Each value is also a translation key.
+- `defaultProperties`: List<[`OmniumInheritablePropertyItem`](OmniumInheritablePropertyItem.md)>, nullable — Properties that all products must have. When a product without the key is saved, Omnium adds a default property that has a value.
+- `highlightedProperties`: List<string>, nullable — Properties or built-in fields that the UI shows as key facts in product views.
 - `productSearchSettings`: [`OmniumProductSearchSettings`](OmniumProductSearchSettings.md)
-- `isTableStorageDisabled`: boolean
-- `productTypes`: List<[`OmniumProductTypeItem`](OmniumProductTypeItem.md)>, nullable, max length 1000
-- `tagSettings`: List<[`OmniumTagSettings`](OmniumTagSettings.md)>, nullable, max length 250
+- `isTableStorageDisabled`: boolean — When true, Omnium does not store products in Azure Table Storage, only in the search index.
+- `productTypes`: List<[`OmniumProductTypeItem`](OmniumProductTypeItem.md)>, nullable — The product types. A product type is a set of properties for the products of that type. Products refer to a type by name.
+- `tagSettings`: List<[`OmniumTagSettings`](OmniumTagSettings.md)>, nullable — Tags that users can set on products.
+- `defaultProductContentLanguageCode`: string, nullable — The product language used when the default market has no content language of its own. Empty means English when it is in the list below, otherwise the first language. Price imports also treat it as the language whose product id has no language suffix, so changing it changes which product ids receive prices.
+- `isProductCreateDisabled`: boolean — Removes New product from the product list menu. Products can still be created through the API, imports and copying.
+- `propertiesToExcludeOnCopy`: List<string>, nullable — Property keys that are dropped when a product is copied. Use for values that identify the specific product rather than describing it, so the copy does not inherit them.
+- `excludeAllExternalIdsOnCopy`: boolean — When true, no external ids at all are carried to a product copy and ExternalIdProvidersToExcludeOnCopy is not applied. Prefer this when every external id on a product identifies a record in an external system, so connectors added later are covered without anyone having to revisit this setting.
+- `externalIdProvidersToExcludeOnCopy`: List<string>, nullable — External id provider names that are dropped when a product is copied. Matched on prefix, so 'TripleTex' also covers the market specific 'TripleTex-{marketId}'. An external id points at a record in an external system, so a copy that keeps it would resolve to the original product's record there.
+- `isMainLanguageIdWithLanguageSuffix`: boolean — When true, the ID of the product in the main content language also ends with the language code, for example `1234_en`. When false, the main language version has the product ID without a suffix.
+- `brandCategoryId`: string, nullable — The brand category scheduled task makes a hidden category under this one for each brand on products, and puts the active products in it. Empty means the task does nothing.
+- `isBrandCategoryVisible`: boolean — When true, the brand categories that CreateCategoriesFromBrandScheduledTask creates are visible. They are hidden by default.
+- `separateRootCategoryColors`: boolean — Category badges on products and in product lists get a different colour for each top-level category, so categories from different trees are easy to tell apart. Only has an effect with more than one top-level category.
+- `isProductCategoryParentsAdded`: boolean — When a product is saved, all categories above its categories, up to the root, are added too. In the product editor, choosing a category also selects its parents.
+- `isProductCategoryEnriched`: boolean — When a product is saved, imported or patched, its categories are rebuilt from its category ids and the category tree, and the main category is added to the ids. When off, the categories sent with the product are stored as they are.
+- `isNonexistentCategoryIdsRemoved`: boolean — Set to true if you want to remove categoryId from product.categoryIds if the category does not exist.
+- `disablePackageAutoBreakdownOnAddProductFromOrder`: boolean — A package added with Add product on an existing order stays one line instead of being broken down into components. Carts and workflows are not affected.
+- `allocatePackagePricesToComponents`: boolean — When enabled, package component prices will be proportionally allocated from the package price, and the package line's ExtendedPrice will be set to 0 to avoid double-counting in order totals.
+- `requireProductMarket`: boolean — When a product search is limited to a market, products with no markets are left out. When off, products with no markets count as sold in every market. A search request can override this. The Jetshop export also leaves out products without a market.
+- `isAssortmentCodesRequired`: boolean — When true, the product must have an assortment that matches one of the provided assortment codes and if the product search request does not include any assortment codes, only products without assortment codes are returned.
+- `isInheritanceEnabled`: boolean — When a product is saved, the fields chosen on the Inheritance tab are copied to its variants, language versions and siblings. Users can lock or unlock inheritance per field in the product editor.
+- `isLocalProductsEnabled`: boolean — Users who are not admins see only products in the stores they have access to, and can edit only local products in those stores. Products they create become local products in their stores. Only admins can change whether a product is local.
+- `filterByActiveAsDefault`: boolean — Product searches in the UI start with the Active and Published filters selected, and users can clear them. The API is not affected.
+- `copyProductOpensEditForm`: boolean — When true, Create a copy in the product list opens the product edit form with a clone of the product instead of the copy dialog, for tenants with at most one product content language. The copy is created when the form is saved.
+- `omniumSortIndexProviderPromotionBoost`: integer (int32) — A number that Omnium adds to the sort index of a product with a promotion price when it updates the inventory status of the product. 0 adds nothing.
+- `costPriceManagement`: boolean — Omnium calculates line amounts, discounts, VAT and currency on purchase orders, using the cost currency below as the billing currency. When off, amounts are kept as sent. On by default.
+- `standardPriceListId`: string, nullable — The base price list. Products added to a price list take their prices and costs from it, and price list promotions without a source list use it. It is preselected when a price list is created or copied, and the products tab on purchase orders shows standard cost from it.
+- `requireStoreIdsForAccess`: boolean, nullable — In the search at the top of the page, users with a store selected do not see products that have no stores. Product lists and the API are not affected.
+- `isPriceMarketIgnoredOnProductSearch`: boolean — When true, product searches return the prices of all markets and stores, not only the prices for the market, the store or the customer of the search.
+- `isUsePriceCostPrice`: boolean — On the products: one cost per SKU. On the prices: each sales price carries its cost, and order lines take their cost from it. Separately: many cost prices per SKU, by market and store, written by price lists and used by the in-store app. If you change this, send all cost prices again.
+- `hasSeparatePrices`: boolean — On the products: prices are part of the product. Separately: each price is its own document, which is faster when many prices are imported or read. If you change this, send all prices again.
+- `hasSeparateCostPrices`: boolean — Enable list of cost prices on a product. The cost prices will be stored in a parent-child relation.
+- `usePriceAsAssortmentControl`: boolean — When true, prices are used for assortment filtering, so product search must use the parent/child HasChild query rather than the optimized two-query lookup. Mirrors the legacy hard-coded "Norengros" behaviour.
+- `maxSeparatePriceSize`: integer (int32), nullable — The max separate price aggregations size. Default is 100, meaning that we will get a maximum of 100 prices when fetching a product. Some customers, like Norengros (only them really) use prices as assortment, and the size can be set to 0 as they do not use the actual prices other than filtering product search
+- `useWarehouseSpecificPrices`: boolean, nullable — If true then GetDefaultPrice will try to identify a shipment.warehouseCode-specific price first and then fallback to order.storeId and other fallbacks
+- `hidePricesInUi`: boolean — Sales prices are hidden in a product's price history and details, and the price history link is hidden in the sales list. Product search and lists still show prices.
+- `hideCostPricesInListViews`: boolean — Removes the cost column from compact product tables, the full table view of the product list and the add to purchase order dialog. The product page and the in-store app still show cost.
+- `brands`: List<[`OmniumPropertyOptions`](OmniumPropertyOptions.md)>, nullable — Brands
+- `imageFileTypes`: List<[`OmniumFileTypeOptions`](OmniumFileTypeOptions.md)>, nullable — Formats users can convert product images to when they upload or edit them, with the compression quality. The default one is preselected.
+- `propertyLists`: List<[`OmniumPropertyList`](OmniumPropertyList.md)>, nullable — Named sets of property keys. A product search with `propertyListId` returns only these properties on each product, which makes responses smaller.
+- `priceListSettings`: [`OmniumPriceListSettings`](OmniumPriceListSettings.md)
+- `customsCodes`: List<[`OmniumCustomsCode`](OmniumCustomsCode.md)>, nullable — Customs codes
+- `productStatuses`: List<[`OmniumProductStatus`](OmniumProductStatus.md)>, nullable — The product statuses with their workflow steps. When the product workflow runs, Omnium runs the active steps of the status of the product. Empty means the built-in product statuses.
+- `productRatingSettings`: [`OmniumProductRatingSettings`](OmniumProductRatingSettings.md)
+- `productAlertSettings`: [`OmniumProductAlertSettings`](OmniumProductAlertSettings.md)
+- `isVariantNameDefaultOnCart`: boolean — Order lines without a name get the variant's name instead of the product's name. Product alerts use the variant name too. When off, the product name is used unless variant search is on.
+- `variantsInheritStatus`: List<string>, nullable — Inherited built-in fields
+- `productLanguagesInheritStatus`: List<string>, nullable — Inherited built-in fields
+- `siblingsInheritStatus`: List<string>, nullable — Inherited built-in fields
+- `isHtmlEditorRawByDefault`: boolean — Every HTML editor in Omnium opens in source code mode instead of the visual editor. This covers products and also notification templates, consents and offers. Users can still switch.
+- `disableIsActiveSyncForVariants`: boolean — Variants keep their own Active status when the product is activated or deactivated. A product with no active variants is still deactivated. When off, deactivating a product deactivates all its variants.
+- `syncExistingVariantsAcrossLanguages`: boolean — When a product is saved, variants that are missing on its other language versions are copied there, in both directions, and marked as copied. Only language versions that already exist are updated.
+- `assortmentCodes`: List<[`OmniumTranslationKeys`](OmniumTranslationKeys.md)>, nullable — Assortment codes
+- `isMultipleAssortmentCodesAllowed`: boolean — A product can have several valid codes at once, each with its own valid-until date. When off, the codes form a timeline: each one ends when the next starts, and Valid until is hidden.
+- `discontinuedAssortmentCodes`: List<string>, nullable — Assortment codes that mean the product is discontinued. A product saved without a Discontinued date gets the valid-from date of such a code when the code has no end date, or the save date when the code has no start date.
+- `lowestPriceHistoryDays`: integer (int32) — The number of days used for "lowest price in the last N days". It is shown on the Lowest price tab and checked by price list validation. 0 turns it off.
+- `defaultSupplierLeadTime`: integer (int32), nullable — The lead time in days for reorder suggestions when the variant, the product and the supplier have no lead time. Null means 10 days.
+- `isProductAssortmentUpdatedByPrices`: boolean — If enabled, product StoreIds, MarketIds and MarketGroupIds will be updated according to the assortment on the prices for the current product
+- `isProductAssortmentUpdatedByStoreCategories`: boolean — If enabled, product StoreIds, MarketIds and MarketGroupIds will be updated according to the categories on the store
+- `deleteExpiredPricesThreshold`: integer (int32), nullable — Number of days before expired prices will be deleted.
+- `deleteExpiredCostPricesThreshold`: integer (int32), nullable — Number of days before expired cost prices will be deleted.
+- `enableKeyValuePropertyAggregation`: boolean — When true, the product index stores product properties as a key and value lookup instead of nested objects, and product searches and facets use that lookup. Experimental.
+- `esNumberOfShard`: integer (int32), nullable — The number of shards of the product index, from 1 to 5. Null or any other value means 1. A change takes effect when the product index is reindexed.
+- `supplierSettings`: [`OmniumSupplierSettings`](OmniumSupplierSettings.md)
+- `isPricesStoredOnlyOnProduct`: boolean — Imported prices, including those for a variant, are stored only on the product, and variants are not updated. Only when prices are stored on the products.
+- `isDeleteOldDateBasedPricesOnUpdate`: boolean — When enabled, price updates with IgnoreDates will also delete old price index entries that were created with dates in their ID, preventing duplicate prices from accumulating.
+- `enrichProductPricesFromActivePriceLists`: boolean — When enabled, product enrichment (ProductEnrichmentService.Enrich) looks up the active price lists and applies any matching price list item prices and cost prices onto the product. This "self-heals" products whose price-list prices were cleared (e.g. a POST/PUT with an empty prices array) and dynamically enriches newly added/updated products whose price already exists in an active price list - without having to re-activate the whole price list. Sales prices and cost prices are applied independently: each is only enriched onto the product when it is not stored in its own index (HasSeparatePrices / HasSeparateCostPrices).
 
 **Used directly by endpoints in:**
 

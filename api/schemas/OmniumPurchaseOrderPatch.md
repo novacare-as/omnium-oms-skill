@@ -17,25 +17,25 @@ Omnium order patch object
 - `costPriceListName`: string, nullable — Display name of the selected cost price list.
 - `marketId`: string, nullable — Market ID
 - `purchaseOrderForm`: [`OmniumPurchaseOrderFormPatch`](OmniumPurchaseOrderFormPatch.md)
-- `purchaseOrderNotes`: List<[`OmniumComment`](OmniumComment.md)>, nullable, max length 250 — List of purchase order comments
-- `publicPurchaseOrderNotes`: List<[`OmniumComment`](OmniumComment.md)>, nullable, max length 250 — List of public purchase order comments
+- `purchaseOrderNotes`: List<[`OmniumComment`](OmniumComment.md)>, nullable — List of purchase order comments
+- `publicPurchaseOrderNotes`: List<[`OmniumComment`](OmniumComment.md)>, nullable — List of public purchase order comments
 - `referenceNumber`: string, nullable — Reference number of the purchase order
 - `status`: string, nullable — Status of the purchase order
 - `purchaserId`: string, nullable — ID of the purchaser
 - `purchaserName`: string, nullable — Name of the purchaser
-- `properties`: List<[`OmniumPropertyItem`](OmniumPropertyItem.md)>, nullable, max length 250 — List of properties associated with the purchase order
+- `properties`: List<[`OmniumPropertyItem`](OmniumPropertyItem.md)>, nullable — List of properties associated with the purchase order
 - `storeId`: string, nullable — ID of the store
 - `requestedDeliveryDate`: string (date-time), nullable — Requested delivery date of the purchase order
 - `origin`: string, nullable — Origin of the purchase order
 - `keepExistingListItems`: boolean, nullable — Determines behaviour when updating list where items does not have unique id (Properties). If true, new items will be added to the existing list. If false, the existing list will be replaced with the new list. 'True' by default.
 - `keepExistingOrderLines`: boolean, nullable — Determines behaviour when updating order lines. If true, new items will be added to the existing list. If false, the existing list will be replaced with the new list. 'True' by default.
-- `errors`: List<[`OmniumEntityError`](OmniumEntityError.md)>, nullable, max length 250 — List of errors on the current purchase order
-- `externalIds`: List<[`OmniumExternalId`](OmniumExternalId.md)>, nullable, max length 250 — List of external IDs. External IDs are visible in Omnium's UI and useful for display, searching and filtering on IDs originating from other systems. A typical use case could be to add the IDs from ERP/POS/E-COM systems that does not match the purchase order ID in order to simplify integration and traceability
+- `errors`: List<[`OmniumEntityError`](OmniumEntityError.md)>, nullable — List of errors on the current purchase order
+- `externalIds`: List<[`OmniumExternalId`](OmniumExternalId.md)>, nullable — List of external IDs. External IDs are visible in Omnium's UI and useful for display, searching and filtering on IDs originating from other systems. A typical use case could be to add the IDs from ERP/POS/E-COM systems that does not match the purchase order ID in order to simplify integration and traceability
 - `isDelivery`: boolean, nullable — If true, a delivery is created. All changes on the purchase order is reflected on the delivery.
 - `deliveryId`: string, nullable — If set, all the changes to the line items are reflected in this delivery
-- `tags`: List<string>, nullable, max length 250 — Purchase order tags (Used by notification filters, and for grouping / filtering purchase orders)
-- `projectIds`: List<string>, nullable, max length 250 — List of project IDs linked to this purchase order
-- `promotionIds`: List<string>, nullable, max length 250 — List of promotion IDs linked to this purchase order. Ties the order to the campaign work it is bought for, and seeds the promotion filter on the product search.
+- `tags`: List<string>, nullable — Purchase order tags (Used by notification filters, and for grouping / filtering purchase orders)
+- `projectIds`: List<string>, nullable — List of project IDs linked to this purchase order
+- `promotionIds`: List<string>, nullable — List of promotion IDs linked to this purchase order. Ties the order to the campaign work it is bought for, and seeds the promotion filter on the product search.
 
 **Used directly by endpoints in:**
 

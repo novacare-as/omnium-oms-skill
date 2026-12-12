@@ -15,6 +15,8 @@ Common conventions and standard error responses (429, 500) are in `api/_INDEX.md
 
 Operation ID: `BusinessCustomerContactPersonGetContactPersons`
 
+**Required role:** one of `ApiOwner`, `Admin`, `CustomerAdmin`, `CustomerRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `businessCustomerId` | path | string | Yes |  |
@@ -31,6 +33,8 @@ Operation ID: `BusinessCustomerContactPersonGetContactPersons`
 **Add contact person to business customer. Replace if contact person with the same id, email or phone already exists.**
 
 Operation ID: `BusinessCustomerContactPersonAddContactPerson`
+
+**Required role:** one of `ApiOwner`, `Admin`, `CustomerAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -52,12 +56,14 @@ Operation ID: `BusinessCustomerContactPersonAddContactPerson`
 
 Operation ID: `BusinessCustomerContactPersonDeleteContactPerson`
 
+**Required role:** one of `ApiOwner`, `Admin`, `CustomerAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `businessCustomerId` | path | string | Yes |  |
 | `contactPersonId` | query | string | No |  |
-| `contactPersonEmail` | query | string | No |  |
-| `contactPersonPhone` | query | string | No |  |
+| `contactPersonEmail` | query | string | No | The email address of the contact person to delete. |
+| `contactPersonPhone` | query | string | No | The phone number of the contact person. |
 
 **Responses:**
 

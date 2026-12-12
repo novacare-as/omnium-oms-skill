@@ -40,13 +40,13 @@ Information about a specific shipment product, provider(Bring, Postnord, HeltHje
 - `hideFromApi`: boolean — Not visible in public api
 - `includeGoodsDescription`: boolean — Some providers needs a description of the goods. Then this should be true
 - `externalShippingMethodName`: string, nullable — Should be used for additional ID or mapping to external systems.
-- `pickUpPoints`: List<[`OmniumPickUpPoint`](OmniumPickUpPoint.md)>, nullable, max length 250 — Pickup points returned by a provider
+- `pickUpPoints`: List<[`OmniumPickUpPoint`](OmniumPickUpPoint.md)>, nullable — Pickup points returned by a provider
 - `servicePointProvider`: string, nullable — If provider for pickUp/service points differ from ShippingGateway
 - `servicePointRequired`: boolean — If this shipment options require a pickUp/service point
 - `getServicePoints`: boolean — If we should search for pickUp/service points, based on customer address
 - `printerId`: string, nullable — Used by providers that support cloud print Only in use if shipping option require special printer, else printer id should be on store. Ask us about setup
 - `shouldParseDescription`: boolean — Used by special magento cases. Ask us if needed
-- `validOnMarkets`: List<string>, nullable, max length 250 — The markets this shipment option is valid for
+- `validOnMarkets`: List<string>, nullable — The markets this shipment option is valid for
 - `taxRate`: number (decimal) — Tax rate for the options, if differ from market tax rate. Only in used if we should calculate prices
 - `taxGroupCode`: string, nullable — VAT code (tax group) of the shipping cost. When set and the tenant uses VAT codes, shipping is charged the rate this code has for the order's store instead of TaxRate. Must be one of the tenant's VAT codes.
 - `shippingTax`: number (decimal) — Tax on shipping cost
@@ -54,9 +54,11 @@ Information about a specific shipment product, provider(Bring, Postnord, HeltHje
 - `discountedPriceTax`: number (decimal) — Discounted price tax
 - `discountedPriceExclTax`: number (decimal) — Discounted price excl tax
 - `discountAmount`: number (decimal) — Amount of discount given to the customer
-- `properties`: List<[`OmniumPropertyItem`](OmniumPropertyItem.md)>, nullable, max length 250
+- `properties`: List<[`OmniumPropertyItem`](OmniumPropertyItem.md)>, nullable — Custom properties
 - `constraints`: [`OmniumShipmentOptionConstraints`](OmniumShipmentOptionConstraints.md)
 - `cost`: [`OmniumShipmentOptionCost`](OmniumShipmentOptionCost.md)
+- `shippingProfitPercent`: number (decimal), nullable — Profit percent from shipping subtotal. For statistic purposes.
+- `returnCostDefaultEnabled`: boolean — If true, "charge return cost" will be enabled by default for this shipment type. This will override the markets "ReturnCostDefaultDisabled" setting.
 
 **Used directly by endpoints in:**
 

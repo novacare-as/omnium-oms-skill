@@ -13,8 +13,8 @@ Person class. Used for contact persons in businesses.
 - `role`: string, nullable, **deprecated** — Role in company (deprecated - use Roles instead for multiple roles support)
 - `notify`: boolean — True if this contact person receive notifications
 - `isPrimaryContact`: boolean — True if person is primary contact person for company
-- `externalIds`: List<[`OmniumExternalId`](OmniumExternalId.md)>, nullable, max length 250 — List of external contact person IDs
-- `properties`: List<[`OmniumPropertyItem`](OmniumPropertyItem.md)>, nullable, max length 250 — Contact properties, (key values)
+- `externalIds`: List<[`OmniumExternalId`](OmniumExternalId.md)>, nullable — List of external contact person IDs
+- `properties`: List<[`OmniumPropertyItem`](OmniumPropertyItem.md)>, nullable — Contact properties, (key values)
 - `id`: string, nullable — Contact person ID
 - `privateCustomerId`: string, nullable — Reference to private customer. Used to connect contact person to private customer as a private person with consents, addresses, etc.
 

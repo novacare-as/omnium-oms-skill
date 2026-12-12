@@ -15,6 +15,8 @@ Common conventions and standard error responses (429, 500) are in `api/_INDEX.md
 
 Operation ID: `RentalsGetRentalProducts`
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`, `ProductRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `storeId` | query | string | No |  |
@@ -27,9 +29,11 @@ Operation ID: `RentalsGetRentalProducts`
 
 ## `GET /api/Rentals/GetRentalSourceProducts`
 
-**Get rental source products in a certain store**
+**Get rental source products in a certain store. The skuId of a source product is the id its rental products were created from, which for rental products created from a product id is the product id.**
 
 Operation ID: `RentalsGetRentalSourceProducts`
+
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`, `ProductRead`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -51,6 +55,8 @@ When the tenant keeps rental units reserved after a return (returnBufferMinutes 
 reserved until reservedUntil, and only bookings that conflict with a rental from 'from' to 'to' are returned:
 a rental may start when a reservation ends, and must end returnBufferMinutes before the next booking starts.
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`, `ProductRead`.
+
 **Request body:** [`OmniumRentalAvailabilityRequest`](../../schemas/OmniumRentalAvailabilityRequest.md)
 
 **Responses:**
@@ -65,11 +71,17 @@ a rental may start when a reservation ends, and must end returnBufferMinutes bef
 
 Operation ID: `RentalsCreateRentalProducts`
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`, `ProductRead`.
+
 **Request body:** [`OmniumRentalProductCreateRequest`](../../schemas/OmniumRentalProductCreateRequest.md)
 
 **Responses:**
 
 - 200: [`OmniumRentalProductCreateResult`](../../schemas/OmniumRentalProductCreateResult.md) — Rental products successfully created
+- 400: [`OmniumRentalProductCreateResult`](../../schemas/OmniumRentalProductCreateResult.md) — SourceProductId is missing, or Count is not greater than 0
+- 403: [`OmniumRentalProductCreateResult`](../../schemas/OmniumRentalProductCreateResult.md) — No access to the store
+- 404: [`OmniumRentalProductCreateResult`](../../schemas/OmniumRentalProductCreateResult.md) — The source product was not found
+- 422: [`OmniumRentalProductCreateResult`](../../schemas/OmniumRentalProductCreateResult.md) — The source product id is not the SKU id of a product or variant
 
 ---
 
@@ -78,6 +90,8 @@ Operation ID: `RentalsCreateRentalProducts`
 **Get rental products by the id of the source product**
 
 Operation ID: `RentalsGetRentalProductsBySource`
+
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`, `ProductRead`.
 
 **Request body:** [`OmniumGetRentalProductsBySourceRequest`](../../schemas/OmniumGetRentalProductsBySourceRequest.md)
 
@@ -93,6 +107,8 @@ Operation ID: `RentalsGetRentalProductsBySource`
 
 Operation ID: `RentalsDeleteRentalProducts`
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`, `ProductRead`.
+
 **Request body:** [`OmniumDeleteRentalProductsRequest`](../../schemas/OmniumDeleteRentalProductsRequest.md)
 
 **Responses:**
@@ -103,15 +119,17 @@ Operation ID: `RentalsDeleteRentalProducts`
 
 ## `POST /api/Rentals/AddRentalProductToCart`
 
-**Add a rental product and deposit as line items in cart**
+**Add a rental product and its deposit as line items in cart. A rental product without a deposit price is added without a deposit.**
 
 Operation ID: `RentalsAddRentalProductToCart`
+
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`, `ProductRead`.
 
 **Request body:** [`OmniumAddRentalProductToCartRequest`](../../schemas/OmniumAddRentalProductToCartRequest.md)
 
 **Responses:**
 
-- 200: [`OmniumCart`](../../schemas/OmniumCart.md) — Rental product and deposit successfully added to cart
+- 200: [`OmniumCart`](../../schemas/OmniumCart.md) — Rental product, and deposit if requested and the product has one, successfully added to cart
 - 400: string — Bad Request
 - 404: string — Not Found
 - 409: string — The tenant keeps rental units reserved after a return, and the unit is reserved in the period or already in the cart for an overlapping period
@@ -124,6 +142,8 @@ Operation ID: `RentalsAddRentalProductToCart`
 **Add a deposit for a rental product as a line item in cart**
 
 Operation ID: `RentalsAddRentalDepositToCart`
+
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`, `ProductRead`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -143,6 +163,8 @@ Operation ID: `RentalsAddRentalDepositToCart`
 
 Operation ID: `RentalsUpdateRentalProductDailyRate`
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`, `ProductRead`.
+
 **Request body:** [`OmniumUpdateRentalProductPriceRequest`](../../schemas/OmniumUpdateRentalProductPriceRequest.md)
 
 **Responses:**
@@ -155,14 +177,15 @@ Operation ID: `RentalsUpdateRentalProductDailyRate`
 
 ## `POST /api/Rentals/UpdateRentalProductDeposit`
 
-**Update the deposit price of a rental product**
+**Update the deposit price of a rental product, or add one when the rental product has no deposit price**
 
 Operation ID: `RentalsUpdateRentalProductDeposit`
+
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`, `ProductRead`.
 
 **Request body:** [`OmniumUpdateRentalProductPriceRequest`](../../schemas/OmniumUpdateRentalProductPriceRequest.md)
 
 **Responses:**
 
-- 200: [`OmniumProduct`](../../schemas/OmniumProduct.md) — Deposit price successfully updated
+- 200: [`OmniumProduct`](../../schemas/OmniumProduct.md) — Deposit price successfully updated or added
 - 404: string — Not Found
-- 422: string — Client Error

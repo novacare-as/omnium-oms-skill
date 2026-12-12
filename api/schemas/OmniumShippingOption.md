@@ -19,8 +19,8 @@ Shipping option to use on cart / order
 - `discountedPriceExclTax`: number (decimal) — The actual shipping cost, if discounted, excl tax
 - `discountedPriceTax`: number (decimal) — Discounted price tax amount
 - `discountLabel`: string, nullable — Label for discount e.g., "Free shipping for orders above 1000 Nok"
-- `pickUpPoints`: List<[`OmniumShippingPickUpPoint`](OmniumShippingPickUpPoint.md)>, nullable, max length 250 — A list of pickUp points the customer can select from. Can be null
-- `properties`: List<[`OmniumPropertyItem`](OmniumPropertyItem.md)>, nullable, max length 250 — Custom properties
+- `pickUpPoints`: List<[`OmniumShippingPickUpPoint`](OmniumShippingPickUpPoint.md)>, nullable — A list of pickUp points the customer can select from. Can be null
+- `properties`: List<[`OmniumPropertyItem`](OmniumPropertyItem.md)>, nullable — Custom properties
 
 **Used directly by endpoints in:**
 

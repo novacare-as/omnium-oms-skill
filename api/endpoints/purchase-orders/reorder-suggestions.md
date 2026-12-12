@@ -13,6 +13,8 @@ Common conventions and standard error responses (429, 500) are in `api/_INDEX.md
 
 Operation ID: `ReorderSuggestionsGet`
 
+**Required role:** one of `ApiOwner`, `Admin`, `PurchaseOrderAdmin`, `PurchaseOrderRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `skuId` | path | string | Yes | Product SKU / Code / Variant / ID |
@@ -30,6 +32,8 @@ Operation ID: `ReorderSuggestionsGet`
 **Search and filtering of reorder suggestions**
 
 Operation ID: `ReorderSuggestionsSearch`
+
+**Required role:** one of `ApiOwner`, `Admin`, `PurchaseOrderAdmin`, `PurchaseOrderRead`.
 
 **Request body:** [`OmniumReorderSuggestionSearchRequest`](../../schemas/OmniumReorderSuggestionSearchRequest.md) — The search request contains properties for filtering reorder suggestions
 
@@ -50,6 +54,8 @@ Returns the first batch together with a scrollId. Pass the scrollId to the Scrol
 remaining batches. Every batch holds up to 1000 suggestions, and the scroll ends with the first batch that holds fewer.
 Scrolling is not intended for real time user requests, but rather for processing large amounts of data.
 
+**Required role:** one of `ApiOwner`, `Admin`, `PurchaseOrderAdmin`, `PurchaseOrderRead`.
+
 **Request body:** [`OmniumReorderSuggestionSearchRequest`](../../schemas/OmniumReorderSuggestionSearchRequest.md) — The search request contains properties for filtering reorder suggestions. Page and Take are ignored.
 
 **Responses:**
@@ -67,6 +73,8 @@ Operation ID: `ReorderSuggestionsScroll`
 
 The scroll id can be obtained from the ScrollSearch endpoint.
 
+**Required role:** one of `ApiOwner`, `Admin`, `PurchaseOrderAdmin`, `PurchaseOrderRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `id` | path | string | Yes | The scroll id is passed on the request the next batch of data from the original request. |
@@ -75,6 +83,7 @@ The scroll id can be obtained from the ScrollSearch endpoint.
 
 - 200: [`OmniumReorderSuggestionOmniumResult`](../../schemas/OmniumReorderSuggestionOmniumResult.md) — Returning the next batch of reorder suggestions
 - 404: string — Scroll does not exist or has expired
+- 503: string — Server Error
 
 ---
 
@@ -89,6 +98,8 @@ trigger a recalculation, and the recalculated suggestion is returned in the resu
 (MinQuantity, MaxQuantity, ReorderMinQuantity, Location) are persisted to the inventory item, so they
 survive the next scheduled recalculation. Changes to the sales period (AverageDailyUsageFrom / To)
 re-fetch sales data in the background - the result will not contain the recalculated suggestion.
+
+**Required role:** one of `ApiOwner`, `Admin`, `PurchaseOrderAdmin`.
 
 **Request body:** [`OmniumReorderSuggestionPatch`](../../schemas/OmniumReorderSuggestionPatch.md) — Patch request containing the identifiers and fields to update
 
@@ -109,6 +120,8 @@ Operation ID: `ReorderSuggestionsPatchMany`
 Each suggestion is identified by SkuId and WarehouseCode. Changes to fields involved in the calculation
 trigger a recalculation. Changes to the sales period (AverageDailyUsageFrom / To) re-fetch sales data in
 the background. Max 1000 patches per request.
+
+**Required role:** one of `ApiOwner`, `Admin`, `PurchaseOrderAdmin`.
 
 **Request body:** List<[`OmniumReorderSuggestionPatch`](../../schemas/OmniumReorderSuggestionPatch.md)> — List of patch requests
 

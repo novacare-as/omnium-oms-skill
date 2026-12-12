@@ -17,15 +17,15 @@ Delivery model for purchase orders
 - `estimatedTimeOfDeparture`: string (date-time), nullable — Estimated time of departure for the delivery.
 - `estimatedTimeOfArrival`: string (date-time), nullable — Estimated time of arrival for the delivery.
 - `invoiceDate`: string (date-time), nullable — Invoice date associated with the delivery.
-- `properties`: List<[`OmniumPropertyItem`](OmniumPropertyItem.md)>, nullable, max length 250 — List of properties associated with the delivery.
-- `deliveryNotes`: List<[`OmniumComment`](OmniumComment.md)>, nullable, max length 250 — List of internal comments
-- `publicDeliveryNotes`: List<[`OmniumComment`](OmniumComment.md)>, nullable, max length 250 — List of public comments
-- `suppliers`: List<string>, nullable, max length 250 — List of suppliers
-- `supplierIds`: List<string>, nullable, max length 250 — List of supplier Ids
+- `properties`: List<[`OmniumPropertyItem`](OmniumPropertyItem.md)>, nullable — List of properties associated with the delivery.
+- `deliveryNotes`: List<[`OmniumComment`](OmniumComment.md)>, nullable — List of internal comments
+- `publicDeliveryNotes`: List<[`OmniumComment`](OmniumComment.md)>, nullable — List of public comments
+- `suppliers`: List<string>, nullable — List of suppliers
+- `supplierIds`: List<string>, nullable — List of supplier Ids
 - `deliveryStatus`: string, nullable — Status of the delivery.
 - `isAutoDeliveryStatusDisabled`: boolean — Disables automatic calculation of DeliveryStatus, allowing it to be set manually
 - `orderType`: string, nullable — Purchase order type (InternalTransfer or PurchaseOrder)
-- `tags`: List<string>, nullable, max length 250 — Delivery tags (Used for grouping / filtering deliveries)
+- `tags`: List<string>, nullable — Delivery tags (Used for grouping / filtering deliveries)
 
 **Used directly by endpoints in:**
 

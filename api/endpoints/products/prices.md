@@ -18,7 +18,9 @@ Operation ID: `PricesScroll`
 NB! Only to be used when price index is enabled for tenant. Send email to support@omnium.no if you need more information.
 
             The scroll Id can be obtained from a standard search request that supports scrolling.
-            Scrolling is not intended for real time user requests, but rather for processing large amounts of data.
+            Scrolling is not intended for real time user requests, but rather for processing large amounts of data. Continue until the scroll id is null. The last batch can be empty.
+
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`, `ProductRead`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -29,6 +31,7 @@ NB! Only to be used when price index is enabled for tenant. Send email to suppor
 - 200: [`OmniumPriceOmniumResult`](../../schemas/OmniumPriceOmniumResult.md) — Success
 - 400: string — Bad Request
 - 404: string — Scroll does not exist or has expired
+- 503: string — Server Error
 
 ---
 
@@ -95,6 +98,8 @@ NB! Only to be used when price index is enabled for tenant. Send email to suppor
 
              Please note that if the total amount is larger than 1000 (or scrollSize if specified) , the response will contain a Scroll ID which can be used with the Scroll endpoint to fetch all remaining items.
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`, `ProductRead`.
+
 **Request body:** [`OmniumPriceSearchRequest`](../../schemas/OmniumPriceSearchRequest.md) — The PriceSearchRequest contains properties for filtering prices
 
 **Responses:**
@@ -158,6 +163,8 @@ exists under several products, so send ProductId for those:
 NB! Sending the SKU in "productId" does not work - the price would be silently ignored. Either leave
 "productId" out entirely and set "code" on every price, or send the real ProductId.
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`.
+
 **Request body:** List<[`OmniumPriceUpdateRequest`](../../schemas/OmniumPriceUpdateRequest.md)>
 
 **Responses:**
@@ -173,10 +180,12 @@ NB! Sending the SKU in "productId" does not work - the price would be silently i
 
 Operation ID: `PricesDeletePrices`
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`.
+
 **Request body:** List<[`OmniumPriceDeleteRequest`](../../schemas/OmniumPriceDeleteRequest.md)>
 
 **Responses:**
 
 - 200: [`OmniumPriceDeleteResult`](../../schemas/OmniumPriceDeleteResult.md) — Success
-- 204: Success
+- 204: No Content
 - 400: string — Bad Request

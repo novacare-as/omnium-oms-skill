@@ -64,6 +64,8 @@ of the document — exclude them when you only need header data.
 }
 ```
 
+**Required role:** one of `ApiOwner`, `Admin`, `PurchaseOrderAdmin`, `PurchaseOrderRead`.
+
 **Request body:** [`OmniumPurchaseOrderQueryRequest`](../schemas/OmniumPurchaseOrderQueryRequest.md) — Query request with filters, pagination, and field selection
 
 **Responses:**
@@ -112,6 +114,8 @@ Delta sync — every purchase order modified since the last run, without order l
 }
 ```
 
+**Required role:** one of `ApiOwner`, `Admin`, `PurchaseOrderAdmin`, `PurchaseOrderRead`.
+
 **Request body:** [`OmniumPurchaseOrderScrollQueryRequest`](../schemas/OmniumPurchaseOrderScrollQueryRequest.md) — Query request with filters and field selection
 
 **Responses:**
@@ -129,9 +133,9 @@ Operation ID: `PurchaseOrderQueryScrollContinuation` · **Preview**
 
 > **🧪 Preview** — early access! This endpoint is fully functional, but its shape may still change while we finalize it.
 
-Call repeatedly with the latest returned `scrollId` until it comes back null. Sessions
-expire after 10 minutes of inactivity. See `POST /api/PurchaseOrders/Query/Scroll` for the
-initiation endpoint and full request shape.
+Call repeatedly with the latest returned `scrollId` until it comes back null. The last batch
+can be empty. Sessions expire after 10 minutes of inactivity. See
+`POST /api/PurchaseOrders/Query/Scroll` for the initiation endpoint and full request shape.
 
 ### Default values are omitted
 
@@ -144,6 +148,8 @@ A field marked `nullable` in the schema has `null` as its default, so it is left
 when it is null — a nullable boolean holding `false`, or a nullable number holding `0`, is
 still returned.
 
+**Required role:** one of `ApiOwner`, `Admin`, `PurchaseOrderAdmin`, `PurchaseOrderRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `scrollId` | path | string | Yes | The scroll ID from the previous response (initial Scroll call or a prior continuation) |
@@ -151,6 +157,8 @@ still returned.
 **Responses:**
 
 - 200: [`OmniumPurchaseOrderOmniumScrollableQueryResult`](../schemas/OmniumPurchaseOrderOmniumScrollableQueryResult.md) — Scroll continuation successful
+- 404: string — Not Found
+- 503: string — Server Error
 
 ---
 
@@ -159,6 +167,8 @@ still returned.
 **Get purchase order**
 
 Operation ID: `PurchaseOrdersGetPurchaseOrder`
+
+**Required role:** one of `ApiOwner`, `Admin`, `PurchaseOrderAdmin`, `PurchaseOrderRead`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -177,6 +187,8 @@ Operation ID: `PurchaseOrdersGetPurchaseOrder`
 **Update ATP values**
 
 Operation ID: `PurchaseOrdersUpdateAtpValues`
+
+**Required role:** one of `ApiOwner`, `Admin`, `PurchaseOrderAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -197,6 +209,8 @@ Operation ID: `PurchaseOrdersUpdateAtpValues`
 Operation ID: `PurchaseOrdersPatch`
 
 Patch purchase order
+
+**Required role:** one of `ApiOwner`, `Admin`, `PurchaseOrderAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -220,6 +234,8 @@ Patch purchase order
 
 Operation ID: `PurchaseOrdersDelete`
 
+**Required role:** one of `ApiOwner`, `Admin`, `PurchaseOrderAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `purchaseOrderId` | path | string | Yes |  |
@@ -240,6 +256,8 @@ Operation ID: `PurchaseOrdersDelete`
 Operation ID: `PurchaseOrdersSearch`
 
 Search purchase orders
+
+**Required role:** one of `ApiOwner`, `Admin`, `PurchaseOrderAdmin`, `PurchaseOrderRead`.
 
 **Request body:** [`OmniumPurchaseOrderSearchRequest`](../schemas/OmniumPurchaseOrderSearchRequest.md) — Search request object for purchase orders
 
@@ -265,6 +283,8 @@ Scrolling is not intended for real time user requests, but rather for processing
                "ModifiedFrom": "2022-12-24T17:32:28Z"
             }
 
+**Required role:** one of `ApiOwner`, `Admin`, `PurchaseOrderAdmin`, `PurchaseOrderRead`.
+
 **Request body:** [`OmniumPurchaseOrderSearchRequest`](../schemas/OmniumPurchaseOrderSearchRequest.md)
 
 **Responses:**
@@ -283,6 +303,8 @@ Operation ID: `PurchaseOrdersScroll`
 The scroll Id can be obtained from a standard search request that supports scrolling.
            Scrolling is not intended for real time user requests, but rather for processing large amounts of data.
 
+**Required role:** one of `ApiOwner`, `Admin`, `PurchaseOrderAdmin`, `PurchaseOrderRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `id` | path | string | Yes | The scroll id is passed on the request the next batch of data from the original request. |
@@ -290,6 +312,8 @@ The scroll Id can be obtained from a standard search request that supports scrol
 **Responses:**
 
 - 200: [`OmniumPurchaseOrderOmniumResult`](../schemas/OmniumPurchaseOrderOmniumResult.md) — Success
+- 404: string — Not Found
+- 503: string — Server Error
 
 ---
 
@@ -298,6 +322,8 @@ The scroll Id can be obtained from a standard search request that supports scrol
 **Add a purchase order**
 
 Operation ID: `PurchaseOrdersPost`
+
+**Required role:** one of `ApiOwner`, `Admin`, `PurchaseOrderAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -319,6 +345,8 @@ Operation ID: `PurchaseOrdersPost`
 Operation ID: `PurchaseOrdersUpdate`
 
 Update purchase order
+
+**Required role:** one of `ApiOwner`, `Admin`, `PurchaseOrderAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -342,6 +370,8 @@ Operation ID: `PurchaseOrdersUpdateMany`
 
 Update many purchase orders
 
+**Required role:** one of `ApiOwner`, `Admin`, `PurchaseOrderAdmin`.
+
 **Request body:** List<[`OmniumPurchaseOrder`](../schemas/OmniumPurchaseOrder.md)> — Purchase orders
 
 **Responses:**
@@ -358,6 +388,8 @@ Update many purchase orders
 Operation ID: `PurchaseOrdersAddPublicPurchaseOrderComment`
 
 Add public purchase order comment
+
+**Required role:** one of `ApiOwner`, `Admin`, `PurchaseOrderAdmin`, `PurchaseOrderRead`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -381,6 +413,8 @@ Operation ID: `PurchaseOrdersAddInternalPurchaseOrderComment`
 
 Add internal purchaser order comment
 
+**Required role:** one of `ApiOwner`, `Admin`, `PurchaseOrderAdmin`, `PurchaseOrderRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `purchaseOrderId` | path | string | Yes |  |
@@ -401,6 +435,8 @@ Add internal purchaser order comment
 
 Operation ID: `PurchaseOrdersGetExtendedPurchaseOrder`
 
+**Required role:** one of `ApiOwner`, `Admin`, `PurchaseOrderAdmin`, `PurchaseOrderRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `purchaseOrderId` | path | string | Yes |  |
@@ -418,6 +454,8 @@ Operation ID: `PurchaseOrdersGetExtendedPurchaseOrder`
 **Merge a purchase order into another purchase order**
 
 Operation ID: `PurchaseOrdersMerge`
+
+**Required role:** one of `ApiOwner`, `Admin`, `PurchaseOrderAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -439,6 +477,8 @@ Operation ID: `PurchaseOrdersMerge`
 **Search sales order reservations by purchase order line item ID**
 
 Operation ID: `PurchaseOrdersSearchReservations`
+
+**Required role:** one of `ApiOwner`, `Admin`, `PurchaseOrderAdmin`, `PurchaseOrderRead`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -472,6 +512,8 @@ mirroring the "Show all" toggle in the reserved-inventory dialog.
 Each purchase order is enriched with the properties hasCancelledLines, isDelivered and
 isPartiallyDelivered, computed for the given SKU. Sorted by created date, descending.
 
+**Required role:** one of `ApiOwner`, `Admin`, `PurchaseOrderAdmin`, `PurchaseOrderRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `skuId` | query | string | No | SKU / variant code |
@@ -492,6 +534,8 @@ isPartiallyDelivered, computed for the given SKU. Sorted by created date, descen
 **Split one or more purchase order lines**
 
 Operation ID: `PurchaseOrdersSplitOrderLines`
+
+**Required role:** one of `ApiOwner`, `Admin`, `PurchaseOrderAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -514,6 +558,8 @@ Operation ID: `PurchaseOrdersSplitOrderLines`
 
 Operation ID: `PurchaseOrdersCancelOrderLine`
 
+**Required role:** one of `ApiOwner`, `Admin`, `PurchaseOrderAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `purchaseOrderId` | path | string | Yes | Purchase order ID (Required) |
@@ -533,6 +579,8 @@ Operation ID: `PurchaseOrdersCancelOrderLine`
 **Cancel multiple purchase order lines**
 
 Operation ID: `PurchaseOrdersCancelOrderLines`
+
+**Required role:** one of `ApiOwner`, `Admin`, `PurchaseOrderAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|

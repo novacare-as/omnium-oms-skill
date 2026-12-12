@@ -17,6 +17,8 @@ Operation ID: `ProjectsGetAssets`
 
 Get project assets by asset IDs
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProjectAdmin`, `ProjectRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `assetIds` | query | List<string> | No |  |
@@ -37,6 +39,8 @@ Get project assets by asset IDs
 Operation ID: `ProjectsAddAsset`
 
 Add new project asset from stream
+
+**Required role:** one of `ApiOwner`, `Admin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -63,6 +67,8 @@ Operation ID: `ProjectsAddAssets`
 
 Add new project assets
 
+**Required role:** one of `ApiOwner`, `Admin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `projectId` | path | string | Yes |  |
@@ -86,6 +92,8 @@ Operation ID: `ProjectsUpdateAssets`
 
 Update existing project assets
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProjectAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `projectId` | query | string | No |  |
@@ -108,6 +116,8 @@ Operation ID: `ProjectsDeleteAssets`
 
 Delete project assets by asset IDs
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProjectAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `assetIds` | query | List<string> | No |  |
@@ -127,6 +137,8 @@ Delete project assets by asset IDs
 Operation ID: `ProjectsDeleteAssetsFromProject`
 
 Delete all assets on a project by project ID
+
+**Required role:** one of `ApiOwner`, `Admin`, `ProjectAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|

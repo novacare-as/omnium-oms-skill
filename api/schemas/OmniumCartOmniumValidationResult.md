@@ -1,12 +1,14 @@
 # OmniumCartOmniumValidationResult
 
+The result of a validation, with the validated value.
+
 **Fields:**
 
+- `isValidatedSuccessful`: boolean — When true, the validation found no errors.
+- `validationErrors`: List<[`OmniumValidationError`](OmniumValidationError.md)>, nullable — The validation errors.
+- `validationWarnings`: List<[`OmniumValidationError`](OmniumValidationError.md)>, nullable — The validation warnings.
+- `validationMessage`: string, nullable — A message about the validation.
 - `value`: [`OmniumCart`](OmniumCart.md)
-- `isValidatedSuccessful`: boolean
-- `validationErrors`: List<[`OmniumValidationError`](OmniumValidationError.md)>, nullable, max length 250
-- `validationWarnings`: List<[`OmniumValidationError`](OmniumValidationError.md)>, nullable, max length 250
-- `validationMessage`: string, nullable
 
 **Used directly by endpoints in:**
 

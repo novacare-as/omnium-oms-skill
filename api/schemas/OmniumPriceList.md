@@ -11,12 +11,12 @@ Represents a price list in the OMS.
 - `marketId`: string, nullable, **deprecated** — Identifier for the market this price list applies to (deprecated - use MarketIds or MarketGroupId instead).
 - `marketIds`: List<string>, nullable — List of market IDs this price list applies to. Replaces MarketId for multi-market support. Mutually exclusive with MarketGroupId.
 - `marketGroupId`: string, nullable — Market group ID this price list applies to. All markets in the group will be included. Mutually exclusive with MarketIds.
-- `storeIds`: List<string>, nullable, max length 1000 — List of store IDs where this price list is applicable. Limited to a maximum of 1000 store IDs.
+- `storeIds`: List<string>, nullable — List of store IDs where this price list is applicable. Limited to a maximum of 1000 store IDs.
 - `currencyCode`: string, required — The currency code for the prices in this price list
 - `costCurrencyCode`: string, nullable — Currency code for the cost price. Defaults to the same as CurrencyCode
 - `costCurrencyExchangeRate`: number (decimal), nullable — The exchange rate from cost currency to the currency for the price list. If not given, it will be calculated and set to today's exchange rate.
-- `customerIds`: List<string>, nullable, max length 250 — List of customer IDs this price list applies to. Limited to a maximum of 250 customer IDs.
-- `customerGroups`: List<[`OmniumCustomerGroupReference`](OmniumCustomerGroupReference.md)>, nullable, max length 250 — List of customer groups eligible for this price list. Limited to a maximum of 250 customer groups.
+- `customerIds`: List<string>, nullable — List of customer IDs this price list applies to. Limited to a maximum of 250 customer IDs.
+- `customerGroups`: List<[`OmniumCustomerGroupReference`](OmniumCustomerGroupReference.md)>, nullable — List of customer groups eligible for this price list. Limited to a maximum of 250 customer groups.
 - `validFrom`: string (date-time), nullable — The start date and time from which the price list is valid.
 - `validTo`: string (date-time), nullable — The end date and time until which the price list is valid. If null, the price list does not expire.
 - `costPriceValidFrom`: string (date-time), nullable — Optional start date for cost prices. Allows the buying window to differ from the selling window (e.g. a store buying stock earlier than the campaign sells). If null, ValidFrom is used.
@@ -40,8 +40,8 @@ Represents a price list in the OMS.
 - `purchaseDiscountPercentage`: number (decimal) — Only relevant for configurable products when calculating cost price from inputted list price
 - `isPriceEditable`: boolean — Allow editing the calculated prices which are disabled by default
 - `useLatestExchangeRateForCost`: boolean — When enabled, the latest available currency exchange rate is always used to calculate the cost
-- `supplierId`: string, nullable
-- `tags`: List<string>, nullable, max length 250 — Tags for categorizing/labeling price lists (e.g. "Last Chance", "Clearance"). Downstream systems can use these tags for display logic.
+- `supplierId`: string, nullable — The ID of the supplier of the price list.
+- `tags`: List<string>, nullable — Tags for categorizing/labeling price lists (e.g. "Last Chance", "Clearance"). Downstream systems can use these tags for display logic.
 - `isStoreCostPriceEnabled`: boolean — Enable store cost pricing with separate market/store group dimensions
 - `storeCostPriceMarketIds`: List<string>, nullable — Market IDs for store cost price dimension
 - `storeCostPriceStoreGroupIds`: List<string>, nullable — Store group IDs for store cost price dimension

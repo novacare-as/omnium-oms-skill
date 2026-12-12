@@ -4,11 +4,11 @@ Order form, containing shipments, payments and line items for order
 
 **Fields:**
 
-- `shipments`: List<[`OmniumShipmentPatch`](OmniumShipmentPatch.md)>, nullable, max length 250 — All order shipments
-- `lineItems`: List<[`OmniumOrderLinePatch`](OmniumOrderLinePatch.md)>, nullable, max length 1000 — All order lines / products
-- `discounts`: List<[`OmniumDiscount`](OmniumDiscount.md)>, nullable, max length 1000 — All discounts
+- `shipments`: List<[`OmniumShipmentPatch`](OmniumShipmentPatch.md)>, nullable — All order shipments
+- `lineItems`: List<[`OmniumOrderLinePatch`](OmniumOrderLinePatch.md)>, nullable — All order lines / products
+- `discounts`: List<[`OmniumDiscount`](OmniumDiscount.md)>, nullable — All discounts
 - `discountsMergeMode`: [`OmniumPatchMergeMode`](OmniumPatchMergeMode.md)
-- `payments`: List<[`OmniumPaymentPatch`](OmniumPaymentPatch.md)>, nullable, max length 250 — All order payments
+- `payments`: List<[`OmniumPaymentPatch`](OmniumPaymentPatch.md)>, nullable — All order payments
 - `paymentsMergeMode`: [`OmniumPatchMergeMode`](OmniumPatchMergeMode.md)
 - `shipmentsMergeMode`: [`OmniumPatchMergeMode`](OmniumPatchMergeMode.md)
 - `shippingDiscountTotal`: number (decimal), nullable — Total shipping discounts
@@ -16,7 +16,7 @@ Order form, containing shipments, payments and line items for order
 - `shippingSubTotalExclTax`: number (decimal), nullable — shipping cost without discounts excl tax
 - `cartName`: string, nullable — Name of cart / offer
 - `cartId`: string, nullable — ID of original cart
-- `couponCodes`: List<string>, nullable, max length 250 — List of CouponCodes added by user
+- `couponCodes`: List<string>, nullable — List of CouponCodes added by user
 - `couponCodesMergeMode`: [`OmniumPatchMergeMode`](OmniumPatchMergeMode.md)
 - `shippingTotal`: number (decimal), nullable, read-only — Total shipping cost
 - `handlingTotal`: number (decimal), nullable — Cost of handling
@@ -30,8 +30,8 @@ Order form, containing shipments, payments and line items for order
 - `authorizedPaymentTotal`: number (decimal), nullable — Total amount authorized by payment providers
 - `capturedPaymentTotal`: number (decimal), nullable — Total amount captured by payment providers
 - `creditPaymentTotal`: number (decimal), nullable — Total amount credited by payment providers
-- `properties`: List<[`OmniumPropertyItem`](OmniumPropertyItem.md)>, nullable, max length 250 — Custom properties
-- `charges`: List<[`OmniumCharge`](OmniumCharge.md)>, nullable, max length 250 — A list of additional charges for the order
+- `properties`: List<[`OmniumPropertyItem`](OmniumPropertyItem.md)>, nullable — Custom properties
+- `charges`: List<[`OmniumCharge`](OmniumCharge.md)>, nullable — A list of additional charges for the order
 - `fullRefund`: boolean, nullable — True if order should be fully refunded
 - `isPriority`: boolean, nullable — Possible to mark the order with priority
 - `chargeShipmentCostAmount`: number (decimal), nullable — Patch amount for shipment cost charged the customer

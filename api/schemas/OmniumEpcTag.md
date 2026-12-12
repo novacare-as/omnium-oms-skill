@@ -28,9 +28,9 @@ products (skuId/GTIN), deliveries and orders - inventory quantities never depend
 - `orderId`: string, nullable — Sales order the tagged item was sold on.
 - `sscc`: string, nullable — SSCC of the pallet/case the tag was announced or received under.
 - `batchId`: string, nullable — Import or registration batch the tag was written in, e.g. one upload from a handheld. Lets a whole batch be listed, counted or deleted.
-- `labels`: List<string>, nullable, max length 50 — Free-form keyword labels, e.g. which import rule matched the tag. Filterable and countable.
+- `labels`: List<string>, nullable — Free-form keyword labels, e.g. which import rule matched the tag. Filterable and countable.
 - `verification`: [`OmniumEpcTagVerification`](OmniumEpcTagVerification.md)
-- `properties`: List<[`OmniumPropertyItem`](OmniumPropertyItem.md)>, nullable, max length 250 — Custom properties (key values), e.g. TID or reader metadata.
+- `properties`: List<[`OmniumPropertyItem`](OmniumPropertyItem.md)>, nullable — Custom properties (key values), e.g. TID or reader metadata.
 
 **Used directly by endpoints in:**
 
