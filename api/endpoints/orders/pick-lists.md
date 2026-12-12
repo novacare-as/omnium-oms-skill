@@ -17,6 +17,8 @@ Operation ID: `PickListSearch`
 
 Search pickLists.
 
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`, `OrderRead`.
+
 **Request body:** [`OmniumPickListSearchRequest`](../../schemas/OmniumPickListSearchRequest.md)
 
 **Responses:**
@@ -33,6 +35,8 @@ Search pickLists.
 Operation ID: `PickListGet`
 
 Get pickList.
+
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`, `OrderRead`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -52,6 +56,8 @@ Get pickList.
 Operation ID: `PickListPatchPickList`
 
 Patch pickLists.
+
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`, `OrderRead`.
 
 **Request body:** [`OmniumPickListPatch`](../../schemas/OmniumPickListPatch.md)
 

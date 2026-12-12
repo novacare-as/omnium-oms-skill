@@ -4,8 +4,8 @@ Product options view model, containing both product options and the reference pr
 
 **Fields:**
 
-- `productOptionViewModels`: List<[`OmniumProductOptionViewModel`](OmniumProductOptionViewModel.md)>, nullable, max length 250 — List of product options
-- `products`: List<[`OmniumProduct`](OmniumProduct.md)>, nullable, max length 250 — Referenced product(s) from the product options
+- `productOptionViewModels`: List<[`OmniumProductOptionViewModel`](OmniumProductOptionViewModel.md)>, nullable — List of product options
+- `products`: List<[`OmniumProduct`](OmniumProduct.md)>, nullable — Referenced product(s) from the product options
 
 **Used directly by endpoints in:**
 

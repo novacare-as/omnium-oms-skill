@@ -15,6 +15,8 @@ Common conventions and standard error responses (429, 500) are in `api/_INDEX.md
 
 Operation ID: `TimeEntriesGetTimeEntriesForProject`
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProjectAdmin`, `ProjectRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `projectId` | path | string | Yes |  |
@@ -36,6 +38,8 @@ Operation ID: `TimeEntriesSearch`
 
 Search time entries.
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProjectAdmin`, `ProjectRead`.
+
 **Request body:** [`OmniumTimeEntrySearchRequest`](../../schemas/OmniumTimeEntrySearchRequest.md) — Search request object for finding time entries
 
 **Responses:**
@@ -53,6 +57,8 @@ Operation ID: `TimeEntriesAdd`
 
 Add/update a time entry. When a time entry with the given id exists, a CostRate or BillingRate that is not sent keeps its stored value.
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProjectAdmin`.
+
 **Request body:** [`OmniumTimeEntry`](../../schemas/OmniumTimeEntry.md) — Omnium TimeEntry object
 
 **Responses:**
@@ -67,6 +73,8 @@ Add/update a time entry. When a time entry with the given id exists, a CostRate 
 **Delete time entries**
 
 Operation ID: `TimeEntriesDelete`
+
+**Required role:** one of `ApiOwner`, `Admin`, `ProjectAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -85,6 +93,8 @@ Operation ID: `TimeEntriesDelete`
 **Delete time entries**
 
 Operation ID: `TimeEntriesDeleteMany`
+
+**Required role:** one of `ApiOwner`, `Admin`, `ProjectAdmin`.
 
 **Request body:** List<string> — Ids of objects to delete
 

@@ -10,7 +10,7 @@ A store can have a **sales budget**: the expected sales for each day, including 
 
 *   The **Budget** tab when you edit a store in the Omnium UI, where the budget is typed or pasted day by day.
 *   Three dashboard gadgets in the Omnium UI: **Budget status**, **Sales against budget** and **Budget by store**.
-*   Four gadgets on the Quick Access dashboard of Omnium In-Store: **Budget**, **Sales against budget**, **Budget per day** and **Budget by store**.
+*   Five gadgets on the Quick Access dashboard of Omnium In-Store: **Budget**, **Sales against budget**, **Budget per day**, **Budget by store** and **Sales per salesperson**.
 
 The OMS and Omnium In-Store read the same comparison, so they show the same figures for the same stores and period. Nothing changes for a tenant until someone enters a budget, and no tenant setting is needed to turn the feature on.
 
@@ -20,7 +20,7 @@ The sales budget has no public API yet. Budgets are entered in the Omnium UI onl
 
 ## The budget data model
 
-The budget is stored per store and per month, separately from the store itself, so a year of budgets does not make the store larger.
+The budget is stored per store and per month, separately from the store itself, so a year of budgets does not make the store larger. When a store is deleted, its budgets are deleted with it.
 
 | Concept | Description |
 | --- | --- |
@@ -66,7 +66,7 @@ The comparison works per store and per day, then adds up the stores.
 
 **Today** is shown on its own: today's sales so far against today's budget. Today is never part of the share and never gets a color.
 
-**Projection** is the share of budget times the budget for the whole period. It answers: if the rest of the period keeps the same pace against its budget, where does it end? For several stores, the projection is the sum of each store's projection. A store with no share yet (no finished day with a budget above 0) counts with its period budget, and while no store has a share, there is no projection.
+**Projection** is the share of budget times the budget for the whole period, plus the sales already made on finished days without a budget, which no budget covers. It answers: if the rest of the period keeps the same pace against its budget, where does it end? The accumulated charts count those sales too, so the projection line starts where the sales line ends. For a finished period the projection equals the period's sales. For several stores, the projection is the sum of each store's projection. A store with no share yet (no finished day with a budget above 0) counts with its period budget and those sales, and while no store has a share, there is no projection.
 
 The share gets a fixed color in the gadgets and on the **Budget** tab:
 
@@ -82,7 +82,7 @@ The color is judged on the whole percent as shown, so a share shown as 100 % is 
 
 *   The totals include only the stores that have a budget in the period. The gadgets show how many stores have no budget.
 *   When the stores with a budget share one currency, the totals are in that currency. Otherwise each store is converted to the user's report currency at today's exchange rate.
-*   In the OMS, the gadgets follow the store selection in the top bar, cut to the stores the user has access to. In Omnium In-Store, they follow the app's store filter. With no store selected, every store the user has access to is included. For a user with access to all stores, only stores with a budget or sales in the period are listed; a user with access to a limited set of stores sees all of them listed.
+*   In the OMS, the gadgets follow the store selection in the top bar, cut to the stores the user has access to. In Omnium In-Store, they follow the app's store filter. With no store selected, every store the user has access to is included, and only stores with a budget or sales in the period are listed and counted as stores without a budget. A selection that holds none of the user's stores counts as no selection; the scope never reaches stores the user has no access to.
 
 ### Example
 
@@ -119,15 +119,17 @@ The **Budget** tab is guarded by its own function, **Store budget** (`storeBudge
 
 | Access level | What the user can do |
 | --- | --- |
-| Read | See the **Budget** tab and the budget and sales on it |
+| Read | See the **Budget** tab and the budget and sales on it, and the figures in the budget gadgets in the OMS and in Omnium In-Store |
 | Update | Change and save the budget |
 
 The function is inherited: until an administrator changes it, each role has the same access to the budget as it has to the store, so a role that can only read stores sees the budget but cannot change it. On the **Functions** tab, a role is turned on or off for **Store budget**; a role that is turned on gets both Read and Update. A user can only see or change the budget of stores the user has access to.
 
+On a tenant whose access rights do not have the function yet, **Store budget** shows on the **Functions** tab as **Not added**. Choose **Add** to add it with the roles of the store page, or **Off** to add it turned off for all roles.
+
 ### Who sees the gadgets
 
-*   **OMS dashboard gadgets** belong to the `ordercharts` tenant access area, the same as the other sales gadgets. A tenant whose access rights include `ordercharts` (or `allgadgets`) has them in the gadget picker. Any user who can add these gadgets sees the figures for the stores the user has access to; the **Store budget** right is not needed to read the gadgets.
-*   **Omnium In-Store gadgets** need a role that can read orders, the same as the other dashboard gadgets in the app, and show the stores the user has access to. They need an app release that has them; an older app shows nothing where a synced layout has a budget gadget.
+*   **OMS dashboard gadgets** belong to the `ordercharts` tenant access area, the same as the other sales gadgets. On a tenant whose access rights include `ordercharts` (or `allgadgets`), the gadget picker offers them to the users who have Read on **Store budget**, as the **Budget** tab needs. The figures need the same right and cover the stores the user has access to. A user without it who opens a dashboard that already holds a budget gadget, for example a shared dashboard, sees "You do not have access to sales budgets." in the gadget.
+*   **Omnium In-Store gadgets** need Read on **Store budget** as well, on top of a role that can read orders, and show the stores the user has access to. Without the right, the In-Store API answers 403 and the gadget shows "You do not have access to sales budgets." with no retry. Roles a user has through a role group count, as in the OMS. A session that is signed in with API credentials instead of a person has no roles from the access rights, so it only gets the budget when the API user has the Admin role. The gadgets need an app release that has them; an older app shows nothing where a synced layout has a budget gadget.
 
 * * *
 

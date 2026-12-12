@@ -18,7 +18,7 @@ Class for Gift card payment
 - `closed`: string (date-time), nullable — Date for when the gift card was closed
 - `modified`: string (date-time), nullable — Last modified date
 - `created`: string (date-time), nullable — Gift card created date
-- `externalIds`: List<[`OmniumExternalId`](OmniumExternalId.md)>, nullable, max length 250 — External ids
+- `externalIds`: List<[`OmniumExternalId`](OmniumExternalId.md)>, nullable — External ids
 - `marketId`: string, nullable — The market the gift card originates from.
 - `transactions`: List<[`OmniumGiftCardTransaction`](OmniumGiftCardTransaction.md)>, nullable — Transactions, used to show the history of the gift card.
 

@@ -15,6 +15,8 @@ Common conventions and standard error responses (429, 500) are in `api/_INDEX.md
 
 Operation ID: `TriggersPost`
 
+**Required role:** one of `ApiOwner`, `Admin`.
+
 **Request body:** [`OmniumTriggerRequest`](../schemas/OmniumTriggerRequest.md)
 
 **Responses:**

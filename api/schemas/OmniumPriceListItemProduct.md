@@ -1,5 +1,7 @@
 # OmniumPriceListItemProduct
 
+Product data on a price list item, copied from the product.
+
 **Fields:**
 
 - `supplierId`: string, nullable — The supplier id from the product

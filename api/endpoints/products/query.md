@@ -130,6 +130,8 @@ Image and asset URLs follow the first entry of the top-level `marketIds` (the av
 market): when the tenant has per-market CDN settings, that market's CDN host is used.
 `priceContext` never affects asset URLs — it scopes prices only.
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`, `ProductRead`.
+
 **Request body:** [`OmniumProductQueryRequest`](../../schemas/OmniumProductQueryRequest.md) — Query request with filters, market/store context, pagination, and field selection
 
 **Responses:**
@@ -192,6 +194,8 @@ idempotent replication pipeline:
 }
 ```
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`, `ProductRead`.
+
 **Request body:** [`OmniumProductScrollQueryRequest`](../../schemas/OmniumProductScrollQueryRequest.md) — Query request with filters, market/store context, and field selection
 
 **Responses:**
@@ -222,6 +226,8 @@ A field marked `nullable` in the schema has `null` as its default, so it is left
 when it is null — a nullable boolean holding `false`, or a nullable number holding `0`, is
 still returned.
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`, `ProductRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `scrollId` | path | string | Yes | The scroll ID from the previous response (initial Scroll call or a prior continuation) |
@@ -229,3 +235,5 @@ still returned.
 **Responses:**
 
 - 200: [`OmniumProductOmniumScrollableQueryResult`](../../schemas/OmniumProductOmniumScrollableQueryResult.md) — Scroll continuation successful
+- 404: string — Not Found
+- 503: string — Server Error

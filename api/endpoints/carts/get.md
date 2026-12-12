@@ -15,6 +15,8 @@ Common conventions and standard error responses (429, 500) are in `api/_INDEX.md
 
 Operation ID: `CartGet`
 
+**Required role:** one of `ApiOwner`, `Admin`, `CartAdmin`, `CartRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `cartId` | path | string | Yes |  |
@@ -32,6 +34,8 @@ Operation ID: `CartGet`
 
 Operation ID: `CartGetCartsByCustomer`
 
+**Required role:** one of `ApiOwner`, `Admin`, `CartAdmin`, `CartRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `customerId` | query | string | Yes |  |
@@ -48,6 +52,8 @@ Operation ID: `CartGetCartsByCustomer`
 **Returns a list of carts, support paging**
 
 Operation ID: `CartGetCarts`
+
+**Required role:** one of `ApiOwner`, `Admin`, `CartAdmin`, `CartRead`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|

@@ -11,11 +11,12 @@ Contains sales, returns, payment methods, and cash management information for a 
 - `storeId`: string, nullable — Unique identifier of the store where this report was generated.
 - `storeName`: string, nullable — Name of the store where this report was generated.
 - `registerId`: string, nullable — Unique identifier of the register (cash register/POS terminal) that generated this report.
+- `registerDesignation`: string, nullable — The register's designation (kassabeteckning): the number its control system gave it, or the register id for a register without one. Null for reports taken before it was recorded and for reports from a connected POS system.
 - `dateCreated`: string (date-time) — Date and time when the Z-Report was created/generated.
 - `vatNumber`: string, nullable — VAT registration number or company identifier used for tax purposes.
 - `user`: string, nullable — Name of the staff member who operated the register or generated this report.
 - `address`: [`OmniumAddress`](OmniumAddress.md)
-- `currencyCode`: string, nullable — Primary currency code for this register (ISO 4217 three-letter code, e.g., "USD", "EUR", "SEK").
+- `currencyCode`: string, nullable — Primary currency code for this register (ISO 4217 three-letter code, e.g., "USD", "EUR", "SEK"). For Omnium's own Z-reports it is the currency of the store's markets, and null when the store has no markets or its markets use different currencies.
 - `comment`: string, nullable — Optional comment or notes entered by staff when closing the register.
 - `discountSales`: List<[`OmniumDiscountSale`](OmniumDiscountSale.md)>, nullable — Discounts applied to sales transactions during this register period.
 - `discountRefunds`: List<[`OmniumDiscountRefund`](OmniumDiscountRefund.md)>, nullable — Discounts applied to return/refund transactions during this register period.
@@ -25,6 +26,10 @@ Contains sales, returns, payment methods, and cash management information for a 
 - `vatGroupRefunds`: List<[`OmniumVatGroupRefund`](OmniumVatGroupRefund.md)>, nullable — Refunds/returns grouped by VAT rate or tax code.
 - `receiptCount`: integer (int32) — Total number of receipts printed during this register period.
 - `drawerOpenings`: integer (int32) — Number of times the cash drawer was manually opened (excluding automatic openings during transactions).
+- `goodsSoldQuantity`: number (decimal), nullable — The quantity of goods sold: the sold units that are not a service, a gift card or a deposit. Null for reports taken before it was counted and for reports from a connected POS system.
+- `servicesSoldQuantity`: number (decimal), nullable — The quantity of services sold: shipping, subscriptions, rentals and the product types the tenant sells as a service. Null for reports taken before it was counted and for reports from a connected POS system.
+- `otherReductionCount`: integer (int32), nullable — The number of other registrations that lowered the sales: lines with an open price set below the catalog price, and sale lines with a negative amount. Returns and discounts are stated apart. Null for reports taken before they were counted.
+- `otherReductionAmount`: number (decimal), nullable — The amount the other registrations lowered the sales by, as a positive amount. See Omnium.Public.Orders.Models.ZreportModels.OmniumZReport.OtherReductionCount.
 - `sales`: [`OmniumZReportTotal`](OmniumZReportTotal.md)
 - `salesTotalNet`: number (decimal) — The net sales amount (excluding VAT/tax).
 - `salesItemsCount`: integer (int32) — Total number of individual items sold (not transactions, but actual product units).

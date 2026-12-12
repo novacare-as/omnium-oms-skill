@@ -1,5 +1,7 @@
 # OmniumEventLogCompareRequest
 
+A request to find events by their status and the status of the event before them.
+
 **Fields:**
 
 - `searchRequest`: [`OmniumEventLogSearch`](OmniumEventLogSearch.md)

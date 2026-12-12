@@ -19,6 +19,8 @@ This endpoint automatically detects bundle products and updates both the bundle 
 For bundle products, the quantity of all component items will be recalculated based on their defined ratios.
 For non-bundle products, only the individual line item quantity is updated.
 
+**Required role:** one of `ApiOwner`, `Admin`, `CartAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `cartId` | path | string | Yes | ID of existing cart. (Required) |
@@ -46,6 +48,8 @@ This endpoint automatically detects bundle products and updates both the bundle 
 For bundle products, the quantity of all component items will be recalculated based on their defined ratios.
 For non-bundle products, only the individual line item quantity is updated.
 
+**Required role:** one of `ApiOwner`, `Admin`, `CartAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `cartId` | path | string | Yes | ID of existing cart. (Required) |
@@ -70,6 +74,8 @@ For non-bundle products, only the individual line item quantity is updated.
 
 Operation ID: `CartUpdateCartSelectedUnitQuantityBySku`
 
+**Required role:** one of `ApiOwner`, `Admin`, `CartAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `cartId` | path | string | Yes | ID of existing cart. (Required) |
@@ -93,6 +99,8 @@ Operation ID: `CartUpdateCartSelectedUnitQuantityBySku`
 
 Operation ID: `CartUpdateCartSelectedUnitQuantityByOrderLineId`
 
+**Required role:** one of `ApiOwner`, `Admin`, `CartAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `cartId` | path | string | Yes | ID of existing cart. (Required) |
@@ -115,6 +123,8 @@ Operation ID: `CartUpdateCartSelectedUnitQuantityByOrderLineId`
 **Delete item from cart**
 
 Operation ID: `CartDeleteLineItem`
+
+**Required role:** one of `ApiOwner`, `Admin`, `CartAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|

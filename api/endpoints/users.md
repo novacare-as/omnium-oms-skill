@@ -15,6 +15,8 @@ Common conventions and standard error responses (429, 500) are in `api/_INDEX.md
 
 Operation ID: `RoleGet`
 
+**Required role:** one of `ApiOwner`, `Admin`, `UserAdmin`, `UserRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `roleId` | path | string | Yes |  |
@@ -31,6 +33,8 @@ Operation ID: `RoleGet`
 **Delete a role**
 
 Operation ID: `RoleDelete`
+
+**Required role:** one of `ApiOwner`, `Admin`, `UserAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -50,6 +54,8 @@ Operation ID: `RoleDelete`
 
 Operation ID: `RoleGetAll`
 
+**Required role:** one of `ApiOwner`, `Admin`, `UserAdmin`, `UserRead`.
+
 **Responses:**
 
 - 200: List<[`OmniumRole`](../schemas/OmniumRole.md)> — Success
@@ -63,11 +69,13 @@ Operation ID: `RoleGetAll`
 
 Operation ID: `RoleAdd`
 
+**Required role:** one of `ApiOwner`, `Admin`, `UserAdmin`.
+
 **Request body:** [`OmniumRole`](../schemas/OmniumRole.md)
 
 **Responses:**
 
-- 201: [`OmniumRole`](../schemas/OmniumRole.md) — Success
+- 201: [`OmniumRole`](../schemas/OmniumRole.md) — Created
 - 400: string — Bad Request
 
 ---
@@ -77,6 +85,8 @@ Operation ID: `RoleAdd`
 **Update a role**
 
 Operation ID: `RoleUpdate`
+
+**Required role:** one of `ApiOwner`, `Admin`, `UserAdmin`.
 
 **Request body:** [`OmniumRole`](../schemas/OmniumRole.md)
 
@@ -93,11 +103,13 @@ Operation ID: `RoleUpdate`
 
 Operation ID: `UserAdd`
 
+**Required role:** one of `ApiOwner`, `Admin`, `UserAdmin`.
+
 **Request body:** [`OmniumUserModel`](../schemas/OmniumUserModel.md) — The user object
 
 **Responses:**
 
-- 201: Success
+- 201: Created
 - 400: string — Bad Request
 
 ---
@@ -108,11 +120,13 @@ Operation ID: `UserAdd`
 
 Operation ID: `UserPut`
 
+**Required role:** one of `ApiOwner`, `Admin`, `UserAdmin`.
+
 **Request body:** [`OmniumUserModel`](../schemas/OmniumUserModel.md) — The user object
 
 **Responses:**
 
-- 201: Success
+- 201: Created
 - 400: string — Bad Request
 
 ---
@@ -122,6 +136,8 @@ Operation ID: `UserPut`
 **Get an omnium user.**
 
 Operation ID: `UserGet`
+
+**Required role:** one of `ApiOwner`, `Admin`, `UserAdmin`, `UserRead`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -140,6 +156,8 @@ Operation ID: `UserGet`
 **Patch user - update only values in request**
 
 Operation ID: `UserPatchUser`
+
+**Required role:** one of `ApiOwner`, `Admin`, `UserAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -160,6 +178,8 @@ Operation ID: `UserPatchUser`
 
 Operation ID: `UserDelete`
 
+**Required role:** one of `ApiOwner`, `Admin`, `UserAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `id` | path | string | Yes |  |
@@ -178,6 +198,8 @@ Operation ID: `UserDelete`
 Operation ID: `UserGetAll`
 
 Valid sort orders: UserAscending, UserDescending, CreatedAscending, CreatedDescending, LastLoginAscending, LastLoginDescending, FirstnameLastnameEmail
+
+**Required role:** one of `ApiOwner`, `Admin`, `UserAdmin`, `UserRead`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|

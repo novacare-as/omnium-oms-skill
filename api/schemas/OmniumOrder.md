@@ -17,13 +17,13 @@ Omnium order object
 - `marketId`: string, nullable — Market ID e.g. "US", "NOR", "SWE". This must match the value of the market(s) defined in Omnium.
 - `billingAddress`: [`OmniumOrderAddress`](OmniumOrderAddress.md)
 - `orderForm`: [`OmniumOrderForm`](OmniumOrderForm.md)
-- `orderNotes`: List<[`OmniumComment`](OmniumComment.md)>, nullable, max length 250 — Order comments, for internal use / not for customer
-- `publicOrderNotes`: List<[`OmniumComment`](OmniumComment.md)>, nullable, max length 250 — Order comments, visible for customer
+- `orderNotes`: List<[`OmniumComment`](OmniumComment.md)>, nullable — Order comments, for internal use / not for customer
+- `publicOrderNotes`: List<[`OmniumComment`](OmniumComment.md)>, nullable — Order comments, visible for customer
 - `shippingDiscountTotal`: number (decimal), **deprecated** — (OBSOLETE: Use property on OrderForm instead) Shipping discount amount
 - `shippingSubTotal`: number (decimal), **deprecated** — Total shipping cost
 - `status`: string, nullable — The current order status. This must match a status defined in the order settings in Omnium. Typical values are "New", "InProgress", "Cancelled" or "Completed".
 - `remainingPayment`: number (decimal) — CALCULATED: The remaining payment amount if the difference between the authorized amount and total amount
-- `salesPersonId`: string, nullable — Id of seller of the order - typically set to the e-mail of the user in Omnium, but could be set to any ID.
+- `salesPersonId`: string, nullable — Id of the seller of the order: the employee number of a POS employee, the e-mail of the Omnium user for orders made in the web, or any id an integration sets.
 - `salesPersonName`: string, nullable — Name of the seller of the order
 - `salesChannel`: string, nullable — Name of sales channel
 - `completed`: string (date-time), nullable — CALCULATED: Order completed date
@@ -38,12 +38,12 @@ Omnium order object
 - `updateStatusDate`: string (date-time), nullable — Date when order should be moved to next status. (Updated by UpdateOrderStatusScheduledTask)
 - `readyForPickup`: string (date-time), nullable — Calculated: When the order was set to ready for pickup. The property can be set by workflow step with name: Set ready for pickup date
 - `nextOrderStatus`: string, nullable — Status order should be moved to. (Updated by UpdateOrderStatusScheduledTask)
-- `properties`: List<[`OmniumPropertyItem`](OmniumPropertyItem.md)>, nullable, max length 250 — Custom properties
+- `properties`: List<[`OmniumPropertyItem`](OmniumPropertyItem.md)>, nullable — Custom properties
 - `paymentType`: string, nullable, **deprecated** — OBSOLETE: Use orderForm.payments instead.
 - `orderType`: string, nullable — Order type e.g. "Online", "Pos". The order type must match a order type defined in the Omnium order settings
 - `requestedAllocationProfileKey`: string, nullable — The allocation profile Omnium's allocation engine should rank plans under for this order, for example FewestShipments or Closest. Empty means the profile configured for the market.
 - `storeId`: string, nullable — The store Id identifies the store that sells the orders. Should match an ID of an existing store. A store would typically be the front end e-commerce solution, a physical store or other sales channels.
-- `returnOrderForms`: List<[`OmniumReturnOrderForm`](OmniumReturnOrderForm.md)>, nullable, max length 250 — The returns for the current order. An order could have one or multiple return order forms.
+- `returnOrderForms`: List<[`OmniumReturnOrderForm`](OmniumReturnOrderForm.md)>, nullable — The returns for the current order. An order could have one or multiple return order forms.
 - `orderOrigin`: string, nullable — The origin of the order should identify where the order was created. Typical values are "OMS", "ERP", "WEB" or "POS".
 - `lineItemsCost`: number (decimal) — Calculated: Total cost of the order. The cost price
 - `netTotal`: number (decimal) — Calculated: OrderForm total - returnForms total
@@ -52,18 +52,18 @@ Omnium order object
 - `customerContact`: string, nullable, **deprecated** — Customer contact person
 - `customerRequisition`: string, nullable — Customer requisition provided by customer
 - `contactPerson`: [`OmniumContactPerson`](OmniumContactPerson.md)
-- `externalIds`: List<[`OmniumExternalId`](OmniumExternalId.md)>, nullable, max length 250 — List of external IDs. External IDs are visible in Omnium's UI and useful for display, searching and filtering on IDs originating from other systems. A typical use case could be to add the IDs from ERP/POS/E-COM systems that does not match the order ID in order to simplify integration and traceability
+- `externalIds`: List<[`OmniumExternalId`](OmniumExternalId.md)>, nullable — List of external IDs. External IDs are visible in Omnium's UI and useful for display, searching and filtering on IDs originating from other systems. A typical use case could be to add the IDs from ERP/POS/E-COM systems that does not match the order ID in order to simplify integration and traceability
 - `isReadOnly`: boolean — If true, the order is not editable in Omnium. Typically used for completed PoS orders, historic data or orders that should never be modified.
 - `isNotificationsDisabled`: boolean — If true, Omnium's notifications will not be triggered for the order
-- `errors`: List<[`OmniumEntityError`](OmniumEntityError.md)>, nullable, max length 250 — List of errors on the current order.
-- `relatedOrders`: List<string>, nullable, max length 250 — List of related order IDs
+- `errors`: List<[`OmniumEntityError`](OmniumEntityError.md)>, nullable — List of errors on the current order.
+- `relatedOrders`: List<string>, nullable — List of related order IDs
 - `session`: string, nullable — Session code used for referencing a web session
 - `secretKey`: string, nullable — A unique secret key for the order. Can be used for secure order lookups.
-- `assets`: List<[`OmniumAsset`](OmniumAsset.md)>, nullable, max length 250 — Order assets (documents, media, files)
-- `replacementOrderIds`: List<string>, nullable, max length 250 — List of replacement order IDs for this order
+- `assets`: List<[`OmniumAsset`](OmniumAsset.md)>, nullable — Order assets (documents, media, files)
+- `replacementOrderIds`: List<string>, nullable — List of replacement order IDs for this order
 - `subscriptionId`: string, nullable — Subscription ID - used if order is part of a subscription. The Id should match an existing subscription in Omnium
-- `projectIds`: List<string>, nullable, max length 250 — Project IDs - used if order is part of projects
-- `tags`: List<string>, nullable, max length 250 — Order tags (Used by notification filters, and for grouping / filtering orders)
+- `projectIds`: List<string>, nullable — Project IDs - used if order is part of projects
+- `tags`: List<string>, nullable — Order tags (Used by notification filters, and for grouping / filtering orders)
 - `paymentTermsNet`: integer (int32), nullable — Net payment terms (in days). Used for invoice due dates.
 - `invoiceComment`: string, nullable — Invoice comment
 - `projectId`: string, nullable, **deprecated** — OBSOLETE: Use ProjectIds instead. Project ID - used if order is part of a project
@@ -82,11 +82,11 @@ Omnium order object
 - `correlationId`: string, nullable — Correlation ID for tracing
 - `isAnonymized`: boolean — Whether the order has been anonymized
 - `isReservable`: boolean, nullable — Whether the order is reservable
-- `pendingNotificationIds`: List<[`OmniumPendingNotification`](OmniumPendingNotification.md)>, nullable, max length 250 — Pending notifications that should be picked up by the notification scheduler. When the notification has been sent, the notification ID will be removed from the list.
-- `invoiceIds`: List<string>, nullable, max length 250 — List of invoice IDs associated with this order
+- `pendingNotificationIds`: List<[`OmniumPendingNotification`](OmniumPendingNotification.md)>, nullable — Pending notifications that should be picked up by the notification scheduler. When the notification has been sent, the notification ID will be removed from the list.
+- `invoiceIds`: List<string>, nullable — List of invoice IDs associated with this order
 - `documentStatus`: string, nullable — Shows which documents have been generated for the order
 - `customerOrderNumber`: string, nullable — Customer's own order number
-- `customerGroups`: List<string>, nullable, max length 250 — Customer group memberships
+- `customerGroups`: List<string>, nullable — Customer group memberships
 - `isReallocated`: boolean — Whether the order has been reallocated
 
 **Used directly by endpoints in:**

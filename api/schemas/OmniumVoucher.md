@@ -13,7 +13,7 @@ Vouchers
 - `created`: string (date-time), nullable — Created date
 - `modified`: string (date-time), nullable — Modified date
 - `expiryDate`: string (date-time), nullable — Expiry date of the Voucher
-- `externalIds`: List<[`OmniumExternalId`](OmniumExternalId.md)>, nullable, max length 250 — External IDs
+- `externalIds`: List<[`OmniumExternalId`](OmniumExternalId.md)>, nullable — External IDs
 
 **Used directly by endpoints in:**
 

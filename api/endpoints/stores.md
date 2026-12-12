@@ -15,6 +15,8 @@ Common conventions and standard error responses (429, 500) are in `api/_INDEX.md
 
 Operation ID: `StoresGet`
 
+**Required role:** one of `ApiOwner`, `Admin`, `StoreAdmin`, `StoreRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `storeId` | path | string | Yes | ID of the store to return |
@@ -32,6 +34,8 @@ Operation ID: `StoresGet`
 **Deletes a single store from the OMS**
 
 Operation ID: `StoresDelete`
+
+**Required role:** one of `ApiOwner`, `Admin`, `StoreAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -54,6 +58,8 @@ Operation ID: `StoresGetTaxGroups`
 Returns the active rows. Without validOn, every date window of a code is returned; with validOn, only the rows
 valid on that day. The list is empty when the tenant does not use tax groups. Account overrides are left out.
 
+**Required role:** one of `ApiOwner`, `Admin`, `StoreAdmin`, `StoreRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `storeId` | path | string | Yes | ID of the store |
@@ -71,6 +77,8 @@ valid on that day. The list is empty when the tenant does not use tax groups. Ac
 **Returns a list of stores**
 
 Operation ID: `StoresGetByExternalId`
+
+**Required role:** one of `ApiOwner`, `Admin`, `StoreAdmin`, `StoreRead`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -90,6 +98,8 @@ Operation ID: `StoresGetByExternalId`
 
 Operation ID: `GetAllStores`
 
+**Required role:** one of `ApiOwner`, `Admin`, `StoreAdmin`, `StoreRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `filterPublicVisible` | query | boolean | No |  |
@@ -107,6 +117,8 @@ Operation ID: `GetAllStores`
 
 Operation ID: `StoresPost`
 
+**Required role:** one of `ApiOwner`, `Admin`, `StoreAdmin`.
+
 **Request body:** [`OmniumStore`](../schemas/OmniumStore.md) — Store object that is added to the OMS
 
 **Responses:**
@@ -122,6 +134,8 @@ Operation ID: `StoresPost`
 
 Operation ID: `StoresPut`
 
+**Required role:** one of `ApiOwner`, `Admin`, `StoreAdmin`.
+
 **Request body:** [`OmniumStore`](../schemas/OmniumStore.md) — Store object that needs to be added to the OMS
 
 **Responses:**
@@ -136,6 +150,8 @@ Operation ID: `StoresPut`
 **Deletes a single store from the OMS**
 
 Operation ID: `DeleteStoreByObject`
+
+**Required role:** one of `ApiOwner`, `Admin`, `StoreAdmin`.
 
 **Request body:** [`OmniumStore`](../schemas/OmniumStore.md)
 
@@ -153,6 +169,8 @@ Operation ID: `DeleteStoreByObject`
 
 Operation ID: `StoresPatchStore`
 
+**Required role:** one of `ApiOwner`, `Admin`, `StoreAdmin`.
+
 **Request body:** [`OmniumStorePatch`](../schemas/OmniumStorePatch.md) — Store patch. Properties with value will be updated.
 
 **Responses:**
@@ -163,11 +181,30 @@ Operation ID: `StoresPatchStore`
 
 ---
 
+## `PATCH /api/Stores/PatchMany`
+
+**Patch many stores - update only the values in the request**
+
+Operation ID: `StoresPatchMany`
+
+**Required role:** one of `ApiOwner`, `Admin`, `StoreAdmin`.
+
+**Request body:** List<[`OmniumStorePatch`](../schemas/OmniumStorePatch.md)> — List of store patches. Each patch must include the store Id, and the Ids must be unique. Max 1000 stores per request. Only fields with a value are updated, the rest of the store is left unchanged. StoreRoleIds replaces the existing list of roles when set. To add a role, send the roles the store already has together with the new one.
+
+**Responses:**
+
+- 200: [`OmniumStoreUpdateResult`](../schemas/OmniumStoreUpdateResult.md) — Summary of how many stores were updated, unchanged, not found and failed
+- 400: string — The request is empty, has more than 1000 stores, or has a patch without Id or with a duplicate Id
+
+---
+
 ## `POST /api/Stores/Update`
 
 **Update existing store, replacing all properties**
 
 Operation ID: `StoresUpdate`
+
+**Required role:** one of `ApiOwner`, `Admin`, `StoreAdmin`.
 
 **Request body:** [`OmniumStore`](../schemas/OmniumStore.md) — The store object to be updated in the OMS
 
@@ -185,6 +222,8 @@ Operation ID: `StoresUpdate`
 
 Operation ID: `StoresEnrich`
 
+**Required role:** one of `ApiOwner`, `Admin`, `StoreAdmin`.
+
 **Request body:** [`OmniumStore`](../schemas/OmniumStore.md) — Store object that needs to be enriched in the OMS
 
 **Responses:**
@@ -201,6 +240,8 @@ Operation ID: `StoresEnrich`
 
 Operation ID: `StoresAddMany`
 
+**Required role:** one of `ApiOwner`, `Admin`, `StoreAdmin`.
+
 **Request body:** List<[`OmniumStore`](../schemas/OmniumStore.md)> — A list of Store objects that needs to be added to the OMS
 
 **Responses:**
@@ -215,6 +256,8 @@ Operation ID: `StoresAddMany`
 **Search stores and warehouses**
 
 Operation ID: `StoresSearchStores`
+
+**Required role:** one of `ApiOwner`, `Admin`, `StoreAdmin`, `StoreRead`.
 
 **Request body:** [`OmniumStoreSearchRequest`](../schemas/OmniumStoreSearchRequest.md) — The OmniumStoreSearchRequest contains properties for filtering stores and warehouses
 

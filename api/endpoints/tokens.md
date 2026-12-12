@@ -15,11 +15,13 @@ Common conventions and standard error responses (429, 500) are in `api/_INDEX.md
 
 Operation ID: `TokenPost`
 
+Send the credentials as JSON in the request body.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
-| `clientId` | query | string | No |  |
-| `clientSecret` | query | string | No |  |
 | `returnAsJson` | query | boolean | No |  |
+
+**Request body:** [`OmniumTokenRequest`](../schemas/OmniumTokenRequest.md)
 
 **Responses:**
 

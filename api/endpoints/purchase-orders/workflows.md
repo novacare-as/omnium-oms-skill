@@ -17,6 +17,8 @@ Operation ID: `PurchaseOrdersUpdateAndRunWorkflow`
 
 Update purchase order
 
+**Required role:** one of `ApiOwner`, `Admin`, `PurchaseOrderAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `updateAtpValues` | query | boolean | No | If true ATP providers will calculate new ATP values based on the purchase order |
@@ -48,6 +50,8 @@ Basic example on how you would update status to "Confirmed" for an existing orde
          "status": "Confirmed",
          "expectedDeliveryDate": 2024-01-01
      }
+
+**Required role:** one of `ApiOwner`, `Admin`, `PurchaseOrderAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|

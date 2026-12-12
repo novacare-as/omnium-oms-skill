@@ -15,6 +15,8 @@ Common conventions and standard error responses (429, 500) are in `api/_INDEX.md
 
 Operation ID: `RecommendationsSearchRecommendations`
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`, `ProductRead`.
+
 **Request body:** [`OmniumSearchRecommendationsRequest`](../../schemas/OmniumSearchRecommendationsRequest.md)
 
 **Responses:**
@@ -28,6 +30,8 @@ Operation ID: `RecommendationsSearchRecommendations`
 **Get top selling products recommendations**
 
 Operation ID: `RecommendationsGetTopSellingProductsRecommendations`
+
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`, `ProductRead`.
 
 **Request body:** [`OmniumGetTopSellingProductsRecommendationsRequest`](../../schemas/OmniumGetTopSellingProductsRecommendationsRequest.md)
 

@@ -15,6 +15,8 @@ Common conventions and standard error responses (429, 500) are in `api/_INDEX.md
 
 Operation ID: `ReturnsGetClaimTypes`
 
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`, `OrderRead`.
+
 **Responses:**
 
 - 200: List<[`OmniumProjectType`](../../schemas/OmniumProjectType.md)> — Success
@@ -48,6 +50,8 @@ but the changes from "orderPatch" stay saved, because the return workflow steps 
          }
      }
 
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `orderId` | path | string | Yes | The ID of the order |
@@ -68,6 +72,8 @@ but the changes from "orderPatch" stay saved, because the return workflow steps 
 **Search returns**
 
 Operation ID: `ReturnsSearchReturnOrders`
+
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`, `OrderRead`.
 
 **Request body:** [`OmniumReturnOrderSearchRequest`](../../schemas/OmniumReturnOrderSearchRequest.md)
 
@@ -237,6 +243,8 @@ Set "shipmentOrderStatus" to "New" so the exchange order's shipment enters the n
        }
     }
 
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `orderId` | path | string | Yes | The ID of the order |
@@ -275,6 +283,8 @@ Sample request to create a replacement order for a single order line
        "amountToCredit": "399.00",
     }
 
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`.
+
 **Request body:** [`OmniumReplacementRequestModel`](../../schemas/OmniumReplacementRequestModel.md) — Id of order, and order lines to replace.
 
 **Responses:**
@@ -290,6 +300,8 @@ Sample request to create a replacement order for a single order line
 **Patch Return - update only values in request**
 
 Operation ID: `ReturnsPatchReturn`
+
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|

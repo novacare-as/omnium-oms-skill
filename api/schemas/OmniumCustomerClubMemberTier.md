@@ -1,5 +1,7 @@
 # OmniumCustomerClubMemberTier
 
+The tier (level) of a customer club member.
+
 **Fields:**
 
 - `tierId`: string, nullable — Id for the tier

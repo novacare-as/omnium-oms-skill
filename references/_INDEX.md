@@ -7,12 +7,12 @@ Search this file for a keyword or jump to a topic, then read only the pages you 
 ## Topics
 
 - [Carts](#carts) (21 pages)
-- [Configuration](#configuration) (93 pages)
+- [Configuration](#configuration) (95 pages)
 - [Connectors & Plugins](#connectors--plugins) (77 pages)
 - [Customers](#customers) (14 pages)
 - [Getting Started, API Conventions & Security](#getting-started-api-conventions--security) (21 pages)
 - [Integrations](#integrations) (12 pages)
-- [Inventory](#inventory) (15 pages)
+- [Inventory](#inventory) (17 pages)
 - [Orders](#orders) (222 pages)
 - [Prices](#prices) (25 pages)
 - [Products](#products) (60 pages)
@@ -21,7 +21,7 @@ Search this file for a keyword or jump to a topic, then read only the pages you 
 - [Release notes](#release-notes) (8 pages)
 - [Stores & Markets](#stores--markets) (7 pages)
 - [Tutorials](#tutorials) (4 pages)
-- [Notifications — Email & SMS](#notifications--email--sms) (12 pages)
+- [Notifications — Email & SMS](#notifications--email--sms) (13 pages)
 
 ## Carts
 
@@ -64,12 +64,14 @@ Platform settings, scheduled tasks, GUI extensions, reports, and other configura
 ### configuration
 
 - [Configuration](configuration.md) — Platform settings, scheduled tasks, GUI extensions, reports, and other configuration options in Omnium.
+- [New Items in Access Rights](configuration/access-rights-new-items.md) — How new menu items, pages and functions from an Omnium release show up in the access rights tree, and how an administrator adds, hides or turns them off.
 - [Custom Reports](configuration/custom-reports.md) — Configure custom data export reports with flexible column mapping, data types, and role-based access control.
 - [Email Client Settings](configuration/email-client-settings.md) — Configure how Omnium sends email, through SendGrid, an SMTP server or Microsoft 365 with the Microsoft Graph API.
 - [Embedded Applications](configuration/embedded-applications.md) — Embed your own web application in the Omnium UI as a page or panel, receive user and object context through postMessage, and authenticate the user in your own application.
 - [Formatting Settings](configuration/formatting-settings.md) — Configure the default time zone, time zones per store, market and market group, culture and phone number prefix.
 - [Generic Concepts](configuration/generic.md) — This page provides an overview of generic concepts in Omnium, such as External IDs,properties and more.
 - [GUI Extensions](configuration/gui-extensions.md) — Extend the Omnium UI with custom iframes, webhook actions, and context-aware panels — without modifying the core platform.
+- [Conditional Text in Notifications](configuration/notification-conditional-text.md) — Show or hide parts of an order email or SMS template based on an order property or on the order lines in the shipment.
 - [Number Options](configuration/numberoptions.md) — Configuration of number options for assigning IDs to entities.
 - [Property Options](configuration/property-options.md) — Centrally managed dropdown value lists that can be reused across custom property dropdowns on products, projects, customers, stores, orders, and carts.
 - [Rounding Settings](configuration/rounding-settings.md) — Configure price rounding policies with range-based rules and multiple rounding methods.
@@ -421,9 +423,11 @@ Inventory management in Omnium — stock levels, ATP calculations, inventory val
 ### Inventory
 
 - [Inventory](Inventory.md) — Inventory management in Omnium — stock levels, ATP calculations, inventory valuation, and virtual stock locations.
+- [Count Sessions](Inventory/count-sessions.md) — How several employees count parts of the same inventory count in count sessions, how the counted quantity of a line is built from their counts, and what deleting a session does.
 - [API Reference](Inventory/inventory-api.md)
 - [Inventory ATP](Inventory/inventory-atp.md) — Understanding Available-To-Promise (ATP) calculations and how Omnium determines product availability and delivery dates
 - [Configuration](Inventory/inventory-config.md) — Learn how to configure inventory management settings in Omnium. This guide covers inventory tracking, reservations, ATP providers, inventory valuation, and warehouse allocation.
+- [Inventory Counts API](Inventory/inventory-counts-api.md) — Create, fill in, search and complete inventory counts (stocktaking) of a warehouse through the API, and read the count session counts on each line.
 - [Inventory Value](Inventory/inventory-value.md) — Understanding inventory valuation methods and how Omnium calculates inventory cost values
 - [OmniStock](Inventory/omnistock.md) — Aggregate inventory across multiple warehouses and stores to determine online product availability.
 - [Priority Stock](Inventory/priority-stock.md) — Mark units in a store's inventory as priority stock so allocation sells them first, for example a return the store took in for a product it does not carry.
@@ -1015,6 +1019,10 @@ Step-by-step guides (ERP, POS, omnichannel e-com integration)
 ## Notifications — Email & SMS
 
 Email, SMS, notification templates
+
+### configuration
+
+- [Conditional Text in Notifications](configuration/notification-conditional-text.md) — Show or hide parts of an order email or SMS template based on an order property or on the order lines in the shipment.
 
 ### configuration/scheduled-tasks
 

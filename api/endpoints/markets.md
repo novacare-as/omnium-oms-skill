@@ -15,6 +15,8 @@ Common conventions and standard error responses (429, 500) are in `api/_INDEX.md
 
 Operation ID: `MarketsGet`
 
+**Required role:** one of `Admin`, `ApiUser`.
+
 **Responses:**
 
 - 200: List<[`OmniumMarket`](../schemas/OmniumMarket.md)> — Markets found and returned
@@ -27,6 +29,8 @@ Operation ID: `MarketsGet`
 **Get all market groups**
 
 Operation ID: `MarketsGetMarketGroups`
+
+**Required role:** one of `Admin`, `ApiUser`.
 
 **Responses:**
 
@@ -41,6 +45,8 @@ Operation ID: `MarketsGetMarketGroups`
 
 Operation ID: `MarketsUpdate`
 
+**Required role:** one of `Admin`.
+
 **Request body:** [`OmniumMarket`](../schemas/OmniumMarket.md) — The market to be updated in the OMS
 
 **Responses:**
@@ -54,6 +60,8 @@ Operation ID: `MarketsUpdate`
 **Delete market - This operation does not clean up other resources or references in Omnium, it only removes the market from the settings.**
 
 Operation ID: `MarketsDelete`
+
+**Required role:** one of `Admin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -71,6 +79,8 @@ Operation ID: `MarketsDelete`
 
 Operation ID: `ShipmentOptionsGetShipmentOptions`
 
+**Required role:** one of `Admin`, `ApiUser`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `marketId` | path | string | Yes |  |
@@ -87,6 +97,8 @@ Operation ID: `ShipmentOptionsGetShipmentOptions`
 **Patch the list of shipment options. If the patch object has same ShippingMethodId or ShippingMethodName, it modifies the shipping option. If not, id adds a new one.**
 
 Operation ID: `ShipmentOptionsPatchShipmentOption`
+
+**Required role:** one of `Admin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -106,6 +118,8 @@ Operation ID: `ShipmentOptionsPatchShipmentOption`
 **Patch the list of shipment options.**
 
 Operation ID: `ShipmentOptionsDeleteShipmentOption`
+
+**Required role:** one of `Admin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|

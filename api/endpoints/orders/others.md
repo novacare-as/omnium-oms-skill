@@ -54,6 +54,8 @@ Sample request for a Pos order.
       }
     }
 
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`.
+
 **Request body:** [`OmniumOrder`](../../schemas/OmniumOrder.md)
 
 **Responses:**
@@ -68,6 +70,8 @@ Sample request for a Pos order.
 **Returns a single order which has a matching cartId property.**
 
 Operation ID: `OrdersGetByCartId`
+
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`, `OrderRead`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -85,6 +89,8 @@ Operation ID: `OrdersGetByCartId`
 **Returns a single order which has a matching secretKey property.**
 
 Operation ID: `OrdersGetBySecretKey`
+
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`, `OrderRead`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -105,6 +111,8 @@ Operation ID: `OrdersGetOrderCount`
 
 Sample request:
     GET /api/orders/GetOrders/Count?storeId=123&status=New&changedSince=2022-01-01T00:00:00Z
+
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`, `OrderRead`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -127,6 +135,8 @@ Sample request:
 
 Operation ID: `OrdersGetAsPdf`
 
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`, `OrderRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `orderId` | path | string | Yes |  |
@@ -146,6 +156,8 @@ Operation ID: `OrdersGetAsPdf`
 **Check if multiple orders exist in Omnium. Returns the IDs that were found.**
 
 Operation ID: `OrdersExistMany`
+
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`, `OrderRead`.
 
 **Request body:** List<string> — List of order IDs to check (max 1000)
 
@@ -218,6 +230,8 @@ Notes:
 - Attachments are copied from ExternalUrl into Omnium's storage, and are not sent by SMS. To send the file content
   instead, use POST /api/Orders/AddCommentWithFiles.
 
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`.
+
 **Request body:** [`OmniumOrderCommentRequest`](../../schemas/OmniumOrderCommentRequest.md) — The comment request containing order ID, comment type, text, attachments, and notification settings
 
 **Responses:**
@@ -256,6 +270,8 @@ With curl:
 
 The notes on POST /api/Orders/AddComment apply here too.
 
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`.
+
 **Request body:** `multipart/form-data`
 
 **Responses:**
@@ -288,6 +304,8 @@ Sample request for exporting orders to a connector:
 
 If both connectorId and connectorName is provided, we will prioritize connectorId as it is more specific.
 ///
+
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`.
 
 **Request body:** [`OmniumOrderExportRequest`](../../schemas/OmniumOrderExportRequest.md) — The export request containing connector ID and list of order IDs to export
 
@@ -326,6 +344,8 @@ This endpoint will update line item IDs in:
 - order.OrderForm.LineItems
 - order.OrderForm.Shipments[].LineItems
 - order.ReturnOrderForms[].LineItems
+
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`.
 
 **Request body:** [`OmniumPatchLineItemIdsRequest`](../../schemas/OmniumPatchLineItemIdsRequest.md) — The request containing order ID and line item ID mappings
 

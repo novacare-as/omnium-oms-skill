@@ -16,7 +16,7 @@
 - `purpose`: string, nullable — Optional - Asset purpose or use
 - `forceUpload`: boolean, nullable — Force upload external url to Omnium (if both external and internal url exists)
 - `fileLoaderType`: string, nullable — Calculated - the service that serves the file, for assets that are not reachable through a plain url. Pass it as the serviceType to /api/Files/{serviceType}/Download, together with Url as the path, to download the file. Empty for assets stored in Omnium, which are downloaded from Url directly.
-- `properties`: List<[`OmniumPropertyItem`](OmniumPropertyItem.md)>, nullable, max length 250 — Optional - List of properties. Key value pairs with any non strongly typed properties.
+- `properties`: List<[`OmniumPropertyItem`](OmniumPropertyItem.md)>, nullable — Optional - List of properties. Key value pairs with any non strongly typed properties.
 - `created`: string (date-time) — Date created
 - `modified`: string (date-time) — Date modified
 - `contentType`: string, nullable — Calculated - File type, e.g. image/jpg

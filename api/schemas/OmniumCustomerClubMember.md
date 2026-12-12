@@ -17,11 +17,11 @@ Class for customer club member
 - `summary`: [`OmniumCustomerClubPointsSummary`](OmniumCustomerClubPointsSummary.md)
 - `tier`: [`OmniumCustomerClubMemberTier`](OmniumCustomerClubMemberTier.md)
 - `consents`: [`OmniumCustomerClubConsents`](OmniumCustomerClubConsents.md)
-- `customerClubConsents`: List<[`OmniumConsent`](OmniumConsent.md)>, nullable, max length 500
-- `consentHistory`: List<[`OmniumConsentHistory`](OmniumConsentHistory.md)>, nullable, max length 1000
-- `properties`: List<[`OmniumPropertyItem`](OmniumPropertyItem.md)>, nullable, max length 250 — Property list
-- `validPoints`: List<[`OmniumCustomerClubValidPoints`](OmniumCustomerClubValidPoints.md)>, nullable, max length 250 — List of valid points, with created and expire dates
-- `interests`: List<string>, nullable, max length 250 — Customer selected Interests
+- `customerClubConsents`: List<[`OmniumConsent`](OmniumConsent.md)>, nullable — Customer club consents
+- `consentHistory`: List<[`OmniumConsentHistory`](OmniumConsentHistory.md)>, nullable — Consent history
+- `properties`: List<[`OmniumPropertyItem`](OmniumPropertyItem.md)>, nullable — Property list
+- `validPoints`: List<[`OmniumCustomerClubValidPoints`](OmniumCustomerClubValidPoints.md)>, nullable — List of valid points, with created and expire dates
+- `interests`: List<string>, nullable — Customer selected Interests
 - `salesPersonId`: string, nullable — Id of the person who recruited the member
 - `storeId`: string, nullable — Id of signup store
 - `marketId`: string, nullable — Customer market

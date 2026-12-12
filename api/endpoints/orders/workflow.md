@@ -62,6 +62,8 @@ Example on how you would set status to "Completed" and update the customer refer
          }
      }
 
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `orderId` | path | string | Yes | The ID of the order |
@@ -71,7 +73,7 @@ Example on how you would set status to "Completed" and update the customer refer
 **Responses:**
 
 - 200: [`OmniumOrderWorkflowExecutionResult`](../../schemas/OmniumOrderWorkflowExecutionResult.md) — Success
-- 202: Success
+- 202: Accepted
 - 400: string — Bad Request
 - 404: string — Order to update was not found
 - 409: [`ProblemDetails`](../../schemas/ProblemDetails.md) — Conflict
@@ -91,9 +93,9 @@ If you create a new partial shipment and do not specify shipping information, sh
 
 Combination of deliveredQuantity and splitQuantity should not be used. SplitQuantity will then be ignored.
 
-Asynchronous processing (recommended): Set {enqueue: true} to process the update asynchronously via a Service Bus queue.
-The API returns {202 Accepted} immediately without waiting for the workflow to complete.
-When omitted or set to {false}, the update is processed synchronously and returns {200 OK} with the workflow result.
+Asynchronous processing (recommended): Set `enqueue: true` to process the update asynchronously via a Service Bus queue.
+The API returns `202 Accepted` immediately without waiting for the workflow to complete.
+When omitted or set to `false`, the update is processed synchronously and returns `200 OK` with the workflow result.
 
 Example on how you create a partial delivered shipment (with shipmentId "2" - this could be set to any string) containing order lines with lineItemId "4" and "6", to "Completed" and run workflow for the shipment:
 
@@ -197,6 +199,8 @@ Example on how you would split a single order line (that has more than 1 quantit
          }
      }
 
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `orderId` | path | string | Yes | The ID of the order |
@@ -206,7 +210,7 @@ Example on how you would split a single order line (that has more than 1 quantit
 **Responses:**
 
 - 200: [`OmniumOrderWorkflowExecutionResult`](../../schemas/OmniumOrderWorkflowExecutionResult.md) — Success
-- 202: Success
+- 202: Accepted
 - 400: string — Bad Request
 - 404: string — Not Found
 - 409: [`ProblemDetails`](../../schemas/ProblemDetails.md) — Conflict
@@ -218,6 +222,8 @@ Example on how you would split a single order line (that has more than 1 quantit
 **Process cart workflow test (Dry run of workflow, no changes to order or shipment will be made)**
 
 Operation ID: `WorkflowProcessCartWorkflowTest`
+
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -236,6 +242,8 @@ Operation ID: `WorkflowProcessCartWorkflowTest`
 **Process cart workflow test from a posted cart or order (Dry run of workflow).**
 
 Operation ID: `WorkflowProcessExternalCartWorkflowTest`
+
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|

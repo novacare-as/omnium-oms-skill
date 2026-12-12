@@ -1,5 +1,7 @@
 # OmniumEventLogItem
 
+An event in the event log of an object.
+
 **Fields:**
 
 - `id`: string, nullable — Event log item ID

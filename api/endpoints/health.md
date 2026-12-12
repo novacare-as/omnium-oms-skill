@@ -15,6 +15,8 @@ Common conventions and standard error responses (429, 500) are in `api/_INDEX.md
 
 Operation ID: `HealthHealth`
 
+**Required role:** one of `ApiOwner`, `Admin`.
+
 **Responses:**
 
 - 200: Success

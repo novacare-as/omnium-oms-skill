@@ -326,8 +326,11 @@ The "B2B Credit Check" extension only appears on orders tagged with "B2B". The "
 
 An extension with `MarketIds` only appears for those markets. An extension without markets appears in all markets, as before.
 
-*   When one or more markets are selected in the market selector, the extension appears when one of its markets is selected.
-*   When no market is selected, the extension appears for users with access to one of its markets. A user with access to all markets sees it.
+*   On an object with markets, the extension appears when the object is in one of its markets, whatever is selected in the market selector. The object is the `dataObject` of the area, and each kind keeps its markets in its own field: a product in `MarketIds`, a store in `AvailableOnMarkets`, a promotion in `Markets`, an order or a cart in `MarketId`, and a customer in `MarketId` and `AdditionalMarketIds`. An order line or a return has no market of its own, so the order line menu and the return pages use the market of the order.
+*   On an object without markets, and in areas without an object (list pages, the business customer buttons, `settings`), the market selector decides: with one or more markets selected, the extension appears when one of its markets is selected.
+*   With no market selected there, the extension appears for users with access to one of its markets. A user with access to all markets sees it.
+
+A product, store or promotion without markets is in all markets, so it falls back to the market selector. Market groups do not count: a product only in `MarketGroupIds`, or a promotion only in `MarketGroups`, counts as an object without markets.
 
 ```json
 {
@@ -338,16 +341,18 @@ An extension with `MarketIds` only appears for those markets. An extension witho
 }
 ```
 
-| Extension markets | Selected markets | User's market access | Shown |
-| --- | --- | --- | --- |
-| none | any | any | yes |
-| NOR | NOR, SWE | NOR, SWE | yes |
-| NOR | SWE | NOR, SWE | no |
-| NOR | none | NOR, SWE | yes |
-| NOR | none | SWE | no |
-| NOR, DNK | none | all markets | yes |
+| Extension markets | Object's markets | Selected markets | User's market access | Shown |
+| --- | --- | --- | --- | --- |
+| none | any | any | any | yes |
+| NOR | NOR | none or any | NOR, SWE | yes |
+| NOR | SWE | none or any | NOR, SWE | no |
+| NOR | none | NOR, SWE | NOR, SWE | yes |
+| NOR | none | SWE | NOR, SWE | no |
+| NOR | none | none | NOR, SWE | yes |
+| NOR | any | any | SWE | no |
+| NOR, DNK | none | none | all markets | yes |
 
-The server leaves the extensions outside the user's market access out of the settings the backoffice loads. The backoffice then checks the selected markets, and a change in the market selector applies without a page reload. Extensions in the `settings` area are checked when the settings page opens.
+The server leaves the extensions outside the user's market access out of the settings the backoffice loads. The backoffice then checks the object's markets or the selected markets; a change in the market selector, or a saved change to the object's markets, applies without a page reload. Market ids are compared ignoring case. Extensions in the `settings` area are checked when the settings page opens.
 
 Market filtering applies on top of [tag-based filtering](gui-extensions.md#tag-based-filtering): an extension with both needs a matching tag and a matching market. It decides what a user sees; it is not access control for the webhook.
 

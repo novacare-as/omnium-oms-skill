@@ -94,11 +94,13 @@ Sample request for adding a basic order with one order line, 50% discount, paid 
         "orderType": "Online"
     }
 
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`.
+
 **Request body:** [`OmniumOrder`](../../schemas/OmniumOrder.md) — Order object that needs to be added to the OMS
 
 **Responses:**
 
-- 201: Success
+- 201: Created
 - 400: string — Bad Request
 - 409: [`ProblemDetails`](../../schemas/ProblemDetails.md) — Could not add order. Order with the same order ID has already been added.
 
@@ -189,11 +191,13 @@ Sample request:
         "orderType": "Online"
     }
 
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`.
+
 **Request body:** [`OmniumOrder`](../../schemas/OmniumOrder.md)
 
 **Responses:**
 
-- 201: [`OmniumOrder`](../../schemas/OmniumOrder.md) — Success
+- 201: [`OmniumOrder`](../../schemas/OmniumOrder.md) — Created
 - 400: string — Bad Request
 - 409: [`ProblemDetails`](../../schemas/ProblemDetails.md) — Could not add order. Order with the same ID has already been added.
 
@@ -204,6 +208,8 @@ Sample request:
 **Patch Order - update only values in request**
 
 Operation ID: `OrdersPatchOrder`
+
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -225,6 +231,8 @@ Operation ID: `OrdersPatchOrder`
 
 Operation ID: `OrdersDelete`
 
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `orderId` | path | string | Yes |  |
@@ -243,6 +251,8 @@ Operation ID: `OrdersDelete`
 **Get multiple orders by IDs**
 
 Operation ID: `OrdersGetOrdersByIds`
+
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`, `OrderRead`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|

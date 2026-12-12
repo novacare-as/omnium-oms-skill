@@ -15,6 +15,8 @@ Common conventions and standard error responses (429, 500) are in `api/_INDEX.md
 
 Operation ID: `ProductsPostVariant`
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `productId` | path | string | Yes | Product ID to add variant to |
@@ -34,6 +36,8 @@ Operation ID: `ProductsPostVariant`
 **Put a variant to Omnium, CAUTION: overwriting existing variant**
 
 Operation ID: `ProductsPutVariant`
+
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -55,6 +59,8 @@ Operation ID: `ProductsPutVariant`
 
 Operation ID: `ProductsPatchManyVariants`
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `productId` | path | string | Yes | Product ID to patch |
@@ -75,6 +81,8 @@ Operation ID: `ProductsPatchManyVariants`
 
 Operation ID: `ProductsGetVariant`
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`, `ProductRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `productId` | path | string | Yes |  |
@@ -93,6 +101,11 @@ Operation ID: `ProductsGetVariant`
 
 Operation ID: `ProductsPatchVariant`
 
+The patch is applied to the product as it is stored when it is saved. When another request saves the product
+at the same time, the patch is applied again to that version, so the changes of both requests are kept.
+
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `productId` | path | string | Yes | Product ID to patch |
@@ -105,6 +118,7 @@ Operation ID: `ProductsPatchVariant`
 - 200: [`OmniumProductUpdateResult`](../../schemas/OmniumProductUpdateResult.md) — Product updated successfully
 - 400: string — Products are invalid
 - 404: string — Not Found
+- 409: string — The product kept being changed by other requests while the patch was applied. The product was not saved, and the patch can be sent again
 
 ---
 
@@ -113,6 +127,8 @@ Operation ID: `ProductsPatchVariant`
 **Deletes a variant from a product**
 
 Operation ID: `ProductsDeleteVariant`
+
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -132,6 +148,8 @@ Operation ID: `ProductsDeleteVariant`
 
 Operation ID: `ProductsGetVariantByVariantId`
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`, `ProductRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `variantId` | path | string | Yes |  |
@@ -148,6 +166,8 @@ Operation ID: `ProductsGetVariantByVariantId`
 **Add new variants to Omnium**
 
 Operation ID: `ProductsPostManyVariants`
+
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|

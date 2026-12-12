@@ -25,7 +25,7 @@ Partial update model for a price list item. Only non-null fields will be applied
 - `storeCostDiscountPercent`: number (decimal), nullable — The store cost discount expressed as a percentage of StoreCostPrice (e.g. 20 for 20%). When both are set they must agree: the percentage is only kept to two decimals, so the amount is used as given when it matches, and takes over only when the two contradict each other.
 - `storeCostPriceAdditionPercent`: number (decimal), nullable — Addition percentage on discounted cost, used to derive the store cost price when StoreCostPrice is not set.
 - `taxRate`: number (decimal), nullable — Optional tax rate override for this item. If null, the price list's tax rate is used. Set to a value (e.g. 0, 12, 25) to override, or omit to leave unchanged.
-- `tags`: List<string>, nullable, max length 250 — Tags for categorizing/labeling price list items (e.g. "Last Chance", "Clearance").
+- `tags`: List<string>, nullable — Tags for categorizing/labeling price list items (e.g. "Last Chance", "Clearance").
 - `plannedSalesVolume`: number (decimal), nullable — Planned sales volume (units) - primary planning input
 - `plannedRevenue`: number (decimal), nullable — Planned revenue calculated from PlannedSalesVolume x DiscountedPrice
 - `planningComment`: string, nullable — Optional internal comment for planning context

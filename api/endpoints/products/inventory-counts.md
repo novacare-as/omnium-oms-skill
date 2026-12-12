@@ -1,0 +1,186 @@
+# Products | Inventory Counts
+
+Source: https://api.omnium.no/documentation
+
+> Inventory counts (stocktaking): create a count, register counted quantities and apply the deviations to the inventory.
+
+Generated from the Omnium OpenAPI spec by `scripts/sync-api.ts` — do not edit by hand.
+Common conventions and standard error responses (429, 500) are in `api/_INDEX.md`.
+
+---
+
+## `GET /api/InventoryCounts/{inventoryCountId}`
+
+**Get an inventory count**
+
+Operation ID: `InventoryCountsGet`
+
+**Required role:** one of `ApiOwner`, `Admin`, `InventoryAdmin`, `InventoryRead`.
+
+| Param | In | Type | Required | Description |
+|-------|----|------|----------|-------------|
+| `inventoryCountId` | path | string | Yes | ID of the inventory count |
+
+**Responses:**
+
+- 200: [`OmniumInventoryCount`](../../schemas/OmniumInventoryCount.md) — Success
+- 400: string — Bad Request
+- 404: string — Not Found
+
+---
+
+## `DELETE /api/InventoryCounts/{inventoryCountId}`
+
+**Delete an inventory count and all its lines**
+
+Operation ID: `InventoryCountsDelete`
+
+**Required role:** one of `ApiOwner`, `Admin`, `InventoryAdmin`.
+
+| Param | In | Type | Required | Description |
+|-------|----|------|----------|-------------|
+| `inventoryCountId` | path | string | Yes | ID of the inventory count |
+
+**Responses:**
+
+- 200: Success
+- 400: string — Bad Request
+- 404: string — Not Found
+
+---
+
+## `POST /api/InventoryCounts/Search`
+
+**Search inventory counts**
+
+Operation ID: `InventoryCountsSearch`
+
+**Required role:** one of `ApiOwner`, `Admin`, `InventoryAdmin`, `InventoryRead`.
+
+**Request body:** [`OmniumInventoryCountSearchRequest`](../../schemas/OmniumInventoryCountSearchRequest.md) — Search request for inventory counts
+
+**Responses:**
+
+- 200: [`OmniumInventoryCountOmniumSearchResult`](../../schemas/OmniumInventoryCountOmniumSearchResult.md) — Success
+- 400: string — Bad Request
+
+---
+
+## `POST /api/InventoryCounts`
+
+**Create an inventory count**
+
+Operation ID: `InventoryCountsCreate`
+
+The count is created open for the given warehouse. Lines given in the request are added right away, with the
+current inventory of the warehouse as their original quantity. A SKU that does not exist is rejected with 400
+before the count is created.
+
+**Required role:** one of `ApiOwner`, `Admin`, `InventoryAdmin`.
+
+**Request body:** [`OmniumInventoryCountCreateRequest`](../../schemas/OmniumInventoryCountCreateRequest.md) — The warehouse to count, a name, and optionally the first lines
+
+**Responses:**
+
+- 200: [`OmniumInventoryCount`](../../schemas/OmniumInventoryCount.md) — Success
+- 400: string — Bad Request
+
+---
+
+## `POST /api/InventoryCounts/{inventoryCountId}/Items/Search`
+
+**Search the lines of an inventory count**
+
+Operation ID: `InventoryCountsSearchItems`
+
+Each line also carries the current inventory of the SKU in the counted warehouse.
+
+**Required role:** one of `ApiOwner`, `Admin`, `InventoryAdmin`, `InventoryRead`.
+
+| Param | In | Type | Required | Description |
+|-------|----|------|----------|-------------|
+| `inventoryCountId` | path | string | Yes | ID of the inventory count |
+
+**Request body:** [`OmniumInventoryCountItemSearchRequest`](../../schemas/OmniumInventoryCountItemSearchRequest.md) — Paging, free text and sort order. Without a body, the first 100 lines are returned.
+
+**Responses:**
+
+- 200: [`OmniumInventoryCountItemOmniumSearchResult`](../../schemas/OmniumInventoryCountItemOmniumSearchResult.md) — Success
+- 400: string — Bad Request
+- 404: string — Not Found
+
+---
+
+## `PUT /api/InventoryCounts/{inventoryCountId}/Items`
+
+**Add lines to an inventory count or set their counted quantity**
+
+Operation ID: `InventoryCountsPutItems`
+
+A SKU that is not in the count yet is added with the current inventory of the warehouse as its original
+quantity. A SKU that is in the count gets the given counted quantity, and is applied again when the count is
+completed. A SKU that does not exist is rejected with 400 before anything is saved. A completed count is
+rejected with 409: make a new count to count again.
+
+**Required role:** one of `ApiOwner`, `Admin`, `InventoryAdmin`.
+
+| Param | In | Type | Required | Description |
+|-------|----|------|----------|-------------|
+| `inventoryCountId` | path | string | Yes | ID of the inventory count |
+
+**Request body:** List<[`OmniumInventoryCountItemUpdate`](../../schemas/OmniumInventoryCountItemUpdate.md)> — The SKUs and their counted quantities, at most 1000 per request
+
+**Responses:**
+
+- 200: [`OmniumInventoryCountItemOmniumResult`](../../schemas/OmniumInventoryCountItemOmniumResult.md) — Success
+- 400: string — Bad Request
+- 404: string — Not Found
+- 409: string — Conflict
+
+---
+
+## `DELETE /api/InventoryCounts/{inventoryCountId}/Items/{skuId}`
+
+**Remove a line from an inventory count**
+
+Operation ID: `InventoryCountsDeleteItem`
+
+**Required role:** one of `ApiOwner`, `Admin`, `InventoryAdmin`.
+
+| Param | In | Type | Required | Description |
+|-------|----|------|----------|-------------|
+| `inventoryCountId` | path | string | Yes | ID of the inventory count |
+| `skuId` | path | string | Yes | SKU ID of the line |
+
+**Responses:**
+
+- 200: Success
+- 400: string — Bad Request
+- 404: string — Not Found
+- 409: string — Conflict
+
+---
+
+## `POST /api/InventoryCounts/{inventoryCountId}/Complete`
+
+**Complete an inventory count: apply the counted quantities to the inventory of the warehouse**
+
+Operation ID: `InventoryCountsComplete`
+
+Every line that is not applied yet is applied: the difference between its counted quantity and the inventory
+of the SKU in the warehouse is booked as an inventory transaction. The count is marked completed when a line
+changed the inventory. A count whose lines all match the inventory stays open, but its lines are applied, so
+completing it again does nothing. A completed count is rejected with 409.
+
+**Required role:** one of `ApiOwner`, `Admin`, `InventoryAdmin`.
+
+| Param | In | Type | Required | Description |
+|-------|----|------|----------|-------------|
+| `inventoryCountId` | path | string | Yes | ID of the inventory count |
+
+**Responses:**
+
+- 200: [`OmniumInventoryCount`](../../schemas/OmniumInventoryCount.md) — Success
+- 400: string — Bad Request
+- 404: string — Not Found
+- 409: string — Conflict

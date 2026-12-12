@@ -10,7 +10,7 @@ Search request object for products
 - `to`: string (date-time), nullable — Date to search to
 - `customerId`: string, nullable — Customer ID
 - `searchText`: string, nullable — Search text
-- `productIds`: List<string>, nullable, max length 250 — Product facets
+- `productIds`: List<string>, nullable — Product facets
 
 **Used directly by endpoints in:**
 

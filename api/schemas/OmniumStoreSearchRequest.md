@@ -6,8 +6,8 @@ Search request object for stores
 
 - `take`: integer (int32) — Number of items pr page
 - `page`: integer (int32) — Page to fetch
-- `marketIds`: List<string>, nullable, max length 250 — Search by markets
-- `storeIds`: List<string>, nullable, max length 1000 — Search by individual stores
+- `marketIds`: List<string>, nullable — Search by markets
+- `storeIds`: List<string>, nullable — Search by individual stores
 - `storeGroupId`: string, nullable — Search by store group
 - `marketGroupId`: string, nullable — Search by market group
 - `searchText`: string, nullable — Search text
@@ -20,7 +20,7 @@ Search request object for stores
 - `createdTo`: string (date-time), nullable — Stores created before date (utc)
 - `modifiedFrom`: string (date-time), nullable — Stores modified from date (utc)
 - `modifiedTo`: string (date-time), nullable — Stores modified before date (utc)
-- `externalIds`: List<string>, nullable, max length 250 — Search stores with external IDs
+- `externalIds`: List<string>, nullable — Search stores with external IDs
 - `property`: [`OmniumPropertyItem`](OmniumPropertyItem.md)
 - `sortOrder`: string, nullable — Sort order. E.g. ModifiedAscending, ModifiedDescending, CreatedAscending, CreatedDescending, ZipCodeMatchDescending
 

@@ -15,6 +15,8 @@ Common conventions and standard error responses (429, 500) are in `api/_INDEX.md
 
 Operation ID: `OrdersGet`
 
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`, `OrderRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `orderId` | path | string | Yes | ID of the order to return |
@@ -31,6 +33,8 @@ Operation ID: `OrdersGet`
 **Get specific order version**
 
 Operation ID: `OrderGetVersion`
+
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`, `OrderRead`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -51,6 +55,8 @@ Operation ID: `OrderGetVersion`
 
 Operation ID: `OrderGetVersions`
 
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`, `OrderRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `orderId` | path | string | Yes | Order ID |
@@ -70,6 +76,8 @@ Operation ID: `OrderGetVersions`
 **Returns a list of orders, support paging**
 
 Operation ID: `OrdersGetOrders`
+
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`, `OrderRead`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -96,6 +104,8 @@ Sample request for getting orders with order type "Online" and status "New" from
 
            GET /api/orders/GetOrders/ByOrderType?storeId=123&status=New&orderTypes=Online&changedSince=2022-01-01T00:00:00Z&page=1&pageSize=20
 
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`, `OrderRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `storeId` | query | List<string> | No | ID for a store |
@@ -117,6 +127,8 @@ Sample request for getting orders with order type "Online" and status "New" from
 **Returns a list of orders, filtered by shipment pick-up point**
 
 Operation ID: `OrdersGetOrdersForPickUpPoint`
+
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`, `OrderRead`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -154,6 +166,8 @@ Each order is enriched with the properties hasCancelledLines, isDelivered, isPar
 hasReservationsOnPurchaseOrder and isAwaitingPurchaseOrder, computed for the given SKU. Sorted by created
 date, descending.
 
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`, `OrderRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `skuId` | query | string | No | SKU / variant code |
@@ -174,6 +188,8 @@ date, descending.
 **Returns a list of orders for a given customer. Search by id, phone or e-mail. Supports paging.**
 
 Operation ID: `OrdersGetOrdersForCustomer`
+
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`, `OrderRead`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -198,6 +214,8 @@ Operation ID: `OrdersGetOrdersForCustomer`
 
 Operation ID: `OrdersGetOrdersByCustomerId`
 
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`, `OrderRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `customerId` | path | string | Yes | ID of the customer |
@@ -217,6 +235,8 @@ Operation ID: `OrdersGetOrdersByCustomerId`
 **Get order for a single customer**
 
 Operation ID: `OrdersGetOrderForCustomer`
+
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`, `OrderRead`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|

@@ -15,6 +15,8 @@ Common conventions and standard error responses (429, 500) are in `api/_INDEX.md
 
 Operation ID: `NotificationsSendEmail`
 
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`.
+
 **Request body:** [`OmniumEmailMessage`](../schemas/OmniumEmailMessage.md) — E-mail-message to send
 
 **Responses:**
@@ -29,6 +31,8 @@ Operation ID: `NotificationsSendEmail`
 **Send SMS**
 
 Operation ID: `NotificationsSendSms`
+
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`.
 
 **Request body:** [`OmniumSmsMessage`](../schemas/OmniumSmsMessage.md) — SMS-message to send
 

@@ -22,9 +22,9 @@ Derived fields (scheme, GTIN-14, company prefix) are managed by Omnium and not p
 - `sscc`: string, nullable — SSCC of the pallet/case.
 - `lastSeen`: [`OmniumEpcTagObservation`](OmniumEpcTagObservation.md)
 - `batchId`: string, nullable — Import or registration batch the tag belongs to.
-- `labels`: List<string>, nullable, max length 50 — Free-form keyword labels. When provided, the existing labels are replaced.
+- `labels`: List<string>, nullable — Free-form keyword labels. When provided, the existing labels are replaced.
 - `verification`: [`OmniumEpcTagVerification`](OmniumEpcTagVerification.md)
-- `properties`: List<[`OmniumPropertyItem`](OmniumPropertyItem.md)>, nullable, max length 250 — Custom properties (key values).
+- `properties`: List<[`OmniumPropertyItem`](OmniumPropertyItem.md)>, nullable — Custom properties (key values).
 - `keepExistingProperties`: boolean, nullable — Set to 'false' if you want to replace the whole 'Properties' list. If true, new properties will be added to the existing list of properties. 'True' by default.
 - `fieldsToForceNull`: List<string>, nullable — Force nullable fields to null. Use the property path, e.g. "SkuId", "Status", "LastSeen" or "Properties".
 

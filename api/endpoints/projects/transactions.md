@@ -17,6 +17,8 @@ Operation ID: `ProjectsTransactionsGetProjectTransaction`
 
 Get project transaction by project ID and project transaction ID.
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProjectAdmin`, `ProjectRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `projectId` | path | string | Yes | Project ID |
@@ -39,6 +41,8 @@ Operation ID: `ProjectsTransactionsProjectTransactionDelete`
 
 Delete project transaction by project and project transaction ID.
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProjectAdmin`, `ProjectRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `projectId` | path | string | Yes | Project ID |
@@ -59,6 +63,8 @@ Delete project transaction by project and project transaction ID.
 Operation ID: `ProjectsTransactionsProjectTransactionAdd`
 
 Add project transaction by project ID.
+
+**Required role:** one of `ApiOwner`, `Admin`, `ProjectAdmin`, `ProjectRead`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -82,6 +88,8 @@ Operation ID: `ProjectsTransactionsProjectTransactionsUpdate`
 
 Update or add project transaction by project ID. Projects transactions with same ID will be overriden.
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProjectAdmin`, `ProjectRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `projectId` | path | string | Yes | Project ID |
@@ -104,6 +112,8 @@ Operation ID: `ProjectsTransactionsGetTransactionSummary`
 
 Get project transaction summaries from projectSearchParams.
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProjectAdmin`, `ProjectRead`.
+
 **Request body:** [`OmniumProjectSearchRequest`](../../schemas/OmniumProjectSearchRequest.md) — Search request
 
 **Responses:**
@@ -119,6 +129,8 @@ Get project transaction summaries from projectSearchParams.
 Operation ID: `ProjectsTransactionsProjectTransactionsAddMany`
 
 Add project transactions by project ID.
+
+**Required role:** one of `ApiOwner`, `Admin`, `ProjectAdmin`, `ProjectRead`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -141,6 +153,8 @@ Add project transactions by project ID.
 Operation ID: `ProjectsTransactionsProjectTransactionUpdateMany`
 
 Update or add project transactions by project ID. Projects transactions with same ID will be overriden.
+
+**Required role:** one of `ApiOwner`, `Admin`, `ProjectAdmin`, `ProjectRead`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|

@@ -1,5 +1,7 @@
 # OmniumProductAlertRequest
 
+A request to create or update a product alert.
+
 **Fields:**
 
 - `id`: string, nullable — ProductAlert ID (Will be set to Guid if not set)
@@ -10,7 +12,7 @@
 - `marketId`: string, nullable — MarketId determines language variant of the notification.
 - `referralStoreId`: string, nullable — StoreID of the store whose staff registered the alert. Optional, and validated against an existing store. Unlike StoreId it does not affect which inventory is monitored.
 - `source`: string, nullable — Channel the alert was registered through, for example "Webshop" or the name of an in-store app. Optional, free text.
-- `properties`: List<[`OmniumPropertyItem`](OmniumPropertyItem.md)>, nullable, max length 250 — Custom key/value properties to store on the alert. Replaces any existing properties when updating.
+- `properties`: List<[`OmniumPropertyItem`](OmniumPropertyItem.md)>, nullable — Custom key/value properties to store on the alert. Replaces any existing properties when updating.
 
 **Used directly by endpoints in:**
 

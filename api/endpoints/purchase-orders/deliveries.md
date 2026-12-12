@@ -15,6 +15,8 @@ Common conventions and standard error responses (429, 500) are in `api/_INDEX.md
 
 Operation ID: `DeliveriesGetDelivery`
 
+**Required role:** one of `ApiOwner`, `Admin`, `PurchaseOrderAdmin`, `PurchaseOrderRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `deliveryId` | path | string | Yes |  |
@@ -35,6 +37,8 @@ Operation ID: `DeliveriesPatch`
 
 Patch delivery
 
+**Required role:** one of `ApiOwner`, `Admin`, `PurchaseOrderAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `deliveryId` | path | string | Yes | Delivery ID to patch |
@@ -54,6 +58,8 @@ Patch delivery
 
 Operation ID: `DeliveriesDelete`
 
+**Required role:** one of `ApiOwner`, `Admin`, `PurchaseOrderAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `deliveryId` | path | string | Yes |  |
@@ -71,6 +77,8 @@ Operation ID: `DeliveriesDelete`
 **Get delivery purchase order lines**
 
 Operation ID: `DeliveriesGetDeliveryPurchaseOrderLines`
+
+**Required role:** one of `ApiOwner`, `Admin`, `PurchaseOrderAdmin`, `PurchaseOrderRead`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -92,6 +100,8 @@ Operation ID: `DeliveriesSearch`
 
 Search deliveries
 
+**Required role:** one of `ApiOwner`, `Admin`, `PurchaseOrderAdmin`, `PurchaseOrderRead`.
+
 **Request body:** [`OmniumDeliverySearchRequest`](../../schemas/OmniumDeliverySearchRequest.md) — Search request object for deliveries
 
 **Responses:**
@@ -109,6 +119,8 @@ Search deliveries
 Operation ID: `DeliveriesCreateDelivery`
 
 Create delivery from order lines. Use either SKU or Code to identify line items. Package SKU ID can be set but is not required.
+
+**Required role:** one of `ApiOwner`, `Admin`, `PurchaseOrderAdmin`, `PurchaseOrderRead`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -138,6 +150,8 @@ Operation ID: `DeliveriesUpdate`
 
 Update delivery
 
+**Required role:** one of `ApiOwner`, `Admin`, `PurchaseOrderAdmin`.
+
 **Request body:** [`OmniumDelivery`](../../schemas/OmniumDelivery.md) — Delivery
 
 **Responses:**
@@ -156,6 +170,8 @@ Operation ID: `DeliveriesUpdateMany`
 
 Update many deliveries
 
+**Required role:** one of `ApiOwner`, `Admin`, `PurchaseOrderAdmin`.
+
 **Request body:** List<[`OmniumDelivery`](../../schemas/OmniumDelivery.md)> — Deliveries
 
 **Responses:**
@@ -172,6 +188,8 @@ Update many deliveries
 Operation ID: `DeliveriesAddPublicDeliveryComment`
 
 Add public delivery comment
+
+**Required role:** one of `ApiOwner`, `Admin`, `PurchaseOrderAdmin`, `PurchaseOrderRead`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -195,6 +213,8 @@ Operation ID: `DeliveriesAddInternalDeliveryComment`
 
 Add internal delivery comment
 
+**Required role:** one of `ApiOwner`, `Admin`, `PurchaseOrderAdmin`, `PurchaseOrderRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `deliveryId` | path | string | Yes |  |
@@ -217,6 +237,8 @@ Operation ID: `DeliveriesProcessGoodsReception`
 
 Process goods reception
 
+**Required role:** one of `ApiOwner`, `Admin`, `PurchaseOrderAdmin`.
+
 **Request body:** List<[`OmniumDeliveryGoodsReceptionLine`](../../schemas/OmniumDeliveryGoodsReceptionLine.md)>
 
 **Responses:**
@@ -233,6 +255,8 @@ Process goods reception
 Operation ID: `DeliveriesProcessGoodsReceptionForDelivery`
 
 Process goods reception
+
+**Required role:** one of `ApiOwner`, `Admin`, `PurchaseOrderAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|

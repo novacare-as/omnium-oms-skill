@@ -1,5 +1,7 @@
 # OmniumCostPriceUpdateRequest
 
+A request to add or update cost prices for a product.
+
 **Fields:**
 
 - `costPrices`: List<[`OmniumCostPrice`](OmniumCostPrice.md)>, nullable — Cost prices to add or update

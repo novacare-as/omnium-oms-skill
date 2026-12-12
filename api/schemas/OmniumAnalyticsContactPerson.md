@@ -1,5 +1,7 @@
 # OmniumAnalyticsContactPerson
 
+The contact person on an analytics order line.
+
 **Fields:**
 
 - `firstName`: string, nullable — First name

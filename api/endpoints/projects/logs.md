@@ -15,6 +15,8 @@ Common conventions and standard error responses (429, 500) are in `api/_INDEX.md
 
 Operation ID: `ProjectLogsGetProjectLog`
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProjectAdmin`, `ProjectRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `projectId` | path | string | Yes |  |
@@ -36,6 +38,8 @@ Operation ID: `ProjectLogsSearch`
 
 Search project logs.
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProjectAdmin`, `ProjectRead`.
+
 **Request body:** [`OmniumProjectLogSearchRequest`](../../schemas/OmniumProjectLogSearchRequest.md) — Search request object for project logs
 
 **Responses:**
@@ -53,6 +57,8 @@ Operation ID: `ProjectLogsAdd`
 
 Add/update a project log item.
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProjectAdmin`.
+
 **Request body:** [`OmniumProjectLog`](../../schemas/OmniumProjectLog.md) — Omnium ProjectLog object
 
 **Responses:**
@@ -67,6 +73,8 @@ Add/update a project log item.
 **Delete project log item**
 
 Operation ID: `ProjectLogsDelete`
+
+**Required role:** one of `ApiOwner`, `Admin`, `ProjectAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|

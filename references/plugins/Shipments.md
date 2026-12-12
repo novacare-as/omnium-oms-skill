@@ -136,19 +136,21 @@ NVIT ("Norske varer i transitt") is a Norwegian customs requirement, effective A
 
 Omnium builds an NVIT declaration for a shipment when both the sender's and the recipient's country are `NO`. The actual transit route is decided by the carrier and isn't known when the shipment is booked, so this applies to every eligible domestic shipment — a shipping provider that doesn't support NVIT simply ignores the data.
 
+[Ingrid](Shipments/ingrid-plugin.md) also sends NVIT data for Bring shipments into Norway from another country, because Bring customs clears them in southern Norway and can route parcels to northern Norway through Sweden.
+
 The order lines on the shipment are grouped by customs code (HS number). Each group becomes one customs goods line, and the package weight is split across the groups by their share of the total quantity. Net weight normally comes from the shipment packages the same way, but when the packages don't carry a net weight, it's instead computed by summing each order line's own weight — see [Enrichment](Shipments.md#enrichment) below.
 
-If any order line on the shipment is missing a customs code, no NVIT data is sent for that shipment at all. A partial declaration would understate the total declared weight, which is worse than sending no declaration.
+If any order line on the shipment is missing a customs code, no NVIT data is sent for that shipment at all. A partial declaration would understate the total declared weight, which is worse than sending no declaration. No NVIT data is sent either when the shipment has no gross weight: no package weight and no `DefaultPackage` weight on the shipment option.
 
 ### Order line and package fields
 
-| Field | Level | Description |
-| --- | --- | --- |
-| `customsCode` | Order line | HS customs number, 6-10 digits (formatting such as dots is stripped). Required on every order line in the shipment for NVIT data to be built. |
-| `countryOfOrigin` | Order line | ISO 3166-1 alpha-2 country of origin. Optional — only included when it's the same across all lines sharing a customs code. |
-| `weight` | Order line | Weight of a single unit, in kg. Optional — only used as a net weight fallback when the shipment packages don't have one, and only when every line sharing a customs code has a value. |
-| `weightInKg` | Shipment package | Gross package weight in kg. Used as the basis for the declared goods weight. |
-| `netWeightInKg` | Shipment package | Net weight of the goods in the package in kg, excluding packaging. Optional — only included when every package on the shipment has a net weight set. When it isn't, net weight falls back to order line `weight` instead. |
+| Field | Level | Required | Description |
+| --- | --- | --- | --- |
+| `customsCode` | Order line | Yes, on every line | HS customs number, 6-10 digits (formatting such as dots is stripped). |
+| `countryOfOrigin` | Order line | No | ISO 3166-1 alpha-2 country of origin. Only included when it's the same across all lines sharing a customs code. |
+| `weight` | Order line | No | Weight of a single unit, in kg. Only used as a net weight fallback when the shipment packages don't have one, and only when every line sharing a customs code has a value. |
+| `weightInKg` | Shipment package | Yes, or `DefaultPackage` | Gross package weight in kg. The declared goods weight is based on it. A package without a weight counts as the `DefaultPackage` weight of the [shipment option](Shipments.md#shipment-option-model), which is also used when the shipment has no packages. |
+| `netWeightInKg` | Shipment package | No | Net weight of the goods in the package in kg, excluding packaging. Only included when every package on the shipment has a net weight set. When it isn't, net weight falls back to order line `weight` instead. |
 
 ### Enrichment
 
@@ -157,7 +159,7 @@ If any order line on the shipment is missing a customs code, no NVIT data is sen
 | `customsCode` | Enriched automatically from the product (variant first, falling back to the product level) by the [Enrich Order from Products](../Order/workflow-steps/enrichment/enrich-order-from-products.md) step. Only overwritten when the product has a value set. |
 | `countryOfOrigin` | Enriched automatically from the product the same way as `customsCode`. |
 | `weight` | Enriched automatically from the product the same way as `customsCode` — but only when the order line doesn't already have a weight. Unlike `customsCode`/`countryOfOrigin`, an explicitly set value is never overwritten by enrichment. |
-| `weightInKg` | Enriched automatically from product colli weight when the [Create Shipment Packages Based on Product Colli](../Order/workflow-steps/shipments/create-shipment-packages-based-on-product-colli.md) step is used. Otherwise it must be set through the API or GUI. |
+| `weightInKg` | Enriched automatically from product colli weight when the [Create Shipment Packages Based on Product Colli](../Order/workflow-steps/shipments/create-shipment-packages-based-on-product-colli.md) step is used. Otherwise it's set through the API or GUI, or the `DefaultPackage` weight of the shipment option is used. |
 | `netWeightInKg` | The package field itself is never enriched automatically — it must be set through the API or GUI. NVIT doesn't depend on that, though: when it's missing, the declared net weight is still populated automatically instead, by summing order line `weight` across the lines sharing a customs code (only when every line in that group has one). |
 
 ### Provider support

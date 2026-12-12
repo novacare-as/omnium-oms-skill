@@ -1,5 +1,7 @@
 # OmniumGiftCardSearchRequest
 
+A request to search for gift cards.
+
 **Fields:**
 
 - `take`: integer (int32) — Number of items to take

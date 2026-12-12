@@ -15,6 +15,8 @@ Common conventions and standard error responses (429, 500) are in `api/_INDEX.md
 
 Operation ID: `CartTemplateGetCartTemplate`
 
+**Required role:** one of `ApiOwner`, `Admin`, `CartAdmin`, `CartRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `id` | path | string | Yes |  |
@@ -33,6 +35,8 @@ Operation ID: `CartTemplateUpdateCartTemplate`
 
 Add or update cart template
 
+**Required role:** one of `ApiOwner`, `Admin`, `CartAdmin`, `CartRead`.
+
 **Request body:** [`OmniumCartTemplate`](../../schemas/OmniumCartTemplate.md) — Cart template
 
 **Responses:**
@@ -48,6 +52,8 @@ Add or update cart template
 Operation ID: `CartTemplateDeleteCartTemplate`
 
 Search cart templates
+
+**Required role:** one of `ApiOwner`, `Admin`, `CartAdmin`, `CartRead`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -67,6 +73,8 @@ Operation ID: `CartTemplateSearch`
 
 Search cart templates
 
+**Required role:** one of `ApiOwner`, `Admin`, `CartAdmin`, `CartRead`.
+
 **Request body:** [`OmniumCartTemplateSearchRequestModel`](../../schemas/OmniumCartTemplateSearchRequestModel.md) — Search request object for cart templates
 
 **Responses:**
@@ -83,6 +91,8 @@ Search cart templates
 Operation ID: `CartTemplateCreateCartFromTemplate`
 
 Create cart from template
+
+**Required role:** one of `ApiOwner`, `Admin`, `CartAdmin`, `CartRead`.
 
 **Request body:** [`OmniumCartTemplateCreateCartRequest`](../../schemas/OmniumCartTemplateCreateCartRequest.md)
 

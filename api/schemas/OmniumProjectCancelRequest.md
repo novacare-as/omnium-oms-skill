@@ -1,5 +1,7 @@
 # OmniumProjectCancelRequest
 
+A request to cancel a project.
+
 **Fields:**
 
 - `projectId`: string, nullable — Project ID

@@ -15,6 +15,8 @@ Common conventions and standard error responses (429, 500) are in `api/_INDEX.md
 
 Operation ID: `ProductSettingsProductSettings`
 
+**Required role:** one of `ApiOwner`, `Admin`, `SettingsAdmin`, `SettingsRead`.
+
 **Responses:**
 
 - 200: [`OmniumProductSettings`](../../schemas/OmniumProductSettings.md) — Success
@@ -26,6 +28,8 @@ Operation ID: `ProductSettingsProductSettings`
 **Add a product type, or update if a product type with the same name already exists.**
 
 Operation ID: `ProductSettingsProductType`
+
+**Required role:** one of `ApiOwner`, `Admin`, `SettingsAdmin`.
 
 **Request body:** [`OmniumProductTypeItem`](../../schemas/OmniumProductTypeItem.md)
 
@@ -41,6 +45,8 @@ Operation ID: `ProductSettingsProductType`
 **Delete the product type with the given name.**
 
 Operation ID: `ProductSettingsDeleteProductType`
+
+**Required role:** one of `ApiOwner`, `Admin`, `SettingsAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|

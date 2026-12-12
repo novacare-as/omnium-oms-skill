@@ -12,9 +12,9 @@ Supplier search request
 - `modifiedTo`: string (date-time), nullable — Project modified before date
 - `supplierId`: string, nullable — Supplier ID
 - `searchText`: string, nullable — Free text search
-- `storeIds`: List<string>, nullable, max length 1000 — Filter by store IDs
-- `properties`: List<[`OmniumPropertyItem`](OmniumPropertyItem.md)>, nullable, max length 250 — List with custom properties to search for
-- `externalIds`: List<string>, nullable, max length 250 — Search by external IDs
+- `storeIds`: List<string>, nullable — Filter by store IDs
+- `properties`: List<[`OmniumPropertyItem`](OmniumPropertyItem.md)>, nullable — List with custom properties to search for
+- `externalIds`: List<string>, nullable — Search by external IDs
 
 **Used directly by endpoints in:**
 

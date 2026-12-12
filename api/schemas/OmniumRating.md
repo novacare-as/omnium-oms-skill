@@ -20,7 +20,7 @@ Class for rating other entities, like products, customers, stores, etc
 - `comment`: string, nullable — Rating comment
 - `storeId`: string, nullable — Store ID
 - `marketId`: string, nullable — Market ID
-- `properties`: List<[`OmniumPropertyItem`](OmniumPropertyItem.md)>, nullable, max length 250 — Custom properties for any other rating info
+- `properties`: List<[`OmniumPropertyItem`](OmniumPropertyItem.md)>, nullable — Custom properties for any other rating info
 - `imageUrl`: string, nullable — Product image
 - `attentionRequired`: boolean, nullable — Requires attention by customer service
 - `ratingReply`: [`OmniumRatingReply`](OmniumRatingReply.md)

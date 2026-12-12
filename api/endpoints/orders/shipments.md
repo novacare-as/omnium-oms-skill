@@ -17,6 +17,8 @@ Operation ID: `ShipmentsPut`
 
 Add/Update shipment on order.
 
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`, `OrderRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `orderId` | path | string | Yes | Order ID |
@@ -26,7 +28,7 @@ Add/Update shipment on order.
 **Responses:**
 
 - 200: [`OmniumOrder`](../../schemas/OmniumOrder.md) — Success
-- 201: [`OmniumOrder`](../../schemas/OmniumOrder.md) — Success
+- 201: [`OmniumOrder`](../../schemas/OmniumOrder.md) — Created
 - 400: string — Bad Request
 - 404: string — Not Found
 
@@ -39,6 +41,8 @@ Add/Update shipment on order.
 Operation ID: `ShipmentsPatch`
 
 Patch shipment on order.
+
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`, `OrderRead`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -62,6 +66,8 @@ Operation ID: `ShipmentsDeleteShipments`
 
 Delete shipment from order.
 
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`, `OrderRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `orderId` | path | string | Yes | Order ID |
@@ -83,6 +89,8 @@ Delete shipment from order.
 Operation ID: `ShipmentsAddOrderLinesToShipment`
 
 Add existing order lines to shipment.
+
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`, `OrderRead`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -106,10 +114,12 @@ Operation ID: `ShipmentsRemoveOrderLinesFromShipment`
 
 Remove existing order lines from shipment.
 
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`, `OrderRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `orderId` | path | string | Yes | Order ID |
-| `removeEmptyShipments` | query | boolean | No |  |
+| `removeEmptyShipments` | query | boolean | No | True to remove the shipments that are empty after the order lines are removed. |
 
 **Request body:** List<[`OmniumShipmentLineItemsUpdateModel`](../../schemas/OmniumShipmentLineItemsUpdateModel.md)> — Shipment with lineItemIds to remove
 

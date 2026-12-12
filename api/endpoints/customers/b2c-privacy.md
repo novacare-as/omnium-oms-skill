@@ -15,6 +15,8 @@ Common conventions and standard error responses (429, 500) are in `api/_INDEX.md
 
 Operation ID: `CustomerPrivacyChangePrivateCustomerId`
 
+**Required role:** one of `ApiOwner`, `Admin`, `CustomerAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `fromCustomerId` | query | string | Yes | Move data from this customer. Customer with this id will also be deleted! |
@@ -34,6 +36,8 @@ Operation ID: `CustomerPrivacyChangePrivateCustomerId`
 
 Operation ID: `CustomerPrivacyChangePrivateCustomerIdBatch`
 
+**Required role:** one of `ApiOwner`, `Admin`, `CustomerAdmin`.
+
 **Request body:** List<[`OmniumChangeCustomerId`](../../schemas/OmniumChangeCustomerId.md)>
 
 **Responses:**
@@ -48,6 +52,8 @@ Operation ID: `CustomerPrivacyChangePrivateCustomerIdBatch`
 **Change business customer id, and all data assosiated with that id over to new customer object.**
 
 Operation ID: `CustomerPrivacyChangeBusinessCustomerId`
+
+**Required role:** one of `ApiOwner`, `Admin`, `CustomerAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|

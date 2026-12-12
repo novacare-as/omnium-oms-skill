@@ -16,7 +16,7 @@ Payment transaction
 - `transactionId`: string, nullable — Payment ID for provider
 - `transactionType`: string, nullable — Transaction type, e.g. "Authorization", "Capture", "Credit", etc...
 - `validationCode`: string, nullable — Not in use
-- `properties`: List<[`OmniumPropertyItem`](OmniumPropertyItem.md)>, nullable, max length 250 — Custom properties
+- `properties`: List<[`OmniumPropertyItem`](OmniumPropertyItem.md)>, nullable — Custom properties
 - `paidDate`: string (date-time), nullable — Original date of payment. Could differ from "Created" if it has been pre-paid for instance
 - `created`: string (date-time), nullable — When the payment was created/registered
 - `isManuallyAdded`: boolean, nullable — If user added payment transaction in gui, not from provider

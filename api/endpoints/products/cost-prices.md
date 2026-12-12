@@ -13,6 +13,8 @@ Common conventions and standard error responses (429, 500) are in `api/_INDEX.md
 
 Operation ID: `CostPricesPutCostPrices`
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`.
+
 **Request body:** List<[`OmniumCostPriceUpdateRequest`](../../schemas/OmniumCostPriceUpdateRequest.md)>
 
 **Responses:**
@@ -25,6 +27,8 @@ Operation ID: `CostPricesPutCostPrices`
 ## `POST /api/CostPrices/Search`
 
 Operation ID: `CostPricesSearch`
+
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`, `ProductRead`.
 
 **Request body:** [`OmniumCostPriceSearchRequest`](../../schemas/OmniumCostPriceSearchRequest.md) — The CostPriceSearchRequest contains properties for filtering cost prices
 
@@ -41,9 +45,11 @@ Operation ID: `CostPricesSearch`
 
 Operation ID: `CostPricesDeleteCostPrices`
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`, `ProductRead`.
+
 **Request body:** List<[`OmniumCostPriceDeleteRequest`](../../schemas/OmniumCostPriceDeleteRequest.md)>
 
 **Responses:**
 
-- 204: Success
+- 204: No Content
 - 400: string — Bad Request

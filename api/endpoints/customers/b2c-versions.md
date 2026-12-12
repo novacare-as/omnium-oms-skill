@@ -15,6 +15,8 @@ Common conventions and standard error responses (429, 500) are in `api/_INDEX.md
 
 Operation ID: `PrivateCustomerVersionsVersionList`
 
+**Required role:** one of `ApiOwner`, `Admin`, `CustomerAdmin`, `CustomerRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `customerId` | path | string | Yes | Customer ID to fetch the version list for |
@@ -32,6 +34,8 @@ Operation ID: `PrivateCustomerVersionsVersionList`
 **Get specific private customer version**
 
 Operation ID: `PrivateCustomerGetVersion`
+
+**Required role:** one of `ApiOwner`, `Admin`, `CustomerAdmin`, `CustomerRead`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|

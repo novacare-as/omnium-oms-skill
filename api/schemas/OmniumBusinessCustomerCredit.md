@@ -1,5 +1,7 @@
 # OmniumBusinessCustomerCredit
 
+Credit information for a business customer in one market.
+
 **Fields:**
 
 - `creditBalance`: number (decimal), nullable — Customer's credit balance

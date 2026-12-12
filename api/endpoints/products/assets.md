@@ -15,6 +15,8 @@ Common conventions and standard error responses (429, 500) are in `api/_INDEX.md
 
 Operation ID: `ProductsAddProductImage`
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `url` | query | string | No |  |
@@ -37,6 +39,8 @@ Operation ID: `ProductsAddAsset`
 
 Add new product asset from stream
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `productId` | path | string | Yes | Product ID |
@@ -58,6 +62,8 @@ Add new product asset from stream
 
 Operation ID: `ProductsGetAssets`
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`, `ProductRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `assetIds` | query | List<string> | No |  |
@@ -75,6 +81,8 @@ Operation ID: `ProductsGetAssets`
 **Add assets to product. Will overwrite existing assets if there are assets added with the same asset ID on the product.**
 
 Operation ID: `ProductsAddAssets`
+
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -97,6 +105,8 @@ Operation ID: `ProductsAddAssets`
 
 Operation ID: `ProductsUpdateAssets`
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`.
+
 **Request body:** List<[`OmniumAsset`](../../schemas/OmniumAsset.md)>
 
 **Responses:**
@@ -112,6 +122,8 @@ Operation ID: `ProductsUpdateAssets`
 **Delete assets from products**
 
 Operation ID: `ProductsDeleteAssets`
+
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|

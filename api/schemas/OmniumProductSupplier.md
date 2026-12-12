@@ -1,5 +1,7 @@
 # OmniumProductSupplier
 
+A supplier of a product.
+
 **Fields:**
 
 - `supplierName`: string, nullable — Name of product supplier

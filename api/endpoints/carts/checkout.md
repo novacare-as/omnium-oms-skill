@@ -17,6 +17,8 @@ Operation ID: `CartDeleteShipments`
 
 Delete shipments from cart.
 
+**Required role:** one of `ApiOwner`, `Admin`, `CartAdmin`, `CartRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `cartId` | path | string | Yes | Cart ID |
@@ -37,6 +39,8 @@ Delete shipments from cart.
 
 Operation ID: `CartValidate`
 
+**Required role:** one of `ApiOwner`, `Admin`, `CartAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `cartId` | path | string | Yes | Cart ID for the cart to validate |
@@ -56,6 +60,8 @@ Operation ID: `CartValidate`
 **Recalculate prices**
 
 Operation ID: `CartRecalculatePrices`
+
+**Required role:** one of `ApiOwner`, `Admin`, `CartAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -131,6 +137,8 @@ Example - Split payment (Gift card + Vipps):
         }
     ]
 
+**Required role:** one of `ApiOwner`, `Admin`, `CartAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `cartId` | path | string | Yes | ID of existing cart. (Required) |
@@ -151,6 +159,8 @@ Example - Split payment (Gift card + Vipps):
 **Remove payments from existing cart**
 
 Operation ID: `CartRemovePaymentsFromCart`
+
+**Required role:** one of `ApiOwner`, `Admin`, `CartAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -222,6 +232,8 @@ Example - Shipment with free shipping discount:
         }
     ]
 
+**Required role:** one of `ApiOwner`, `Admin`, `CartAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `cartId` | path | string | Yes | ID of existing cart. (Required) |
@@ -242,6 +254,8 @@ Example - Shipment with free shipping discount:
 
 Operation ID: `CartAddStoreToCart`
 
+**Required role:** one of `ApiOwner`, `Admin`, `CartAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `cartId` | path | string | Yes | Cart ID to update |
@@ -261,6 +275,8 @@ Operation ID: `CartAddStoreToCart`
 
 Operation ID: `CartAddCouponCodeToCart`
 
+**Required role:** one of `ApiOwner`, `Admin`, `CartAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `cartId` | path | string | Yes | Cart ID to update |
@@ -276,9 +292,11 @@ Operation ID: `CartAddCouponCodeToCart`
 
 ## `PUT /api/Cart/{cartId}/ApplyVoucher/{voucherId}`
 
-**Applying voucher to cart - A payment with the corresponding value will be added to the cart.**
+**Applies a voucher to the cart as a payment of what the cart still needs, at most the value of the voucher. The voucher is spent whole, so the rest of its value is forfeited. The voucher is reserved for the cart until the order is captured, or until it is removed from the cart.**
 
 Operation ID: `CartApplyVoucher`
+
+**Required role:** one of `ApiOwner`, `Admin`, `CartAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -288,7 +306,7 @@ Operation ID: `CartApplyVoucher`
 **Responses:**
 
 - 200: [`OmniumCart`](../../schemas/OmniumCart.md) — Updated cart
-- 400: string — Bad Request
+- 400: string — The voucher cannot be used: it is not found, expired, not available, belongs to another customer than the customer of the cart, or the cart has nothing left to pay
 - 404: string — Not Found
 
 ---
@@ -298,6 +316,8 @@ Operation ID: `CartApplyVoucher`
 **Removing a voucher from the cart making the voucher available for use again.**
 
 Operation ID: `CartRemoveVoucherFromCart`
+
+**Required role:** one of `ApiOwner`, `Admin`, `CartAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -318,6 +338,8 @@ Operation ID: `CartRemoveVoucherFromCart`
 
 Operation ID: `CartAddPersonalDiscountCouponToCart`
 
+**Required role:** one of `ApiOwner`, `Admin`, `CartAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `cartId` | path | string | Yes | Cart ID to update |
@@ -336,6 +358,8 @@ Operation ID: `CartAddPersonalDiscountCouponToCart`
 **Removes coupon code from cart and recalculates discounts**
 
 Operation ID: `CartRemoveCouponCodeFromCart`
+
+**Required role:** one of `ApiOwner`, `Admin`, `CartAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -356,6 +380,8 @@ Operation ID: `CartRemoveCouponCodeFromCart`
 
 Operation ID: `CartAddGiftCardToCart`
 
+**Required role:** one of `ApiOwner`, `Admin`, `CartAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `cartId` | path | string | Yes | Cart ID to update |
@@ -375,6 +401,8 @@ Operation ID: `CartAddGiftCardToCart`
 **Remove gift card payment from cart**
 
 Operation ID: `CartRemoveGiftCardFromCart`
+
+**Required role:** one of `ApiOwner`, `Admin`, `CartAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -402,10 +430,15 @@ requests beforehand.
 The cart is never persisted by this operation: mutations are applied in-memory only and consumed by the order creation.
 On validation failure the cart in storage is untouched.
 
-**Patching payments and shipments**: use {cartPatch.orderForm.paymentsMergeMode} and
-{cartPatch.orderForm.shipmentsMergeMode} to control list behaviour:
-<list type="bullet"><item>{UpdateOnly} (default) - match existing by ID; unknown IDs counted in NotFoundCount.</item><item>{AddOrUpdate} - match existing by ID; unknown IDs appended as new.</item><item>{Replace} - wipe existing list; use the supplied list wholesale.</item></list>{cartPatch.orderForm.discounts} and {cartPatch.orderForm.couponCodes} support the same merge modes via
-{discountsMergeMode} and {couponCodesMergeMode} (discounts default to {AddOrUpdate}; coupon codes
+**Retrying**: a checkout can be repeated safely, for example after a timeout. When an earlier checkout of the cart
+already created its order (the order with the requested `orderId` was created from this cart, or the cart was
+checked out in the last 10 minutes), that order is returned with 200 and nothing else in the request is applied.
+A checkout that failed before its order was created leaves nothing behind, so the retry runs as a new checkout.
+
+**Patching payments and shipments**: use `cartPatch.orderForm.paymentsMergeMode` and
+`cartPatch.orderForm.shipmentsMergeMode` to control list behaviour:
+<list type="bullet"><item>`UpdateOnly` (default) - match existing by ID; unknown IDs counted in NotFoundCount.</item><item>`AddOrUpdate` - match existing by ID; unknown IDs appended as new.</item><item>`Replace` - wipe existing list; use the supplied list wholesale.</item></list>`cartPatch.orderForm.discounts` and `cartPatch.orderForm.couponCodes` support the same merge modes via
+`discountsMergeMode` and `couponCodesMergeMode` (discounts default to `AddOrUpdate`; coupon codes
 default to legacy replace-when-non-empty).
 
 Example - Minimal checkout (all defaults, no body required):
@@ -421,7 +454,7 @@ Example - Checkout with a consumer-specified order ID and order type:
     }
 
 Example - Checkout adding a new payment and a new shipment via patch (common case):
-{paymentsMergeMode} and {shipmentsMergeMode} are set to {AddOrUpdate} so the new items
+`paymentsMergeMode` and `shipmentsMergeMode` are set to `AddOrUpdate` so the new items
 are appended to the cart's existing lists (if any).
 
     POST /api/carts/{cartId}/Checkout
@@ -451,7 +484,7 @@ are appended to the cart's existing lists (if any).
     }
 
 Example - Checkout that replaces the cart's payments and shipments wholesale:
-{paymentsMergeMode} and {shipmentsMergeMode} are set to {Replace} so any existing
+`paymentsMergeMode` and `shipmentsMergeMode` are set to `Replace` so any existing
 entries on the cart are discarded and the supplied lists take their place.
 
     POST /api/carts/{cartId}/Checkout
@@ -512,9 +545,9 @@ Example - Checkout with customer data patched and a new payment, all in one call
         }
     }
 
-Validator selection via {validators}:
-<list type="bullet"><item>Omitted or {null} - all configured validators are executed.</item><item>Empty array {[]} - no validators are run (the consumer has opted out of validation).</item><item>Non-empty array - only the named validators are run.</item></list>
-Use GET {/api/carts/Validators} to discover the available validator names for the current tenant.
+Validator selection via `validators`:
+<list type="bullet"><item>Omitted or `null` - all configured validators are executed.</item><item>Empty array `[]` - no validators are run (the consumer has opted out of validation).</item><item>Non-empty array - only the named validators are run.</item></list>
+Use GET `/api/carts/Validators` to discover the available validator names for the current tenant.
 
 Example - Checkout running only selected validators:
 
@@ -530,6 +563,8 @@ Example - Checkout skipping all validation (consumer opts out):
         "validators": [],
     }
 
+**Required role:** one of `ApiOwner`, `Admin`, `CartAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `cartId` | path | string | Yes | Cart ID |
@@ -538,9 +573,10 @@ Example - Checkout skipping all validation (consumer opts out):
 
 **Responses:**
 
-- 200: [`OmniumCartCheckoutResult`](../../schemas/OmniumCartCheckoutResult.md) — Checkout succeeded. Result contains the created order and any validation warnings.
+- 200: [`OmniumCartCheckoutResult`](../../schemas/OmniumCartCheckoutResult.md) — Checkout succeeded, or an earlier checkout of the cart already created the order. Result contains the order and any validation warnings.
 - 400: string — Order creation already in progress for this cart.
 - 404: string — Cart does not exist, or required market could not be resolved.
+- 409: string — The cart has been checked out, but its order cannot be read yet.
 - 422: [`OmniumCartCheckoutResult`](../../schemas/OmniumCartCheckoutResult.md) — Validation failed or cart patch produced errors. Result contains validation details.
 
 ---
@@ -550,6 +586,8 @@ Example - Checkout skipping all validation (consumer opts out):
 **Get available cart validators for the current tenant. Returns the names of validators that can be used in the Validate and Checkout endpoints.**
 
 Operation ID: `CartGetValidators`
+
+**Required role:** one of `ApiOwner`, `Admin`, `CartAdmin`, `CartRead`.
 
 **Responses:**
 
@@ -564,6 +602,8 @@ Operation ID: `CartGetValidators`
 Operation ID: `CartGetShippingOptions`
 
 Based on consignee/receivers postalCode and cart market, this will return valid shipping options with price
+
+**Required role:** one of `ApiOwner`, `Admin`, `CartAdmin`, `CartRead`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -588,6 +628,8 @@ Based on consignee/receivers postalCode market, this will return valid shipping 
 This will not calculate promotion discounts or price from Shipping provider. Then you should use GetShippingOptions
 This endpoint can be used if Omnium does not have the cart, but you want to get configured shipping options
 
+**Required role:** one of `ApiOwner`, `Admin`, `CartAdmin`, `CartRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `marketId` | query | string | No | market id |
@@ -608,6 +650,8 @@ This endpoint can be used if Omnium does not have the cart, but you want to get 
 Operation ID: `CartGetPaymentOptions`
 
 Based on cart market, this will return valid payment options. If cart has storeId we will also filter on store
+
+**Required role:** one of `ApiOwner`, `Admin`, `CartAdmin`, `CartRead`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -679,6 +723,8 @@ Example - 3 for 2 promotion:
         }
     }
 
+**Required role:** one of `ApiOwner`, `Admin`, `CartAdmin`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `cartId` | path | string | Yes | Cart ID |
@@ -698,6 +744,8 @@ Example - 3 for 2 promotion:
 **Replacing discounts on cart**
 
 Operation ID: `CartUpdateDiscounts`
+
+**Required role:** one of `ApiOwner`, `Admin`, `CartAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|

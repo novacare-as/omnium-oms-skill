@@ -15,6 +15,8 @@ Common conventions and standard error responses (429, 500) are in `api/_INDEX.md
 
 Operation ID: `PriceListsGetPriceList`
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`, `ProductRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `id` | path | string | Yes | The id of the price list |
@@ -32,6 +34,8 @@ Operation ID: `PriceListsGetPriceList`
 
 Operation ID: `PriceListsDeletePriceList`
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`, `ProductRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `id` | path | string | Yes | The id of the price list to delete |
@@ -47,6 +51,8 @@ Operation ID: `PriceListsDeletePriceList`
 **Search price lists**
 
 Operation ID: `PriceListsSearchPriceLists`
+
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`, `ProductRead`.
 
 **Request body:** [`OmniumPriceListSearchRequest`](../../schemas/OmniumPriceListSearchRequest.md) — Price list search request
 
@@ -64,6 +70,8 @@ Operation ID: `PriceListsSearchPriceLists`
 
 Operation ID: `PriceListsAddPriceList`
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`, `ProductRead`.
+
 **Request body:** [`OmniumPriceList`](../../schemas/OmniumPriceList.md)
 
 **Responses:**
@@ -78,6 +86,8 @@ Operation ID: `PriceListsAddPriceList`
 **Activate price list. Will create product prices for all items in the price list.**
 
 Operation ID: `PriceListsActivatePriceList`
+
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`, `ProductRead`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -97,6 +107,8 @@ Operation ID: `PriceListsActivatePriceList`
 
 Operation ID: `PriceListsDeactivatePriceList`
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`, `ProductRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `priceListId` | path | string | Yes |  |
@@ -114,6 +126,8 @@ Operation ID: `PriceListsDeactivatePriceList`
 **Enqueue a validation run for the price list. Validators configured for the tenant are run sequentially across all items, and per-item validation errors are persisted on each item's Errors list. Returns immediately with Status set to "Validating"; poll GetPriceList to observe completion.**
 
 Operation ID: `PriceListsValidatePriceList`
+
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`, `ProductRead`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|

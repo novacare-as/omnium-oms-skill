@@ -9,7 +9,7 @@ Class for product alert, for sending notifications to users when a product is ba
 - `email`: string, nullable — Email address to send the alert to
 - `phone`: string, nullable — Phone number to send the alert to
 - `storeId`: string, nullable — StoreID of the store to monitor inventory for
-- `warehouseCodes`: List<string>, nullable, max length 250 — WarehouseID of the warehouse to monitor inventory for
+- `warehouseCodes`: List<string>, nullable — WarehouseID of the warehouse to monitor inventory for
 - `marketId`: string, nullable — MarketId determines language variant of the notification.
 - `storeName`: string, nullable — Name of store to monitor inventory for
 - `isActive`: boolean — Flag to indicate if the alert is active
@@ -20,4 +20,4 @@ Class for product alert, for sending notifications to users when a product is ba
 - `referralStoreId`: string, nullable — StoreID of the store whose staff registered the alert. Does not affect which inventory is monitored.
 - `referralStoreName`: string, nullable — Name of the store whose staff registered the alert
 - `source`: string, nullable — Channel the alert was registered through, for example "Webshop" or the name of an in-store app
-- `properties`: List<[`OmniumPropertyItem`](OmniumPropertyItem.md)>, nullable, max length 250 — Custom key/value properties on the alert
+- `properties`: List<[`OmniumPropertyItem`](OmniumPropertyItem.md)>, nullable — Custom key/value properties on the alert

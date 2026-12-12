@@ -15,6 +15,8 @@ Common conventions and standard error responses (429, 500) are in `api/_INDEX.md
 
 Operation ID: `EpcTagsGet`
 
+**Required role:** one of `ApiOwner`, `Admin`, `EpcAdmin`, `EpcRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `epc` | path | string | Yes | The EPC hex string (case and separators are ignored) |
@@ -32,6 +34,8 @@ Operation ID: `EpcTagsGet`
 **Deletes a single EPC tag**
 
 Operation ID: `EpcTagsDelete`
+
+**Required role:** one of `ApiOwner`, `Admin`, `EpcAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -51,6 +55,8 @@ Operation ID: `EpcTagsDelete`
 
 Operation ID: `EpcTagsSearch`
 
+**Required role:** one of `ApiOwner`, `Admin`, `EpcAdmin`, `EpcRead`.
+
 **Request body:** [`OmniumEpcTagSearchRequest`](../../schemas/OmniumEpcTagSearchRequest.md) — Search filters, paging and sorting. Filter by sku, GTIN, brand, status, store, order/supplier/purchase-order/delivery references, last-seen and modified dates.
 
 **Responses:**
@@ -65,6 +71,8 @@ Operation ID: `EpcTagsSearch`
 **Counts EPC tags grouped by field**
 
 Operation ID: `EpcTagsCount`
+
+**Required role:** one of `ApiOwner`, `Admin`, `EpcAdmin`, `EpcRead`.
 
 **Request body:** [`OmniumEpcTagCountRequest`](../../schemas/OmniumEpcTagCountRequest.md) — The tags to count and the fields to group by (Brand, Gtin, SkuId, Status, CompanyPrefix, Scheme, StoreId, LastSeenSource, BatchId, Label, VerificationStatus, ProductInfoState). Only counts are returned - use it for reconciliation tables and facets.
 
@@ -81,6 +89,8 @@ Operation ID: `EpcTagsCount`
 
 Operation ID: `EpcTagsPost`
 
+**Required role:** one of `ApiOwner`, `Admin`, `EpcAdmin`.
+
 **Request body:** [`OmniumEpcTag`](../../schemas/OmniumEpcTag.md) — The EPC tag to store. The EPC is the identity, so posting the same EPC again updates the stored tag. Missing GTIN/serial values are decoded from SGTIN EPCs, and missing skuId/brand/product name are resolved from the product matching the GTIN.
 
 **Responses:**
@@ -95,6 +105,8 @@ Operation ID: `EpcTagsPost`
 **Patch a single EPC tag**
 
 Operation ID: `EpcTagsPatchEpcTag`
+
+**Required role:** one of `ApiOwner`, `Admin`, `EpcAdmin`.
 
 **Request body:** [`OmniumEpcTagPatch`](../../schemas/OmniumEpcTagPatch.md) — Patch request containing the EPC and fields to update. Only the values present in the request are updated.
 
@@ -112,6 +124,8 @@ Operation ID: `EpcTagsPatchEpcTag`
 
 Operation ID: `EpcTagsUpsertMany`
 
+**Required role:** one of `ApiOwner`, `Admin`, `EpcAdmin`.
+
 **Request body:** List<[`OmniumEpcTag`](../../schemas/OmniumEpcTag.md)> — The EPC tags to store (e.g. supplier source tags). At least one, at most 10 000. The EPC is the identity, so existing tags are updated. Tags with invalid EPCs are skipped, and duplicates within the batch collapse to the last occurrence.
 
 **Responses:**
@@ -127,6 +141,8 @@ Operation ID: `EpcTagsUpsertMany`
 
 Operation ID: `EpcTagsRefreshProductInfo`
 
+**Required role:** one of `ApiOwner`, `Admin`, `EpcAdmin`.
+
 **Request body:** [`OmniumEpcTagRefreshRequest`](../../schemas/OmniumEpcTagRefreshRequest.md) — Selection of tags to refresh. Send an empty object to sweep all tags missing product info. The refresh fills missing skuIds and re-syncs the denormalized brand/product name from the products currently in Omnium - use it after pushing source tags that arrived before their products, or after product/brand corrections. The request returns immediately.
 
 **Responses:**
@@ -141,6 +157,8 @@ Operation ID: `EpcTagsRefreshProductInfo`
 **Patch many EPC tags**
 
 Operation ID: `EpcTagsPatchMany`
+
+**Required role:** one of `ApiOwner`, `Admin`, `EpcAdmin`.
 
 **Request body:** List<[`OmniumEpcTagPatch`](../../schemas/OmniumEpcTagPatch.md)> — List of patch requests. Only the values present in each request are updated, and only tags that already exist are updated - new tags are not created.
 

@@ -14,10 +14,10 @@ Object used for patching specific comment values
 - `lineItemId`: string, nullable — Optional line item reference
 - `creator`: string, nullable — Name of comment creator
 - `userId`: string, nullable — ID of comment creator
-- `attachments`: List<[`OmniumAsset`](OmniumAsset.md)>, nullable, max length 250 — List of attachments
+- `attachments`: List<[`OmniumAsset`](OmniumAsset.md)>, nullable — List of attachments
 - `parentId`: string, nullable — Parent comment ID
-- `tags`: List<string>, nullable, max length 250 — Comment tags (for categories / anchors / threads)
-- `mentions`: List<[`OmniumCommentMention`](OmniumCommentMention.md)>, nullable, max length 250 — Omnium users tagged with @ in the comment. Replaces the existing mention list when provided; patching mentions does not trigger notifications
+- `tags`: List<string>, nullable — Comment tags (for categories / anchors / threads)
+- `mentions`: List<[`OmniumCommentMention`](OmniumCommentMention.md)>, nullable — Omnium users tagged with @ in the comment. Replaces the existing mention list when provided; patching mentions does not trigger notifications
 
 **Used directly by endpoints in:**
 

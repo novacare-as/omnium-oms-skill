@@ -15,6 +15,8 @@ Common conventions and standard error responses (429, 500) are in `api/_INDEX.md
 
 Operation ID: `ProductsGet`
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`, `ProductRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `productId` | path | string | Yes | Product ID or SKU ID |
@@ -32,6 +34,8 @@ Operation ID: `ProductsGet`
 
 Operation ID: `ProductsGetRawProduct`
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`, `ProductRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `id` | path | string | Yes | Product document ID (including language post-fix when using product languages) |
@@ -48,6 +52,8 @@ Operation ID: `ProductsGetRawProduct`
 **Get product by Product ID or SKU ID. Product will be returned with prices ONLY for selected market. If you need the complete object, use get without market**
 
 Operation ID: `ProductsGetProductByMarket`
+
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`, `ProductRead`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -67,6 +73,8 @@ Operation ID: `ProductsGetProductByMarket`
 **Get product by Product ID or SKU ID. Product will be returned with prices ONLY for selected store, or valid market for store. If you need the complete object, use get without store or market**
 
 Operation ID: `ProductsGetProductByStore`
+
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`, `ProductRead`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -88,6 +96,8 @@ Operation ID: `ProductsGetProductByStore`
 
 Operation ID: `ProductsGetProductByCustomer`
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`, `ProductRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `productId` | path | string | Yes | Product ID or SKU ID |
@@ -107,6 +117,8 @@ Operation ID: `ProductsGetProductByCustomer`
 
 Operation ID: `ProductsGetVariants`
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`, `ProductRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `productId` | path | string | Yes | Product ID or SKU id |
@@ -123,6 +135,8 @@ Operation ID: `ProductsGetVariants`
 **Get list of products by product category id**
 
 Operation ID: `ProductsGetByCategory`
+
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`, `ProductRead`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -144,6 +158,8 @@ Operation ID: `ProductsGetByCategory`
 
 Operation ID: `ProductsGetByProductSearch`
 
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`, `ProductRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `productSearchId` | path | string | Yes | Product Search ID |
@@ -163,6 +179,8 @@ Operation ID: `ProductsGetByProductSearch`
 **Get list of products by search group id**
 
 Operation ID: `ProductsGetBySearchGroup`
+
+**Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`, `ProductRead`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|

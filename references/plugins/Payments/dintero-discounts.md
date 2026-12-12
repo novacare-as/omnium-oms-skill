@@ -31,22 +31,23 @@ Open the Dintero payment type under **Configuration → Settings → Payment →
 | Setting | Key | Description |
 | --- | --- | --- |
 | **Enable Dintero Discounts** | `DealEngineEnabled` | Turns the integration on. When off, Omnium never calls Deal Engine, carts keep the Omnium prices, and no receipts are sent. Use it to stop all Deal Engine calls at once, for example during a traffic spike. |
-| **Deal Engine store id** | `DealEngineStoreId` | Optional. Every cart and receipt is sent as this store, for example the web shop. When empty, the store of the cart or order is sent. |
-| **Deal Engine store id prefix** | `DealEngineStoreIdPrefix` | Optional. Put in front of the store of the cart when Deal Engine knows the stores by another id. With the prefix `EP`, store `057` is sent as `EP057`. Hidden when a fixed store id is set. |
+| **Deal Engine store id** | `DealEngineStoreId` | Optional. The Omnium store every cart and receipt is sent as, for example the web shop `800`. The prefix is put in front of it, and the receipt gets the name, organization number and phone number of this store. When empty, the store of the cart or order is sent. |
+| **Deal Engine store id prefix** | `DealEngineStoreIdPrefix` | Optional. Put in front of the store when Deal Engine knows the stores by another id. With the prefix `EP`, store `057` is sent as `EP057`, and a fixed store `800` as `EP800`. |
 | **Deal Engine gateway URL** | `DealEngineBaseUrl` | Optional. Set it when Deal Engine is reached through an API gateway signed with AWS Signature Version 4. When empty, Omnium calls D intero directly. |
+| **Deal Engine receipt URL** | `DealEngineReceiptUrl` | Optional. The full URL of the receipt endpoint, when the gateway does not have it under the gateway URL. When empty, the receipts go to `{gateway URL}/receipts/create_async`. |
 | **AWS region** | `DealEngineAwsRegion` | The AWS region of the gateway, for example `eu-west-1`. Required with a gateway URL. |
 | **AWS service name** | `DealEngineAwsService` | The AWS service the gateway signs for. When empty, `execute-api` (API Gateway) is used. |
 | **AWS access key** | `DealEngineAwsAccessKey` | The access key for the gateway. Required with a gateway URL. |
 | **AWS secret key** | `DealEngineAwsSecretKey` | The secret key for the gateway. Required with a gateway URL. |
 
-The AWS fields are shown when a gateway URL is set. Values are trimmed, so a space pasted around a value is ignored.
+The receipt URL and the AWS fields are shown when a gateway URL is set. Values are trimmed, so a space pasted around a value is ignored.
 
 ### Calling Dintero directly or through a gateway
 
 | Mode | Discount calculation | Receipts | Authentication |
 | --- | --- | --- | --- |
 | Direct (no gateway URL) | `POST https://api.dintero.com/v1/accounts/{accountId}/discounts/available_for_receipt` | `POST https://api.dintero.com/v1/accounts/{accountId}/receipts` | The Account ID, Client ID and Client secret of the Dintero payment type. The Dintero client needs access to Dintero Discounts. |
-| Gateway | `POST {gateway URL}/available-for-receipt` | `POST {gateway URL}/receipt` | AWS Signature Version 4 with the AWS settings above |
+| Gateway | `POST {gateway URL}/available-for-receipt` | `POST {receipt URL}`, or `POST {gateway URL}/receipts/create_async` without a receipt URL | AWS Signature Version 4 with the AWS settings above. The gateway must have these paths. |
 
 The request body is the same Dintero receipt in both modes. A call that takes longer than 10 seconds fails, so a slow Deal Engine never holds the web shop.
 
@@ -108,7 +109,7 @@ Omnium resets the cart to the Omnium prices and campaigns, then sends it to Deal
 
 | Receipt field | Source |
 | --- | --- |
-| `store.id` | The fixed store id, or the store of the cart with the prefix in front. An empty store when the cart has none. |
+| `store.id` | The prefix in front of the fixed store, or of the store of the cart when no fixed store is set. An empty store when the cart has none. |
 | `customer_id` | The customer id of the cart. Left out for a guest cart. |
 | `customer` | Always sent: `type` is `company` for a B2B customer and `customer` otherwise, with `pays_tax` `true`. |
 | `discount_code` | The discount codes on the cart. Left out when the cart has none. |
@@ -191,19 +192,19 @@ Add an [Export order](../../Order/workflow-steps/export/export-order.md) step wi
 
 ### Sent once, and visible on the order
 
-*   Deal Engine gives each receipt an id. Each sent shipment gets this id as an external id with the provider name `DealEngine`, so you can find the receipt of a shipment, for example to show it to the customer:
+*   Each sent shipment gets the `receipt_id` of its receipt as an external id with the provider name `DealEngine`, so you can search for the receipt of a shipment in Deal Engine, or show it to the customer:
 
     ```
-    "externalIds": [ { "providerName": "DealEngine", "id": "1c495c1b-75e4-42ce-8031-fdc14b7c8e62" } ]
+    "externalIds": [ { "providerName": "DealEngine", "id": "900435-1-20261207092900" } ]
     ```
 
 *   Dintero can accept the same receipt twice, so a shipment with a `DealEngine` external id is never sent again. A rerun of the workflow step, or an export step in a later status, sends nothing.
 
-*   When Deal Engine already has the receipt, it answers without the id. The shipment then gets the `receipt_id` of the receipt as the `DealEngine` external id.
+*   Every success answer counts as sent. The gateway endpoint `receipts/create_async` answers only `{"message":"Successfully processed receipt"}`, and Deal Engine answers a receipt it already has without the id. The shipment gets its `receipt_id` as the `DealEngine` external id in both cases.
 
 *   The receipt JSON is put on the order event log before it is sent, so the order shows what Deal Engine got, also when the send fails.
 
-*   A failed send, or an answer without a receipt id, leaves the shipment without the external id and adds the error `DealEngineReceiptError` to the order. The next run of the step sends it again.
+*   A failed send (an error status or no answer in time) leaves the shipment without the external id and adds the error `DealEngineReceiptError` to the order. The next run of the step sends it again.
 
 *   Nothing is sent when **Enable Dintero Discounts** is off.
 
@@ -258,7 +259,7 @@ Example (abbreviated: the receipt also has `purchase_at`, `transaction_date`, `a
 
 ### Sent once, and visible on the order
 
-*   The return gets the id Deal Engine gives its receipt as an external id with the provider name `DealEngine`, and it is never sent again.
+*   The return gets the `receipt_id` of its receipt (the return id) as an external id with the provider name `DealEngine`, and it is never sent again.
 *   The receipt JSON is put on the order event log before it is sent.
 *   A failed send leaves the return without the external id and adds the error `DealEngineReturnReceiptError` to the order. It has its own key, so a sent return never clears the error of a failed sale receipt.
 

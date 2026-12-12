@@ -233,7 +233,7 @@ Key schemas: [`OmniumFileDownloadRequest`](schemas/OmniumFileDownloadRequest.md)
 | [`endpoints/carts/other.md`](endpoints/carts/other.md) | Carts \| Other | 4 | Various endpoints for carts. |
 | [`endpoints/carts/search.md`](endpoints/carts/search.md) | Carts \| Search | 3 | Contains endpoints for searching for carts with different parameters. Carts are orders that are not yet confirmed by customer. Inherits order model, but has additional properties. |
 | [`endpoints/carts/templates.md`](endpoints/carts/templates.md) | Carts \| Templates | 5 | Various endpoints for carts. Cart templates are typically used as an easy way to create multiple offers to customers in a B2B context, but can be used in other scenarios as well. |
-| [`endpoints/carts/update.md`](endpoints/carts/update.md) | Carts \| Update | 8 | Contains endpoints for creating and modifying carts. Carts are orders that are not yet confirmed by customer. Inherits order model, but has additional properties. |
+| [`endpoints/carts/update.md`](endpoints/carts/update.md) | Carts \| Update | 9 | Contains endpoints for creating and modifying carts. Carts are orders that are not yet confirmed by customer. Inherits order model, but has additional properties. |
 
 Key schemas: [`OmniumCart`](schemas/OmniumCart.md), [`OmniumCartOmniumValidationResult`](schemas/OmniumCartOmniumValidationResult.md), [`OmniumCartOmniumSearchResult`](schemas/OmniumCartOmniumSearchResult.md), [`OmniumCartTemplate`](schemas/OmniumCartTemplate.md), [`OmniumProductComponent`](schemas/OmniumProductComponent.md), [`OmniumCartSearchRequest`](schemas/OmniumCartSearchRequest.md), [`OmniumDiscount`](schemas/OmniumDiscount.md), [`OmniumOrderLine`](schemas/OmniumOrderLine.md)
 
@@ -356,9 +356,9 @@ Key schemas: [`OmniumOrder`](schemas/OmniumOrder.md), [`OmniumOrderOmniumSearchR
 
 | File | Tag | Endpoints | Description |
 |------|-----|-----------|-------------|
-| [`endpoints/pos/reports.md`](endpoints/pos/reports.md) | POS \| Reports | 2 |  |
+| [`endpoints/pos/reports.md`](endpoints/pos/reports.md) | POS \| Reports | 3 |  |
 
-Key schemas: [`GenerateSAFTReportRequest`](schemas/GenerateSAFTReportRequest.md), [`OmniumZReport`](schemas/OmniumZReport.md), [`OmniumZReportFilter`](schemas/OmniumZReportFilter.md)
+Key schemas: [`OmniumZReportFilter`](schemas/OmniumZReportFilter.md), [`GenerateSAFTReportRequest`](schemas/GenerateSAFTReportRequest.md), [`OmniumZReport`](schemas/OmniumZReport.md), [`OmniumZReportStoreTotal`](schemas/OmniumZReportStoreTotal.md)
 
 ### Products
 
@@ -372,6 +372,7 @@ Key schemas: [`GenerateSAFTReportRequest`](schemas/GenerateSAFTReportRequest.md)
 | [`endpoints/products/cost-prices.md`](endpoints/products/cost-prices.md) | Products \| Cost Prices | 3 | Product cost prices. |
 | [`endpoints/products/get.md`](endpoints/products/get.md) | Products \| Get | 9 | Get products by parameters. |
 | [`endpoints/products/inventory.md`](endpoints/products/inventory.md) | Products \| Inventory | 22 | Fetch and update inventory. |
+| [`endpoints/products/inventory-counts.md`](endpoints/products/inventory-counts.md) | Products \| Inventory Counts | 8 | Inventory counts (stocktaking): create a count, register counted quantities and apply the deviations to the inventory. |
 | [`endpoints/products/price-list-items.md`](endpoints/products/price-list-items.md) | Products \| Price List Items | 7 | Product price list items. |
 | [`endpoints/products/price-lists.md`](endpoints/products/price-lists.md) | Products \| Price Lists | 7 | Product price list information. |
 | [`endpoints/products/prices.md`](endpoints/products/prices.md) | Products \| Prices | 4 | Fetch and update product prices. |
@@ -389,7 +390,7 @@ Key schemas: [`OmniumProduct`](schemas/OmniumProduct.md), [`OmniumPriceList`](sc
 
 | File | Tag | Endpoints | Description |
 |------|-----|-----------|-------------|
-| [`endpoints/projects.md`](endpoints/projects.md) | Projects | 32 | Projects |
+| [`endpoints/projects.md`](endpoints/projects.md) | Projects | 35 | Projects |
 | [`endpoints/projects/assets.md`](endpoints/projects/assets.md) | Projects \| Assets | 6 | Project assets |
 | [`endpoints/projects/change-orders.md`](endpoints/projects/change-orders.md) | Projects \| Change orders | 6 | Project change orders |
 | [`endpoints/projects/logs.md`](endpoints/projects/logs.md) | Projects \| Logs | 4 | Project logs |
@@ -434,7 +435,7 @@ Key schemas: [`OmniumRatingOmniumSearchResult`](schemas/OmniumRatingOmniumSearch
 
 | File | Tag | Endpoints | Description |
 |------|-----|-----------|-------------|
-| [`endpoints/settings.md`](endpoints/settings.md) | Settings | 3 | Settings |
+| [`endpoints/settings.md`](endpoints/settings.md) | Settings | 6 | Settings |
 | [`endpoints/settings/event-subscriptions.md`](endpoints/settings/event-subscriptions.md) | Settings \| Event Subscriptions | 7 |  |
 | [`endpoints/settings/products.md`](endpoints/settings/products.md) | Settings \| Products | 3 | Product related tenant settings |
 | [`endpoints/settings/property-options.md`](endpoints/settings/property-options.md) | Settings \| Property Options | 9 | Property options for products, customers, and other entities |
@@ -445,9 +446,9 @@ Key schemas: [`OmniumEventSubscription`](schemas/OmniumEventSubscription.md), [`
 
 | File | Tag | Endpoints | Description |
 |------|-----|-----------|-------------|
-| [`endpoints/stores.md`](endpoints/stores.md) | Stores | 13 | Warehouses, stores, and other sales channels. |
+| [`endpoints/stores.md`](endpoints/stores.md) | Stores | 14 | Warehouses, stores, and other sales channels. |
 
-Key schemas: [`OmniumStore`](schemas/OmniumStore.md), [`OmniumStoreOmniumSearchResult`](schemas/OmniumStoreOmniumSearchResult.md), [`OmniumStoreOmniumResult`](schemas/OmniumStoreOmniumResult.md), [`OmniumStorePatch`](schemas/OmniumStorePatch.md), [`OmniumStoreSearchRequest`](schemas/OmniumStoreSearchRequest.md), [`OmniumStoreUpdateResult`](schemas/OmniumStoreUpdateResult.md), [`OmniumTaxGroup`](schemas/OmniumTaxGroup.md)
+Key schemas: [`OmniumStore`](schemas/OmniumStore.md), [`OmniumStoreOmniumSearchResult`](schemas/OmniumStoreOmniumSearchResult.md), [`OmniumStorePatch`](schemas/OmniumStorePatch.md), [`OmniumStoreUpdateResult`](schemas/OmniumStoreUpdateResult.md), [`OmniumStoreOmniumResult`](schemas/OmniumStoreOmniumResult.md), [`OmniumStoreSearchRequest`](schemas/OmniumStoreSearchRequest.md), [`OmniumTaxGroup`](schemas/OmniumTaxGroup.md)
 
 ### Suppliers
 
@@ -463,7 +464,7 @@ Key schemas: [`OmniumSupplier`](schemas/OmniumSupplier.md), [`OmniumSupplierOmni
 |------|-----|-----------|-------------|
 | [`endpoints/tokens.md`](endpoints/tokens.md) | Tokens | 1 | Get JWT token for access to Omnium APIs. |
 
-Key schemas: [`OmniumTokenResponse`](schemas/OmniumTokenResponse.md)
+Key schemas: [`OmniumTokenRequest`](schemas/OmniumTokenRequest.md), [`OmniumTokenResponse`](schemas/OmniumTokenResponse.md)
 
 ### Triggers
 

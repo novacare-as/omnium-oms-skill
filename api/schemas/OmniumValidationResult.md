@@ -1,8 +1,10 @@
 # OmniumValidationResult
 
+The result of a validation.
+
 **Fields:**
 
-- `isValidatedSuccessful`: boolean
-- `validationErrors`: List<[`OmniumValidationError`](OmniumValidationError.md)>, nullable, max length 250
-- `validationWarnings`: List<[`OmniumValidationError`](OmniumValidationError.md)>, nullable, max length 250
-- `validationMessage`: string, nullable
+- `isValidatedSuccessful`: boolean — When true, the validation found no errors.
+- `validationErrors`: List<[`OmniumValidationError`](OmniumValidationError.md)>, nullable — The validation errors.
+- `validationWarnings`: List<[`OmniumValidationError`](OmniumValidationError.md)>, nullable — The validation warnings.
+- `validationMessage`: string, nullable — A message about the validation.

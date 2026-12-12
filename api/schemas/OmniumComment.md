@@ -15,10 +15,10 @@ Object used for adding and getting comments on all models
 - `lineItemId`: string, nullable — Optional line item reference
 - `creator`: string, nullable — Name of comment creator
 - `userId`: string, nullable — ID of comment creator
-- `attachments`: List<[`OmniumAsset`](OmniumAsset.md)>, nullable, max length 250 — List of attachments
+- `attachments`: List<[`OmniumAsset`](OmniumAsset.md)>, nullable — List of attachments
 - `parentId`: string, nullable — Parent comment ID
-- `tags`: List<string>, nullable, max length 250 — Comment tags (for categories / anchors / threads)
-- `mentions`: List<[`OmniumCommentMention`](OmniumCommentMention.md)>, nullable, max length 250 — Omnium users tagged with @ in the comment. Mentioned users that exist in the tenant are notified by email when the comment is created
+- `tags`: List<string>, nullable — Comment tags (for categories / anchors / threads)
+- `mentions`: List<[`OmniumCommentMention`](OmniumCommentMention.md)>, nullable — Omnium users tagged with @ in the comment. Mentioned users that exist in the tenant are notified by email when the comment is created
 - `sendNotification`: boolean, nullable — Send out notification. Requires delivery method and recipient(-s)
 - `deliveryMethod`: string, nullable — Type of notification (Available types: [Email, Sms, EmailAndSms])
 - `emailRecipient`: string, nullable — Recipient of email notification (must be valid email address)

@@ -1,9 +1,11 @@
 # OmniumAnalyticsShipment
 
+The shipment on an analytics order line.
+
 **Fields:**
 
-- `shippingMethodName`: string, nullable
-- `shipmentTrackingNumber`: string, nullable
-- `shipmentTrackingLink`: string, nullable
-- `shipmentDeliveryType`: string, nullable
-- `shippingLabel`: string, nullable
+- `shippingMethodName`: string, nullable — The name of the shipping method.
+- `shipmentTrackingNumber`: string, nullable — The tracking number for the shipment.
+- `shipmentTrackingLink`: string, nullable — The tracking link for the shipment.
+- `shipmentDeliveryType`: string, nullable — The delivery type of the shipment.
+- `shippingLabel`: string, nullable — The shipping label associated with the shipment.

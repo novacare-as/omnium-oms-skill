@@ -13,13 +13,13 @@ Inventory item for a specific SKU
 - `priorityInventory`: number (decimal) — Number of items in stock that should be sold first, for example a return the store took in outside its assortment. Allocation prefers stores holding priority items, and any stock reduction uses them up before regular stock. Never more than Inventory. Only read when an item is created: updating an existing item with POST/PUT keeps the stored value, so set it with PATCH or adjust it with PriorityInventoryChange in ProcessInventoryTransactions.
 - `calculatedInventory`: number (decimal) — Calculated inventory (used for packages where available inventory is calculated from components)
 - `location`: string, nullable — Item (warehouse) location
-- `atp`: List<[`OmniumInventoryAtp`](OmniumInventoryAtp.md)>, nullable, max length 250 — List of ATP values (future deliveries)
-- `batches`: List<[`OmniumInventoryBatch`](OmniumInventoryBatch.md)>, nullable, max length 250 — Represents a collection of inventory batches associated with the item, ordered based on the First-In, First-Out (FIFO) principle. Note: FIFO must be enabled for this property to be relevant.
-- `locationInventories`: List<[`OmniumLocationInventory`](OmniumLocationInventory.md)>, nullable, max length 250 — Location breakdown within the warehouse. Only populated when warehouse location management is enabled.
+- `atp`: List<[`OmniumInventoryAtp`](OmniumInventoryAtp.md)>, nullable — List of ATP values (future deliveries)
+- `batches`: List<[`OmniumInventoryBatch`](OmniumInventoryBatch.md)>, nullable — Represents a collection of inventory batches associated with the item, ordered based on the First-In, First-Out (FIFO) principle. Note: FIFO must be enabled for this property to be relevant.
+- `locationInventories`: List<[`OmniumLocationInventory`](OmniumLocationInventory.md)>, nullable — Location breakdown within the warehouse. Only populated when warehouse location management is enabled.
 - `maxQuantity`: number (decimal) — Max inventory quantity
 - `minQuantity`: number (decimal) — Minimum inventory quantity
 - `disableReorderSuggestions`: boolean, nullable — When true, no reorder suggestions are generated for this inventory item (SKU/warehouse combination)
-- `properties`: List<[`OmniumPropertyItem`](OmniumPropertyItem.md)>, nullable, max length 250 — Customer properties, (key values)
+- `properties`: List<[`OmniumPropertyItem`](OmniumPropertyItem.md)>, nullable — Customer properties, (key values)
 - `created`: string (date-time) — Created date
 - `modified`: string (date-time) — Modified date
 - `reorderMinQuantity`: number (decimal) — Minimum number of items to order

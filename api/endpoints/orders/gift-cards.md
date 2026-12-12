@@ -15,6 +15,8 @@ Common conventions and standard error responses (429, 500) are in `api/_INDEX.md
 
 Operation ID: `GiftCardSearch`
 
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`, `OrderRead`.
+
 **Request body:** [`OmniumGiftCardSearchRequest`](../../schemas/OmniumGiftCardSearchRequest.md) — Search request
 
 **Responses:**
@@ -31,6 +33,8 @@ Operation ID: `GiftCardScrollSearch`
 
 Scrolling is not intended for real time user requests, but rather for processing large amounts of data. Only use scroll endpoints if you intend to fetch all items returned by the search request.
            Paging (take, page) is disabled for scroll searches.
+
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`, `OrderRead`.
 
 **Request body:** [`OmniumGiftCardSearchRequest`](../../schemas/OmniumGiftCardSearchRequest.md)
 
@@ -50,6 +54,8 @@ Operation ID: `GiftCardScroll`
 The scroll Id can be obtained from a standard search request that supports scrolling.
            Scrolling is not intended for real time user requests, but rather for processing large amounts of data.
 
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`, `OrderRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `id` | path | string | Yes | The scroll id is passed on the request the next batch of data from the original request. |
@@ -57,6 +63,8 @@ The scroll Id can be obtained from a standard search request that supports scrol
 **Responses:**
 
 - 200: [`OmniumGiftCardOmniumResult`](../../schemas/OmniumGiftCardOmniumResult.md) — Success
+- 404: string — Not Found
+- 503: string — Server Error
 
 ---
 
@@ -65,6 +73,8 @@ The scroll Id can be obtained from a standard search request that supports scrol
 **Get gift card by gift card code**
 
 Operation ID: `GiftCardGet`
+
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`, `OrderRead`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|

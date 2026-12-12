@@ -11,6 +11,8 @@ Omnium can be main source of inventory for smaller customers. Monitoring and con
 ## In this section
 
 *   [API Reference](Inventory/inventory-api.md) — Update, search, and manage inventory via the API
+*   [Inventory Counts API](Inventory/inventory-counts-api.md) — Create, fill in, search and complete inventory counts (stocktaking)
+*   [Count Sessions](Inventory/count-sessions.md) — Several employees counting parts of the same inventory count
 *   [Configuration](Inventory/inventory-config.md) — Inventory tracking, reservations, ATP providers, and warehouse allocation
 *   [Available-To-Promise (ATP)](Inventory/inventory-atp.md) — Forward-looking availability calculations and delivery date promises
 *   [Inventory Valuation](Inventory/inventory-value.md) — Default, average cost, and FIFO valuation methods

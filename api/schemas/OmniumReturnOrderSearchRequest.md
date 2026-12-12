@@ -13,7 +13,7 @@ Search request object for return orders
 - `phone`: string, nullable — Customer phone
 - `customerName`: string, nullable — Customer name
 - `searchText`: string, nullable — Search text
-- `selectedStores`: List<string>, nullable, max length 250 — Selected store IDs
+- `selectedStores`: List<string>, nullable — Selected store IDs
 - `createdFrom`: string (date-time), nullable — Created from
 - `createdTo`: string (date-time), nullable — Created to
 - `modifiedFrom`: string (date-time), nullable — Modified from date

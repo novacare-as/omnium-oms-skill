@@ -15,6 +15,8 @@ Common conventions and standard error responses (429, 500) are in `api/_INDEX.md
 
 Operation ID: `PropertyOptionsGetByGroup`
 
+**Required role:** one of `Admin`, `ApiUser`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `group` | query | string | No | Group name (case-insensitive). |
@@ -33,6 +35,8 @@ Operation ID: `PropertyOptionsGetByGroup`
 
 Operation ID: `PropertyOptionsPost`
 
+**Required role:** one of `Admin`, `ApiUser`.
+
 **Request body:** [`OmniumPropertyOption`](../../schemas/OmniumPropertyOption.md) — The option to create.
 
 **Responses:**
@@ -48,6 +52,8 @@ Operation ID: `PropertyOptionsPost`
 
 Operation ID: `PropertyOptionsGetGroups`
 
+**Required role:** one of `Admin`, `ApiUser`.
+
 **Responses:**
 
 - 200: List<string> — Group names returned.
@@ -59,6 +65,8 @@ Operation ID: `PropertyOptionsGetGroups`
 **Search property options with paging. Use this to look up specific options by id, group, or other filters without being limited by the per-group cap on the basic GET endpoint.**
 
 Operation ID: `PropertyOptionsSearch`
+
+**Required role:** one of `Admin`, `ApiUser`.
 
 **Request body:** [`OmniumPropertyOptionSearchRequest`](../../schemas/OmniumPropertyOptionSearchRequest.md) — Search filters and paging parameters.
 
@@ -75,6 +83,8 @@ Operation ID: `PropertyOptionsSearch`
 
 Operation ID: `PropertyOptionsScrollSearch`
 
+**Required role:** one of `Admin`, `ApiUser`.
+
 **Request body:** [`OmniumPropertyOptionSearchRequest`](../../schemas/OmniumPropertyOptionSearchRequest.md) — Search filters. Page and Take are ignored.
 
 **Responses:**
@@ -90,6 +100,8 @@ Operation ID: `PropertyOptionsScrollSearch`
 
 Operation ID: `PropertyOptionsScroll`
 
+**Required role:** one of `Admin`, `ApiUser`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `id` | path | string | Yes | ScrollId returned by the previous Scroll call. |
@@ -97,6 +109,8 @@ Operation ID: `PropertyOptionsScroll`
 **Responses:**
 
 - 200: [`OmniumPropertyOptionOmniumResult`](../../schemas/OmniumPropertyOptionOmniumResult.md) — Next batch of results. ScrollId is null when no more pages remain.
+- 404: string — Not Found
+- 503: string — Server Error
 
 ---
 
@@ -105,6 +119,8 @@ Operation ID: `PropertyOptionsScroll`
 **Create multiple property options in a single request.**
 
 Operation ID: `PropertyOptionsAddMany`
+
+**Required role:** one of `Admin`, `ApiUser`.
 
 **Request body:** List<[`OmniumPropertyOption`](../../schemas/OmniumPropertyOption.md)> — The options to create.
 
@@ -120,6 +136,8 @@ Operation ID: `PropertyOptionsAddMany`
 **Update a property option. Group key is immutable; only Value, SortOrder, and IsActive can change.**
 
 Operation ID: `PropertyOptionsPut`
+
+**Required role:** one of `Admin`, `ApiUser`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -140,6 +158,8 @@ Operation ID: `PropertyOptionsPut`
 **Delete a property option. Does not modify any DefaultPropertyItem.PropertyOptionGroup references.**
 
 Operation ID: `PropertyOptionsDelete`
+
+**Required role:** one of `Admin`, `ApiUser`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|

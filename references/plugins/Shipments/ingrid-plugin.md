@@ -201,9 +201,11 @@ Shipment weight is calculated from the packages:
 
 ## NVIT customs data
 
-For shipments where both the sender and the recipient are in Norway, Omnium adds a `customs_declaration` to the booking, with one item per customs code (HS number) group. Ingrid forwards the data to Bring and PostNord as NVIT data. Return bookings are sent without NVIT data. Please tell if this is needed.
+For shipments where both the sender and the recipient are in Norway, Omnium adds a `customs_declaration` to the booking, with one item per customs code (HS number) group. Ingrid forwards the data to Bring and PostNord as NVIT data.
 
-Weights are sent in grams per piece, and `unit_value` is the value per piece excluding tax, in minor currency units (øre):
+For Bring, the declaration is also added when the sender is in another country, for example Sweden, and the recipient is in Norway. Bring customs clears such goods in southern Norway, and parcels to northern Norway can then transit Sweden. The shipment option must have the shipping company `bring` for this. For PostNord, the international customs flow already carries the data. Return bookings are sent without NVIT data. Please tell if this is needed.
+
+Weights are sent in whole grams per piece, with at least 1 gram, and `unit_value` is the value per piece excluding tax, in minor currency units (øre):
 
 ```
 "customs_declaration": {

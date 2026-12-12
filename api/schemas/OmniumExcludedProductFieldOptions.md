@@ -11,4 +11,4 @@ Options for excluding fields
 - `isPricesExcluded`: boolean, nullable — Excluded all prices
 - `isAssetsExcluded`: boolean, nullable — Exclude all assets (not MainImageUrl)
 - `isInventoryExcluded`: boolean, nullable — Exclude all inventory
-- `specificFields`: List<string>, nullable, max length 250 — List of specific fields to exclude. Fields should be camel cased and levels should be seperated with a dot (.),  such as "description", "prices.properties" or "variant.productCategories"
+- `specificFields`: List<string>, nullable — List of specific fields to exclude. Fields should be camel cased and levels should be seperated with a dot (.),  such as "description", "prices.properties" or "variant.productCategories"

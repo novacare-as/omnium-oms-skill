@@ -15,6 +15,8 @@ Common conventions and standard error responses (429, 500) are in `api/_INDEX.md
 
 Operation ID: `InvoicesGetInvoices`
 
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`, `OrderRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `page` | query | integer (int32) | No | Current page of the search request. Minimum 1. |
@@ -34,6 +36,8 @@ Operation ID: `InvoicesGetInvoices`
 **Returns a single invoice**
 
 Operation ID: `InvoicesGet`
+
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`, `OrderRead`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -55,6 +59,8 @@ Operation ID: `InvoicesDelete`
 
 Delete Invoice and related invoice file
 
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`, `OrderRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `invoiceId` | path | string | Yes |  |
@@ -72,6 +78,8 @@ Delete Invoice and related invoice file
 **Get all invoices associated with customer**
 
 Operation ID: `InvoicesGetInvoicesByCustomer`
+
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`, `OrderRead`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -94,6 +102,8 @@ Operation ID: `InvoicesGetInvoicesByCustomer`
 
 Operation ID: `InvoicesGetAsPdf`
 
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`, `OrderRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `invoiceId` | path | string | Yes |  |
@@ -113,6 +123,8 @@ Operation ID: `InvoicesUpdateInvoice`
 
 Add a new invoice, or update an existing invoice
 
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`, `OrderRead`.
+
 **Request body:** [`OmniumInvoice`](../schemas/OmniumInvoice.md)
 
 **Responses:**
@@ -131,6 +143,8 @@ Operation ID: `InvoicesSearch`
 
 Search for invoices.
 
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`, `OrderRead`.
+
 **Request body:** [`OmniumInvoiceSearchRequest`](../schemas/OmniumInvoiceSearchRequest.md) — Invoice search request
 
 **Responses:**
@@ -148,6 +162,8 @@ Search for invoices.
 Operation ID: `InvoicesAddInvoice`
 
 Upload invoice-file from stream. Creates a new invoice. Use UpdateInvoice to populate object with additional data.
+
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -173,6 +189,8 @@ Operation ID: `InvoicesAddFileToInvoice`
 
 Upload invoice-file from stream. Attaches the file to an existing invoice
 
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`, `OrderRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `invoiceId` | path | string | Yes | id of the invoice |
@@ -195,6 +213,8 @@ Upload invoice-file from stream. Attaches the file to an existing invoice
 Operation ID: `InvoicesAddAsset`
 
 Add new invoice asset from stream
+
+**Required role:** one of `ApiOwner`, `Admin`, `OrderAdmin`, `OrderRead`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|

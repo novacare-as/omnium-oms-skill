@@ -13,6 +13,8 @@ Common conventions and standard error responses (429, 500) are in `api/_INDEX.md
 
 Operation ID: `AccountingGetLinesForPosting`
 
+**Required role:** one of `ApiOwner`, `Admin`, `AccountingAdmin`, `AccountingRead`.
+
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `id` | path | string | Yes | Posting ID |
@@ -29,6 +31,8 @@ Operation ID: `AccountingGetLinesForPosting`
 **Get a single ledger line by ID. The posting ID is required because ledger lines are partitioned by posting in storage.**
 
 Operation ID: `AccountingGetLine`
+
+**Required role:** one of `ApiOwner`, `Admin`, `AccountingAdmin`, `AccountingRead`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
@@ -48,6 +52,8 @@ Operation ID: `AccountingGetLine`
 **Search accounting ledger lines.**
 
 Operation ID: `AccountingSearchLedgerLines`
+
+**Required role:** one of `ApiOwner`, `Admin`, `AccountingAdmin`, `AccountingRead`.
 
 **Request body:** [`OmniumAccountingLedgerLineSearchRequest`](../../schemas/OmniumAccountingLedgerLineSearchRequest.md) — Search request
 
