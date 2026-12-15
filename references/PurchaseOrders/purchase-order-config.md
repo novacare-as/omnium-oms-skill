@@ -23,6 +23,7 @@ Omnium includes a set of built-in status names that are used by default: **New**
 | IsConfirmedStatus | bool | Mark orders with this status as confirmed with the supplier |
 | IsCompleted | bool | Mark orders with this status as completed |
 | IsReadOnly | bool | Prevent editing of purchase orders in this status |
+| ReservesSourceWarehouseInventory | bool | Internal transfers in this status reserve stock in the warehouse they are sent from (**Reserves supplier warehouse inventory** in the UI). See [internal transfer reservations](purchase-order-reservations.md#internal-transfer-reservations). |
 | WorkflowSteps | [List<WorkflowStep>](purchase-order-config.md#workflow-steps) | Workflow steps to execute when entering this status |
 | EnabledForTags | List<string> | Only show this status for purchase orders with these tags. If empty, the status is available for all purchase orders. |
 | DisabledForTags | List<string> | Hide this status for purchase orders with these tags. Overrides EnabledForTags. |
@@ -57,6 +58,8 @@ These are the built-in workflow actions available for purchase order statuses:
 | CreateOrderFromPurchaseOrder | Modify | Create an order from the purchase order, using the supplier as the store. Only works if the supplier is configured as a store in Omnium. Requires `OrderType` and `MarketId` properties. |
 | AddSupplierTagsToOrders | Export | Copy all tags from the supplier to the purchase order |
 | EnrichLineItemsWithComponents | Enrich | Automatically enrich line items with product components by matching SKUs |
+| IncreaseReservedInventoryInternalTransfers | Inventory | Reserve the open quantity of each line in the source warehouse of an internal transfer. Runs only in a status with `ReservesSourceWarehouseInventory` enabled. See [internal transfer reservations](purchase-order-reservations.md#internal-transfer-reservations). |
+| RecalculateReservedInventoryInternalTransfers | Inventory | Recalculate the reserved inventory of the SKUs on an internal transfer, to correct reservations, for example when a transfer is canceled. See [internal transfer reservations](purchase-order-reservations.md#internal-transfer-reservations). |
 
 ### Sample
 

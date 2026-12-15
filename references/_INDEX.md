@@ -936,7 +936,7 @@ Manage procurement in Omnium — create purchase orders, track supplier deliveri
 - [Deliveries](PurchaseOrders/Deliveries.md) — Learn about deliveries in Omnium — how they track inbound goods from suppliers and internal transfers, manage goods reception, and connect purchase orders to warehouse inventory.
 - [API Reference](PurchaseOrders/purchase-order-api.md) — Complete guide to the Purchase Order API in Omnium. Learn how to create, manage, and fulfill purchase orders, handle deliveries and goods reception, and integrate with your procurement workflows.
 - [Configuration](PurchaseOrders/purchase-order-config.md) — Learn how to configure purchase order statuses, workflows, reorder settings, deliveries, and automation in Omnium. This guide covers all purchase order configuration options for administrators and developers.
-- [Reservations](PurchaseOrders/purchase-order-reservations.md) — Learn how order lines are reserved against purchase orders, how reservations transfer to warehouse stock during goods reception, and how to manage reservations via the API.
+- [Reservations](PurchaseOrders/purchase-order-reservations.md) — Learn how order lines are reserved against purchase orders, how reservations transfer to warehouse stock during goods reception, how internal transfers reserve stock in the warehouse they are sent from, and how to manage reservations via the API.
 - [Suppliers](PurchaseOrders/Suppliers.md) — Learn about suppliers in Omnium — how they relate to purchase orders, products, lead times, and inventory replenishment.
 - [Validation](PurchaseOrders/validation.md) — How purchase order validation works in Omnium — ensuring orders are valid before they are sent to suppliers.
 
