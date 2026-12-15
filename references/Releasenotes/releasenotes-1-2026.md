@@ -4,19 +4,90 @@ Source: https://docs.omnium.no/docs/Releasenotes/releasenotes-1-2026
 
 > Key updates, bug fixes, and improvements for Omnium in 2026, detailed week by week.
 
-**Black week and Christmas**: We will freeze deploy during the last part of November and of December to ensure a stable environment during the important periods.
+**Christmas**: We will freeze deploy during the last part of December to ensure a stable environment.
 
 | Release | Development period | Release date |
 | --- | --- | --- |
-| 2026-39 | Nov 2 – Nov 8 | Nov 17, 2026 |
-| 2026-40 | Nov 9 – Nov 29 | Dec 8, 2026 |
 | 2026-41 | Nov 30 – Dec 6 | Dec 15, 2026 |
 | 2026-42 | Dec 7 – Dec 13 | Dec 22, 2026 |
 | 2026-43 | Dec 14 – Jan 3 | Jan 12, 2027 |
 
-## Release 2026-41
+## Upcoming Release 2026-42
 
-## Upcoming Release 2026-41
+Release date: Dec 22, 2026
+
+### Main focus areas
+
+This release brings improvements across product management, order workflows, inventory planning and the In-Store App. Highlights include expanded product filtering, more flexible workflow permissions, AI-assisted purchasing, improved allocation handling and new notification capabilities. There are also changes to shipping option visibility, promotion calculations and price list management.
+
+### Key changes and improvements
+
+#### Product Management & Notifications
+
+*   **Expanded product filtering:** The Product Query API now supports filtering by `isBackorder`, `discontinuedFrom` and `discontinuedTo`. A match is returned when either the product or one of its variants meets the criteria.
+*   **Product property ordering:** Product properties can now be ordered in product settings, both for default properties and individual product types. The configured order is reflected in the product page and editor. Unordered properties follow alphabetically, with natural sorting for names such as `BulletPoint2` and `BulletPoint10`.
+*   **Back-in-stock signup confirmation:** A new `Product alert - created` notification template lets customers receive an email or SMS confirmation when signing up for a back-in-stock alert. It uses the same merge fields as `Product alert - in stock`. Duplicate signups for the same variant, store and email address or phone number reuse the existing alert.
+*   **More compact notification list:** Notifications now show up to five markets and five shipping methods by default, with a Show more option for the remaining entries.
+*   **Conditional shipment notification text:** Notification templates can now display text based on properties of order lines in a shipment. Use `\{CONDITIONAL_TEXT_START:OrderLines.<Key>:<Value>\}` to show text when a matching product is present, or provide an empty value for default text.
+
+#### Order Management & Workflows
+
+*   **Workflow step notes:** Internal notes can now be added to workflow steps and groups, helping document their purpose and why they are included.
+*   **Role-based workflow permissions:** Configure which user roles can see and execute individual manual workflow steps. You can also hide the entire Run workflow menu for selected roles.
+*   **Workflow step search:** When creating a workflow, you can now search for steps by name.
+*   **Improved promotion step calculations:** Step promotions now evaluate thresholds against the price after sale prices and higher-priority promotions. Manual discounts do not affect step eligibility, and existing orders retain the step they were placed with.
+*   **Promotion configuration warnings:** The promotion editor now warns when using a discounted or member price as the calculation base together with a price filter that excludes that price type.
+
+#### Inventory, Purchasing & Allocation
+
+*   **AI-assisted purchasing:** Buyers can use the Omnium MCP and AI assistant to set minimum and maximum stock levels based on sales, understand and recalculate reorder suggestions, edit purchase order lines, add waiting customer orders, track supplier delivery performance and create purchase orders for multiple stores.
+*   **Warehouse-filtered inventory events:** Inventory event subscriptions can now be restricted to selected warehouses, so only changes from those warehouses are sent.
+*   **Improved allocation of product options:** Product options such as engravings and prints now stay in the same shipment as their associated products during allocation planning and when lines are moved between shipments.
+
+#### In-Store App & Core
+
+*   **Omnium assistant in the In-Store App:** Add the assistant tile to the home screen or Quick Access to ask questions about store sales, stock and orders, with answers presented alongside charts.
+*   **Improved settlement experience:** The settlement page now places the current device first, clearly indicates selected devices and shows the number of devices included in the settlement.
+*   **Store VAT rate import:** VAT rates can now be pasted as JSON in the store's Accounting tab. Each row is validated against the tenant's configured VAT rates before being applied.
+*   **Queue job visibility:** The Queue status tab in System tools now displays jobs per queue. Promotion price update jobs include the promotion being processed, status, progress and any errors.
+
+#### Integrations & APIs
+
+*   **Shipping option API visibility:** `GetShippingOptions` and `GetShippingOptionsByZipCode` now return options even when `HideInOms` is enabled. Only `HideFromApi` hides an option from these endpoints. If an option should remain hidden from checkout, enable `HideFromApi` as well.
+*   **Sitoo product export:** A new per-market setting, `Export all products as active`, exports all products and variants to Sitoo as active, regardless of their active status in Omnium.
+*   **Dintero payment reference:** When creating an order from a Dintero-paid cart, Omnium now sends the order number as `merchant_reference_2`, making payments easier to find in the Dintero backoffice.
+*   **Configured order number series:** Orders created from carts now use the configured order number series. An order number supplied through the cart API is only used when no series is configured or when the checkout request includes an `OrderId`.
+
+#### Price Lists
+
+*   **Improved price list Full view:** Total revenue is now displayed excluding VAT. New settings support margin calculations against landed standard cost in the list currency, display margins beneath the party selling price, add dropdown columns such as placement, and warn about products included in other campaigns within a configurable number of days.
+
+| Type | Issue No | Domain | Description |
+| --- | --- | --- | --- |
+| Feature | #DEV-26845 | Product | The product Query API can now filter products by isBackorder and by discontinued date (discontinuedFrom and discontinuedTo). A product matches when the product or one of its variants has the value. |
+| Feature | #DEV-26844 | Core | The settlement page in the In-Store App now shows your own device at the top, and each device shows clearly if it is selected. The button shows how many devices you settle. |
+| Feature | #DEV-26841 | Notifcation | The notification list now shows at most 5 markets and 5 shipping methods for each notification. Click Show more to see the rest. |
+| Bugfix | #DEV-26840 | Cart | The cart API endpoints GetShippingOptions and GetShippingOptionsByZipCode now return shipping options that have HideInOms turned on. Only the HideFromApi setting now hides a shipping option from the API. If you use HideInOms to keep a shipping option out of your checkout, also turn on HideFromApi for that option. |
+| Feature | #DEV-26838 | Order management | You can now write an internal note on each workflow step and workflow group. Use it to record why the step is in the workflow and what it is for, so you can later decide if you still need it. |
+| Feature | #DEV-26794 | Core | The In-Store app has an Omnium assistant. Add the assistant tile to the home screen or Quick Access, then ask about the store's sales, stock and orders and get answers with charts. |
+| Feature | #DEV-26769 | Product | A new notification template, 'Product alert - created', lets you send a confirmation by email or SMS when a customer signs up for a back-in-stock alert. The template has the same merge fields as 'Product alert - in stock'. When a customer signs up again for the same variant and store with the same email (or phone), Omnium keeps the existing alert and creates no new one, so the customer gets one confirmation and one in-stock message. |
+| Feature | #DEV-26745 | Order management | You can now choose which user roles can see and run each manual workflow step in the Run workflow menu on an order. You can also hide the whole Run workflow menu for a role. |
+| Feature | #DEV-26744 | Events | Event subscriptions for the Inventory model can now be filtered on warehouses. Only inventory changes in the selected warehouses are sent to the subscription. |
+| Feature | #DEV-26738 | Core | Notification templates can now show text based on a property on the order lines in the shipment, for example a pickup department code copied from the product category. Use `\{CONDITIONAL_TEXT_START:OrderLines.<Key>:<Value>\}` to show a text when a product in the shipment has that code, and an empty value for a default text when no product has a code. |
+| Feature | #DEV-26737 | Sitoo Connector | A new Sitoo setting per market, 'Export all products as active', sends all products and variants to Sitoo as active, also the ones that are inactive in Omnium. Use it when the active flag only controls the web shop and all products must be sellable in the POS. |
+| Bugfix | #DEV-26727 | Cart | Orders created from a cart now get their order number from the configured order number series. An order number set on the cart through the API is used only when no order number series is configured, or when the checkout request includes an `OrderId`. |
+| Feature | #DEV-26724 | Inventory | Through the Omnium MCP and the AI assistant, buyers can now set minimum and maximum stock levels from sales, see why a reorder quantity is suggested and recalculate suggestions. They can also edit purchase order lines, add waiting customer orders, follow up supplier delivery performance and create purchase orders for several stores at once. |
+| Feature | #DEV-26720 | AllocationEngine | The allocation engine now keeps a product option, such as an engraving or a print, in the same shipment as the product it belongs to, both when it plans the allocation and when it moves lines to new shipments. |
+| Feature | #DEV-26709 | Product | You can now choose the order of product properties. In the product settings, drag the properties into place in Default properties and in each product type. The product page and the product editor then show the properties and key groups in that order, and properties without a set order follow by name, with BulletPoint2 before BulletPoint10. |
+| Feature | #DEV-26704 | Payment integration | When Omnium creates an order from a cart that is paid with Dintero, Omnium now sends the order number to Dintero as merchant\_reference\_2. You can then find the payment in the Dintero backoffice by the Omnium order number. |
+| Feature | #DEV-26699 | Core | You can now paste the VAT rates of a store as JSON in the Accounting tab of the store, next to its accounts. Omnium checks each row against the tenant's VAT rates before it applies them. |
+| Feature | #DEV-26692 | Core | When you add a new workflow, you can now search for steps by name. |
+| Bugfix | #DEV-26642 | Order management | Step promotions (a percentage or an amount that grows with the total) now check the steps against the price the customer pays after sale prices and after promotions with a higher priority, such as kits and multibuys. Before, the steps were checked against the full price, so a cart could reach a step although a sale price or an earlier promotion had already lowered the price below it. Carts with sale items close to a step limit will therefore reach the step less often than before. Manual discounts do not affect the steps, so a manual discount never makes a cart lose a step. Orders that were placed before this release keep the step they were placed with. |
+| Feature | #DEV-26491 | Core | The Queue status tab in System tools now shows the jobs of each queue. For promotion price updates you see which promotion is processed, the status, the progress and the error if a job fails. |
+| Feature | #DEV-26025 | Product | The total revenue in the price list Full view is now shown excl. VAT. New price list settings measure margins against a landed standard cost in the list currency, show each margin under the price the party sells at, add dropdown columns such as placement, and warn when a product was or will be in another campaign within a set number of days. |
+| Feature | #DEV-25824 | Order management | The promotion editor now warns when "Use discounted price as base" or "Use member price as base" is combined with a price filter that excludes that price type, since the filter leaves no such price for the promotion to calculate from. |
+
+## Release 2026-41
 
 Release date: Dec 15, 2026
 
