@@ -257,7 +257,7 @@ Key schemas: [`OmniumComment`](schemas/OmniumComment.md), [`OmniumCommentPatch`]
 
 | File | Tag | Endpoints | Description |
 |------|-----|-----------|-------------|
-| [`endpoints/customers/b2b.md`](endpoints/customers/b2b.md) | Customers \| B2B | 21 | Business customers are used for B2B commerce. Share many of the same properties as private customers. |
+| [`endpoints/customers/b2b.md`](endpoints/customers/b2b.md) | Customers \| B2B | 22 | Business customers are used for B2B commerce. Share many of the same properties as private customers. |
 | [`endpoints/customers/b2b-assets.md`](endpoints/customers/b2b-assets.md) | Customers \| B2B \| Assets | 5 | Manage assets on Business Customers. |
 | [`endpoints/customers/b2b-contact-persons.md`](endpoints/customers/b2b-contact-persons.md) | Customers \| B2B \| Contact persons | 3 | Manage contact persons on Business Customers. |
 | [`endpoints/customers/b2c.md`](endpoints/customers/b2c.md) | Customers \| B2C | 36 | Private customers are used for B2C or D2C commerce. |
@@ -265,7 +265,7 @@ Key schemas: [`OmniumComment`](schemas/OmniumComment.md), [`OmniumCommentPatch`]
 | [`endpoints/customers/b2c-versions.md`](endpoints/customers/b2c-versions.md) | Customers \| B2C \| Versions | 2 | Fetch previous versions of private customers. |
 | [`endpoints/customers/customer-groups.md`](endpoints/customers/customer-groups.md) | Customers \| Customer groups | 4 | Customers groups are used to organize groups of customers and assign prices and promotions to groups of customers. |
 
-Key schemas: [`OmniumBusinessCustomer`](schemas/OmniumBusinessCustomer.md), [`OmniumCustomerClubMember`](schemas/OmniumCustomerClubMember.md), [`OmniumPrivateCustomer`](schemas/OmniumPrivateCustomer.md), [`OmniumBusinessCustomerOmniumSearchResult`](schemas/OmniumBusinessCustomerOmniumSearchResult.md), [`OmniumConsent`](schemas/OmniumConsent.md), [`OmniumCustomerSearchRequest`](schemas/OmniumCustomerSearchRequest.md), [`OmniumCustomerUpdateResult`](schemas/OmniumCustomerUpdateResult.md), [`OmniumAsset`](schemas/OmniumAsset.md)
+Key schemas: [`OmniumBusinessCustomer`](schemas/OmniumBusinessCustomer.md), [`OmniumCustomerClubMember`](schemas/OmniumCustomerClubMember.md), [`OmniumPrivateCustomer`](schemas/OmniumPrivateCustomer.md), [`OmniumBusinessCustomerOmniumSearchResult`](schemas/OmniumBusinessCustomerOmniumSearchResult.md), [`OmniumCustomerUpdateResult`](schemas/OmniumCustomerUpdateResult.md), [`OmniumConsent`](schemas/OmniumConsent.md), [`OmniumCustomerSearchRequest`](schemas/OmniumCustomerSearchRequest.md), [`OmniumAsset`](schemas/OmniumAsset.md)
 
 ### Date Planners
 
@@ -417,11 +417,11 @@ Key schemas: [`OmniumCampaign`](schemas/OmniumCampaign.md), [`OmniumCampaignRequ
 | File | Tag | Endpoints | Description |
 |------|-----|-----------|-------------|
 | [`endpoints/purchase-orders.md`](endpoints/purchase-orders.md) | Purchase Orders | 22 | Purchase orders |
-| [`endpoints/purchase-orders/deliveries.md`](endpoints/purchase-orders/deliveries.md) | Purchase Orders \| Deliveries | 12 | Deliveries |
+| [`endpoints/purchase-orders/deliveries.md`](endpoints/purchase-orders/deliveries.md) | Purchase Orders \| Deliveries | 16 | Deliveries |
 | [`endpoints/purchase-orders/reorder-suggestions.md`](endpoints/purchase-orders/reorder-suggestions.md) | Purchase Orders \| Reorder Suggestions | 6 |  |
 | [`endpoints/purchase-orders/workflows.md`](endpoints/purchase-orders/workflows.md) | Purchase Orders \| Workflows | 2 | Purchase order workflows |
 
-Key schemas: [`OmniumPurchaseOrder`](schemas/OmniumPurchaseOrder.md), [`OmniumComment`](schemas/OmniumComment.md), [`OmniumDelivery`](schemas/OmniumDelivery.md), [`OmniumReorderSuggestionOmniumResult`](schemas/OmniumReorderSuggestionOmniumResult.md), [`OmniumDeliveryGoodsReceptionLine`](schemas/OmniumDeliveryGoodsReceptionLine.md), [`OmniumPurchaseOrderOmniumResult`](schemas/OmniumPurchaseOrderOmniumResult.md), [`OmniumPurchaseOrderOmniumScrollableQueryResult`](schemas/OmniumPurchaseOrderOmniumScrollableQueryResult.md), [`OmniumPurchaseOrderOmniumSearchResult`](schemas/OmniumPurchaseOrderOmniumSearchResult.md)
+Key schemas: [`OmniumPurchaseOrder`](schemas/OmniumPurchaseOrder.md), [`OmniumDelivery`](schemas/OmniumDelivery.md), [`OmniumComment`](schemas/OmniumComment.md), [`OmniumReorderSuggestionOmniumResult`](schemas/OmniumReorderSuggestionOmniumResult.md), [`OmniumDeliveryGoodsReceptionLine`](schemas/OmniumDeliveryGoodsReceptionLine.md), [`OmniumPurchaseOrderOmniumResult`](schemas/OmniumPurchaseOrderOmniumResult.md), [`OmniumPurchaseOrderOmniumScrollableQueryResult`](schemas/OmniumPurchaseOrderOmniumScrollableQueryResult.md), [`OmniumPurchaseOrderOmniumSearchResult`](schemas/OmniumPurchaseOrderOmniumSearchResult.md)
 
 ### Ratings
 

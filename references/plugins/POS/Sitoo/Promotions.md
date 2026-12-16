@@ -187,6 +187,52 @@ Used when you want to subtract a specific amount from the order total, with the 
 | --- | --- | --- |
 | Reward | M | reward.PromotionAmounts (one for each market) |
 
+```json
+{
+    "id": "3d0b7a4f-47ce-4e7f-8732-07f315cc1cca",
+    "name": "OrderDiscountM",
+    "title": "Handlekurvrabatt - 100",
+    "activeFrom": "2025-07-28T08:30:50.0662422Z",
+    "activeTo": "2026-07-01T08:30:00Z",
+    "markets": [
+        "NOR"
+    ],
+    "stores": [],
+    "filterOnWarehouseStores": false,
+    "orderTypes": [],
+    "customerGroups": [],
+    "deactivated": false,
+    "priority": 10,
+    "promotionService": 3,
+    "promotionData": {
+        "$type": "Omnium.Core.Promotions.Models.Order.OrderAmountPromotion, Omnium.Core",
+        "promotionService": 3,
+        "promotionType": "OrderAmountPromotion",
+        "calculateProductPricesCouponCodeNotApplied": false,
+        "reward": {
+            "promotionAmounts": [
+                {
+                    "amount": 100,
+                    "currency": "NOK",
+                    "marketId": "NOR"
+                }
+            ],
+            "percentage": 0,
+            "usePercentage": false
+        }
+    },
+    "couponCode": "test",
+    "additionalCoupons": [],
+    "canBeCombinedWithOtherPromotions": false,
+    "alwaysApply": false,
+    "disallowCombinationWithCouponDiscounts": false,
+    "customerClubMembersOnly": false,
+    "isBonusPointsReward": false
+}
+```
+
+In gui it should look like this: ![Image](https://docs.omnium.no/_next/image?url=%2F_next%2Fstatic%2Fmedia%2FPromotion-OrderDiscountM-GUI.335fd540.png&w=3840&q=75)
+
 #### OrderDiscountX
 
 _Percentage discount applied to the entire order._
@@ -304,6 +350,81 @@ For example, “3 socks for $10”, where you buy a specific quantity for a fixe
 | X | Required buy amount | promotionData.PromotionMultiBuyReward.RequiredBuyAmount |
 | M | Fixed price M | promotionData.PromotionMultiBuyReward.Reward.Amount |
 
+Json example in Omnium that will generate this voucher type in Sitoo:
+
+```json
+{
+    "id": "22d6208e-0a8a-4a4d-9bd6-406be9a78f97",
+    "value": {
+        "id": "22d6208e-0a8a-4a4d-9bd6-406be9a78f97",
+        "name": "ProductBuyXForPriceM",
+        "title": "ProductBuyXForPriceM - 5 for 100kr",
+        "activeFrom": "2025-07-29T10:50:41.076509Z",
+        "activeTo": "2025-07-29T10:50:41.07651Z",
+        "markets": [
+            "NOR"
+        ],
+        "stores": [],
+        "filterOnWarehouseStores": false,
+        "orderTypes": [],
+        "customerGroups": [],
+        "deactivated": false,
+        "priority": 10,
+        "promotionService": 1,
+        "promotionData": {
+            "$type": "Omnium.Core.Promotions.Models.OrderLine.MultibuyPromotion, Omnium.Core",
+            "promotionService": 1,
+            "promotionType": "MultibuyPromotion",
+            "calculateProductPricesCouponCodeNotApplied": true,
+            "categoryAndBrandFilter": {
+                "categories": [],
+                "requiredCategories": [],
+                "excludedCategories": [],
+                "brands": [],
+                "excludedBrands": [],
+                "products": [],
+                "excludedProducts": [],
+                "seasons": [],
+                "excludedSeasons": []
+            },
+            "promotionMultiBuyReward": {
+                "requiredBuyAmount": 5,
+                "numberOfDiscountedItems": 0,
+                "reward": {
+                    "promotionAmounts": [
+                        {
+                            "amount": 100,
+                            "currency": "NOK",
+                            "marketId": "NOR"
+                        }
+                    ],
+                    "percentage": 0,
+                    "usePercentage": false
+                },
+                "isMixAndMatch": false,
+                "isFixedPrice": true,
+                "promotionAdvancedReward": {
+                    "isAdvancedRewardEnabled": false,
+                    "isDiscountMostExpensive": false,
+                    "discountUsageLimit": 0
+                }
+            },
+            "discountedCategories": [],
+            "discountedProducts": [],
+            "totalHits": 0
+        },
+        "additionalCoupons": [],
+        "canBeCombinedWithOtherPromotions": false,
+        "alwaysApply": false,
+        "disallowCombinationWithCouponDiscounts": false,
+        "customerClubMembersOnly": false,
+        "isBonusPointsReward": false
+    }
+}
+```
+
+In gui it should look like this: ![Image](https://docs.omnium.no/_next/image?url=%2F_next%2Fstatic%2Fmedia%2FPromotion-ProductBuyXForPriceM-GUI.e9dc2129.png&w=3840&q=75)
+
 #### ProductBuyXPayForY
 
 **Buy X items, pay only for Y items.**
@@ -316,6 +437,73 @@ For example, “Buy 3, pay for 2” deals where the cheapest item is free.
 | Y | Number paid full price | RequiredBuyAmount |
 
 "Buy 3, pay for 2" is RequiredBuyAmount 2, NumberOfDiscountedItems 1 and a 100% reward.
+
+```json
+{
+    "id": "719d561b-2c5a-4ea6-ba34-72820ee426b6",
+    "activeFrom": "2025-07-29T11:21:50.631286Z",
+    "activeTo": "2026-07-29T11:21:00.000Z",
+    "filterOnWarehouseStores": false,
+    "deactivated": false,
+    "priority": 3,
+    "promotionService": 1,
+    "promotionData": {
+        "$type": "Omnium.Core.Promotions.Models.OrderLine.MultibuyPromotion, Omnium.Core",
+        "promotionService": 1,
+        "promotionType": "MultibuyPromotion",
+        "calculateProductPricesCouponCodeNotApplied": true,
+        "totalHits": 0,
+        "categoryAndBrandFilter": {
+            "categories": [],
+            "requiredCategories": [],
+            "excludedCategories": [],
+            "brands": [],
+            "excludedBrands": [],
+            "products": [],
+            "excludedProducts": [],
+            "seasons": [],
+            "excludedSeasons": []
+        },
+        "promotionMultiBuyReward": {
+            "requiredBuyAmount": "2",
+            "numberOfDiscountedItems": "1",
+            "reward": {
+                "percentage": 100,
+                "usePercentage": true,
+                "promotionAmounts": []
+            },
+            "promotionAdvancedReward": {
+                "isAdvancedRewardEnabled": true,
+                "isDiscountOnMostExpensive": false,
+                "discountUsageLimit": 3
+            },
+            "isMixAndMatch": false,
+            "isFixedPrice": false
+        },
+        "discountedCategories": [],
+        "discountedProducts": []
+    },
+    "canBeCombinedWithOtherPromotions": false,
+    "alwaysApply": false,
+    "disallowCombinationWithCouponDiscounts": false,
+    "customerClubMembersOnly": false,
+    "isBonusPointsReward": false,
+    "indexIdentifier": "719d561b-2c5a-4ea6-ba34-72820ee426b6",
+    "createdDate": "2025-07-30T11:21:50.631289Z",
+    "properties": [],
+    "additionalCoupons": [],
+    "markets": [
+        "NOR"
+    ],
+    "customerGroups": [],
+    "stores": [],
+    "name": "ProductBuyXPayForY",
+    "title": "ProductBuyXPayForY - 3 for 2",
+    "orderTypes": []
+}
+```
+
+In gui it should look like this: ![Image](https://docs.omnium.no/_next/image?url=%2F_next%2Fstatic%2Fmedia%2FPromotion-ProductBuyXPayForY-GUI.32a7118b.png&w=3840&q=75)
 
 #### ProductBuyXPayForYDiscountZRest
 
@@ -331,6 +519,71 @@ The input fields for this discount is a little bit different in Omnium and Sitoo
 | Y | Number paid full price | RequiredBuyAmount |
 | Z | % discount on remaining items | Reward.percentage |
 
+```json
+{
+    "id": "dc38e9a4-70f0-4348-b22d-f1f44f75184a",
+    "name": "ProductBuyXPayForYDiscountZRest",
+    "title": "ProductBuyXPayForYDiscountZRest - 10, 6 for 20%",
+    "activeFrom": "2025-07-29T11:38:36.309185Z",
+    "activeTo": "2026-07-30T11:38:00Z",
+    "markets": [
+        "NOR"
+    ],
+    "stores": [],
+    "filterOnWarehouseStores": false,
+    "orderTypes": [],
+    "customerGroups": [],
+    "deactivated": false,
+    "priority": 2,
+    "promotionService": 1,
+    "promotionData": {
+        "$type": "Omnium.Core.Promotions.Models.OrderLine.MultibuyPromotion, Omnium.Core",
+        "promotionService": 1,
+        "promotionType": "MultibuyPromotion",
+        "calculateProductPricesCouponCodeNotApplied": true,
+        "categoryAndBrandFilter": {
+            "categories": [],
+            "requiredCategories": [],
+            "excludedCategories": [],
+            "brands": [],
+            "excludedBrands": [],
+            "products": [],
+            "excludedProducts": [],
+            "seasons": [],
+            "excludedSeasons": []
+        },
+        "promotionMultiBuyReward": {
+            "requiredBuyAmount": "4",
+            "numberOfDiscountedItems": "6",
+            "reward": {
+                "percentage": 20,
+                "usePercentage": true
+            },
+            "isMixAndMatch": false,
+            "promotionAdvancedReward": {
+                "isAdvancedRewardEnabled": false,
+                "isDiscountMostExpensive": false,
+                "discountUsageLimit": 0
+            }
+        },
+        "discountedCategories": [],
+        "discountedProducts": [],
+        "totalHits": 391,
+        "lastPriceUpdate": "2025-07-30T11:47:07.406238Z"
+    },
+    "additionalCoupons": [],
+    "canBeCombinedWithOtherPromotions": false,
+    "alwaysApply": false,
+    "disallowCombinationWithCouponDiscounts": false,
+    "customerClubMembersOnly": false,
+    "isBonusPointsReward": false
+}
+```
+
+In Omnium Gui, the promotion setup should look like this:
+
+![Image](https://docs.omnium.no/_next/image?url=%2F_next%2Fstatic%2Fmedia%2FPromotion-ProductBuyXPayForYDiscountZRest-GUI.10d37e8f.png&w=3840&q=75)
+
 #### ProductBuyMinXDiscountY
 
 **Buy a minimum quantity X, get Y% discount on all items.**
@@ -344,6 +597,71 @@ Note: To be able to discount all items in Omnium, the key is to set NumberOfDisc
 | X | Min number of items | RequiredBuyAmount |
 | Number discounted items | Set to 0 to discount all | NumberOfDiscountedItems = 0 |
 | Y | % discount on all items | Reward.percentage |
+
+```json
+{
+    "id": "31d8c2f5-2a20-4a8f-951d-7b8754e2db1e",
+    "name": "ProductBuyMinXDiscountY",
+    "title": "ProductBuyMinXDiscountY - 10, get 10 %",
+    "activeFrom": "2025-07-29T12:19:02.087804Z",
+    "activeTo": "2025-07-29T12:19:00.000Z",
+    "markets": [
+        "NOR"
+    ],
+    "stores": [],
+    "filterOnWarehouseStores": false,
+    "orderTypes": [],
+    "customerGroups": [],
+    "deactivated": false,
+    "priority": 10,
+    "promotionService": 1,
+    "promotionData": {
+        "$type": "Omnium.Core.Promotions.Models.OrderLine.MultibuyPromotion, Omnium.Core",
+        "promotionService": 1,
+        "promotionType": "MultibuyPromotion",
+        "calculateProductPricesCouponCodeNotApplied": true,
+        "categoryAndBrandFilter": {
+            "categories": [],
+            "requiredCategories": [],
+            "excludedCategories": [],
+            "brands": [],
+            "excludedBrands": [],
+            "products": [],
+            "excludedProducts": [],
+            "seasons": [],
+            "excludedSeasons": []
+        },
+        "promotionMultiBuyReward": {
+            "requiredBuyAmount": 10,
+            "numberOfDiscountedItems": 0,
+            "reward": {
+                "percentage": 10,
+                "usePercentage": true
+            },
+            "isMixAndMatch": false,
+            "promotionAdvancedReward": {
+                "isAdvancedRewardEnabled": true,
+                "isDiscountMostExpensive": false,
+                "discountUsageLimit": 0
+            }
+        },
+        "discountedCategories": [],
+        "discountedProducts": [],
+        "totalHits": 391,
+        "lastPriceUpdate": "2025-07-30T12:47:15.98931Z"
+    },
+    "additionalCoupons": [],
+    "canBeCombinedWithOtherPromotions": false,
+    "alwaysApply": false,
+    "disallowCombinationWithCouponDiscounts": false,
+    "customerClubMembersOnly": false,
+    "isBonusPointsReward": false
+}
+```
+
+In Omnium Gui, the promotion setup should look like this:
+
+![Image](https://docs.omnium.no/_next/image?url=%2F_next%2Fstatic%2Fmedia%2FPromotion-ProductBuyMinXDiscountY-GUI.5491fa32.png&w=3840&q=75)
 
 #### ProductBuyXGetDiscountList
 

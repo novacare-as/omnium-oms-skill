@@ -20,7 +20,7 @@ Every schema with its description. Search this file for a name or keyword, then 
 - [OmniumAddRentalProductToCartRequest](OmniumAddRentalProductToCartRequest.md) — Request for adding a rental product as a line item to a cart
 - [OmniumAddress](OmniumAddress.md) — Address class
 - [OmniumAddressSearchRequest](OmniumAddressSearchRequest.md) — Search request object for OmniumAddress
-- [OmniumAdvancedSettings](OmniumAdvancedSettings.md) — Advanced settings of the tenant: event log retention, SCIM provisioning, sign-in frequency and CDN endpoints.
+- [OmniumAdvancedSettings](OmniumAdvancedSettings.md) — Advanced settings of the tenant: event log retention, SCIM provisioning, sign-in frequency, required single sign-on and CDN endpoints.
 - [OmniumAiAssistantSettings](OmniumAiAssistantSettings.md) — Omnium AI settings.
 - [OmniumAllocationDistanceSettings](OmniumAllocationDistanceSettings.md) — How allocation measures the distance between a warehouse and the delivery address. The values merge one by one over the layers, so a null value uses the value of the layer above.
 - [OmniumAllocationInventoryOverride](OmniumAllocationInventoryOverride.md) — Availability for one SKU at one warehouse, supplied by the caller.
@@ -64,11 +64,12 @@ Every schema with its description. Search this file for a name or keyword, then 
 - [OmniumAssortmentCode](OmniumAssortmentCode.md) — Assortment code
 - [OmniumAtpProviderSettings](OmniumAtpProviderSettings.md) — An ATP (available to promise) provider.
 - [OmniumBackgroundTaskSettings](OmniumBackgroundTaskSettings.md) — The settings of a background task.
-- [OmniumBonusPointsApplyMode](OmniumBonusPointsApplyMode.md) — How redeemed bonus points are applied to an order
 - [OmniumBusinessCustomer](OmniumBusinessCustomer.md) — Business customer (Company)
 - [OmniumBusinessCustomerCredit](OmniumBusinessCustomerCredit.md) — Credit information for a business customer in one market.
 - [OmniumBusinessCustomerOmniumSearchResult](OmniumBusinessCustomerOmniumSearchResult.md) — Generic class for receiving search results with facets
 - [OmniumBusinessCustomerPatch](OmniumBusinessCustomerPatch.md) — Business customer patch request
+- [OmniumBusinessCustomerPatchManyRequest](OmniumBusinessCustomerPatchManyRequest.md) — Request for patching many business customers
+- [OmniumBusinessCustomerPatchOptions](OmniumBusinessCustomerPatchOptions.md) — Options for patching many business customers
 - [OmniumCampaign](OmniumCampaign.md) — Represents a campaign in the public API.
 - [OmniumCampaignOmniumSearchResult](OmniumCampaignOmniumSearchResult.md) — Generic class for receiving search results with facets
 - [OmniumCampaignRequest](OmniumCampaignRequest.md) — Request model for creating or updating a campaign.
@@ -200,7 +201,21 @@ Every schema with its description. Search this file for a name or keyword, then 
 - [OmniumDeliveryGoodsReceptionLine](OmniumDeliveryGoodsReceptionLine.md) — Representing a line item for goods reception of purchase order deliveries
 - [OmniumDeliveryOmniumSearchResult](OmniumDeliveryOmniumSearchResult.md) — Generic class for receiving search results with facets
 - [OmniumDeliveryPatch](OmniumDeliveryPatch.md) — A partial update of a delivery. Only the fields that you set are changed.
+- [OmniumDeliveryReceptionRequest](OmniumDeliveryReceptionRequest.md) — A reception of units of a despatch advice. The delivery in the route is received with every unit under it that is not received yet, as advised. Omnium.Public.Deliveries.Models.OmniumDeliveryReceptionRequest.Units names more units of the same despatch advice, so a row of scans is one call and one booking. When the route names the top delivery and the request names units, only the named units are received.
+- [OmniumDeliveryReceptionResult](OmniumDeliveryReceptionResult.md) — The answer to a reception of units of a despatch advice.
+- [OmniumDeliveryReceptionRowIssue](OmniumDeliveryReceptionRowIssue.md) — A content row of a unit that could not be booked as it is.
 - [OmniumDeliverySearchRequest](OmniumDeliverySearchRequest.md) — Search model for deliveries
+- [OmniumDeliveryUnitLine](OmniumDeliveryUnitLine.md) — One content row of a unit delivery (a pallet or a carton). It points at the purchase order line on the top delivery.
+- [OmniumDeliveryUnitLineReception](OmniumDeliveryUnitLineReception.md) — The counted quantity of one order line in a unit.
+- [OmniumDeliveryUnitReception](OmniumDeliveryUnitReception.md) — One unit in a reception, with what differs from receiving it as advised.
+- [OmniumDeliveryUnitReceptionResult](OmniumDeliveryUnitReceptionResult.md) — What a reception did with one unit.
+- [OmniumDespatchAdvice](OmniumDespatchAdvice.md) — A despatch advice (ASN): the supplier's message that goods are on their way. It has the shape of the source message: a header, and the packages with their items inside. The shipment, a pallet and a carton are all packages, and a package names its parent by its hierarchy identity.
+- [OmniumDespatchAdviceItem](OmniumDespatchAdviceItem.md) — An item row of a package: an article and the quantity of it in the package. The item is matched to an order line by `lineItemId`, by `skuId`, or by its barcodes, and the buyer's line number decides between lines with the same item. An item that is on no line of the order, but on a product in Omnium, is added as a new order line.
+- [OmniumDespatchAdvicePackage](OmniumDespatchAdvicePackage.md) — A package of a despatch advice: the shipment, a pallet, a carton or another package. A package with a usable SSCC or carrier package ID becomes a delivery of its own (a unit) under the delivery of its parent. A package without one gets no delivery, and its items go on the delivery above it.
+- [OmniumDespatchAdviceParty](OmniumDespatchAdviceParty.md) — A party of a despatch advice: the supplier or the receiving store.
+- [OmniumDespatchAdviceRejection](OmniumDespatchAdviceRejection.md) — Why a despatch advice was not taken in. Nothing was stored.
+- [OmniumDespatchAdviceResult](OmniumDespatchAdviceResult.md) — The answer to a despatch advice that was taken in.
+- [OmniumDespatchAdviceWarning](OmniumDespatchAdviceWarning.md) — A problem in a despatch advice that did not stop the intake.
 - [OmniumDisableFeatures](OmniumDisableFeatures.md) — Features to turn off in the Omnium UI.
 - [OmniumDiscount](OmniumDiscount.md) — Represents a discount that can be applied to an order, line items, or shipping. Add discounts to orderForm.discounts for order-level or line-item discounts, or to shipment.discounts for shipping discounts.
 - [OmniumDiscountCoupon](OmniumDiscountCoupon.md) — Discount Coupon
@@ -291,12 +306,14 @@ Every schema with its description. Search this file for a name or keyword, then 
 - [OmniumInventoryCount](OmniumInventoryCount.md) — A physical inventory count (stocktaking) of one warehouse. The count holds one line per SKU with the counted quantity. Completing the count applies the deviations to the inventory of the warehouse.
 - [OmniumInventoryCountCreateRequest](OmniumInventoryCountCreateRequest.md) — Request for creating an inventory count
 - [OmniumInventoryCountItem](OmniumInventoryCountItem.md) — One line of an inventory count: the counted quantity of one SKU in the counted warehouse
+- [OmniumInventoryCountItemCount](OmniumInventoryCountItemCount.md) — The quantity one count session counted on a line. The counted quantity of the line is the sum of its counts.
 - [OmniumInventoryCountItemOmniumResult](OmniumInventoryCountItemOmniumResult.md) — Generic query result
 - [OmniumInventoryCountItemOmniumSearchResult](OmniumInventoryCountItemOmniumSearchResult.md) — Generic class for receiving search results with facets
 - [OmniumInventoryCountItemSearchRequest](OmniumInventoryCountItemSearchRequest.md) — Contains all parameters for searching the lines of one inventory count
 - [OmniumInventoryCountItemUpdate](OmniumInventoryCountItemUpdate.md) — The counted quantity of one SKU. A SKU that is not in the count yet is added with the current inventory of the warehouse as its original quantity.
 - [OmniumInventoryCountOmniumSearchResult](OmniumInventoryCountOmniumSearchResult.md) — Generic class for receiving search results with facets
 - [OmniumInventoryCountSearchRequest](OmniumInventoryCountSearchRequest.md) — Contains all parameters for searching inventory counts
+- [OmniumInventoryCountSession](OmniumInventoryCountSession.md) — A count session: one employee counting a part of an inventory count, such as one aisle
 - [OmniumInventoryItem](OmniumInventoryItem.md) — Inventory item for a specific SKU
 - [OmniumInventoryItemOmniumResult](OmniumInventoryItemOmniumResult.md) — Generic query result
 - [OmniumInventoryItemPatch](OmniumInventoryItemPatch.md) — Inventory item patch model for partial updates. Only the values present in the request are updated. Quantities (Inventory / ReservedInventory) are intentionally not patchable here - use the dedicated delta (ProcessInventoryTransactions) or total (UpdateMany) endpoints for those.
@@ -380,6 +397,7 @@ Every schema with its description. Search this file for a name or keyword, then 
 - [OmniumPatchLineItemIdsResult](OmniumPatchLineItemIdsResult.md) — Result model for patching line item IDs
 - [OmniumPatchMergeMode](OmniumPatchMergeMode.md) — Controls how a list on an Omnium.Public.Orders.Models.Patch.OmniumOrderPatch (e.g. Payments, Shipments) is merged into the target.
 - [OmniumPayment](OmniumPayment.md) — Represents a payment transaction on an order or cart. Each payment record represents a single transaction with a payment provider. An order can have multiple payments (e.g., partial payment with gift card + credit card). Payment flow: 1. Customer completes checkout in your storefront 2. Frontend initiates payment with the provider (Klarna, Vipps, etc.) 3. Provider returns transaction details (TransactionId, Amount, Status) 4. Frontend calls Omnium API to register the payment on the cart 5. Cart is placed as an order 6. Omnium can later capture, refund, or void the payment through the provider Multiple payments: When an order has multiple payments (e.g., gift card + Klarna), they are processed in the order they appear in the payments list.
+- [OmniumPaymentApplyMode](OmniumPaymentApplyMode.md) — How an authorized amount is applied to an order
 - [OmniumPaymentAuthSettings](OmniumPaymentAuthSettings.md) — Credentials of a payment type for one store. A field left empty falls back to the credentials of the payment type itself.
 - [OmniumPaymentConfiguration](OmniumPaymentConfiguration.md) — General settings for payments.
 - [OmniumPaymentFilters](OmniumPaymentFilters.md) — Payment transaction filters - Specified filters for selecting one or more payments
@@ -614,6 +632,11 @@ Every schema with its description. Search this file for a name or keyword, then 
 - [OmniumRatingOmniumResult](OmniumRatingOmniumResult.md) — Generic query result
 - [OmniumRatingOmniumSearchResult](OmniumRatingOmniumSearchResult.md) — Generic class for receiving search results with facets
 - [OmniumRatingReply](OmniumRatingReply.md) — Class for creating a comment/answer to a rating/review
+- [OmniumReceivingAdvice](OmniumReceivingAdvice.md) — What was received of a despatch advice against what was advised, per unit, per content row of a unit and per order line. It holds the facts of a receiving advice (EANCOM RECADV or the Peppol Receipt Advice): the received, short, oversupplied and rejected quantities with the reasons, and the condition of each unit.
+- [OmniumReceivingAdviceLine](OmniumReceivingAdviceLine.md) — One order line of the delivery, with what its units advised and received summed, and what was received on the line itself.
+- [OmniumReceivingAdvicePurchaseOrder](OmniumReceivingAdvicePurchaseOrder.md) — A purchase order the goods of a receiving advice were ordered on.
+- [OmniumReceivingAdviceUnit](OmniumReceivingAdviceUnit.md) — One unit of a despatch advice (a pallet, a carton) and what was received of it.
+- [OmniumReceivingAdviceUnitRow](OmniumReceivingAdviceUnitRow.md) — One content row of a unit: an item of an order line, advised against received.
 - [OmniumRecommendationPriceBand](OmniumRecommendationPriceBand.md) — How aggressively recommendation candidates are constrained to the seed product's price range.
 - [OmniumRecommendationsResult](OmniumRecommendationsResult.md) — A list of recommended products.
 - [OmniumRecommendationsSettings](OmniumRecommendationsSettings.md) — Settings for product recommendations.

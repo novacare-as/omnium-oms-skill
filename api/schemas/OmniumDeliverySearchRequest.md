@@ -22,6 +22,10 @@ Search model for deliveries
 - `tags`: List<string>, nullable — Filter by tags
 - `excludedTags`: List<string>, nullable — Filter by excluding tags
 - `supplierIds`: List<string>, nullable — Filter by supplier IDs
+- `sscc`: string, nullable — Filter by the SSCC of a unit delivery. The 18 digits are matched: a leading 00 (the GS1 application identifier), spaces and brackets in the value are ignored
+- `parentDeliveryId`: string, nullable — Filter by the ID of the delivery a unit stands on or belongs to
+- `rootDeliveryId`: string, nullable — Filter by the ID of the top delivery of a despatch advice; returns the deliveries of that despatch advice
+- `includeUnits`: boolean — Include the units of despatch advices (the pallets and cartons under a top delivery). False by default, so the result has the same deliveries as before despatch advices existed. A search with sscc, parentDeliveryId or rootDeliveryId returns units without it
 
 **Used directly by endpoints in:**
 

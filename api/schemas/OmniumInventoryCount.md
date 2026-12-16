@@ -17,6 +17,7 @@ quantity. Completing the count applies the deviations to the inventory of the wa
 - `completedUserName`: string, nullable — Name of the user who completed the count
 - `externalReference`: string, nullable — ID of the count in the system it was imported from, such as a POS stocktaking. Null for a count made in Omnium.
 - `comments`: List<[`OmniumComment`](OmniumComment.md)>, nullable — Comments on the inventory count
+- `countSessions`: List<[`OmniumInventoryCountSession`](OmniumInventoryCountSession.md)>, nullable — The count sessions started on the count, one per employee counting a part of it. Null when nobody started a session.
 - `created`: string (date-time) — Creation date and time of the inventory count
 - `modified`: string (date-time) — Last modified date and time of the inventory count
 

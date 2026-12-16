@@ -41,10 +41,13 @@ Representing a shipment
 - `returnTrackingNumber`: string, nullable — Tracking number if return shipment is booked
 - `returnTrackingLink`: string, nullable — Tracking link if return shipment is booked
 - `returnLabelLink`: string, nullable — Link to return shipment label
+- `returnQrCodeLink`: string, nullable — Link to the QR code image (PNG) of a return shipment that the carrier booked with a QR code. The customer shows the QR code at a service point, where the carrier prints the label.
 - `servicePointId`: string, nullable — Id to third party shipment service/pickup point. If you only have id set this prop. If you have complete info about pickUp point, set PickUpPointInformation object
 - `pickUpPointInformation`: [`OmniumShippingPickUpPoint`](OmniumShippingPickUpPoint.md)
 - `expectedDeliveryDate`: string (date-time), nullable — Expected/Requested delivery date for this shipment
 - `packages`: List<[`OmniumShipmentPackage`](OmniumShipmentPackage.md)>, nullable — Shipment packages, used by third party shipping providers
+- `numberOfCollis`: integer (int32) — Number of packages (collis) in the shipment. Set by Omnium. Read only.
+- `providerInternalConsignmentId`: string, nullable — The shipping provider's id of the booked consignment, for example the PostNord booking id or the nShift shipment id. Set by Omnium when it books the shipment, and replaced when the shipment is booked again. Read only.
 - `expectedShipmentDate`: string (date-time), nullable — Calculated - Expected shipment date (based on ATP)
 - `shippingMethodProductId`: string, nullable — Shipping method product ID. Used for external shipping providers that has shipping method product IDs defined.
 - `externalIds`: List<[`OmniumExternalId`](OmniumExternalId.md)>, nullable — List of external shipment IDs

@@ -13,6 +13,7 @@ Representing a line item for goods reception of purchase order deliveries
 - `receiveAsUnallocated`: boolean — Only relevant when using VSL - If true then the inventory is not distributed to the virtual stock locations, resulting in unallocated inventory on the physical warehouse.
 - `allocateBasedOnRules`: boolean, nullable — Only relevant when using VSL - If set then it overrides the same property on the purchase order lineItem. If true then the inventory rule engine is used to distribute inventory over the virtual stock locations based on specified rules. If false then the specified quantities on the virtual warehouses allocation lines are used to distribute inventory over the virtual stock locations.
 - `goodsReceptionId`: string, nullable — Optional. If specified, the value is stored on the InventoryTransaction. Before processing the goods reception, the system checks for any existing InventoryTransaction with the same GoodsReceptionId. If a match is found, processing is cancelled to prevent duplicate handling.
+- `receptionDeviationReasonCode`: string, nullable — Optional. For a reception on a unit of a despatch advice: why the quantity differs from the advised quantity. It is stored on the content row of the unit as it is sent.
 
 **Used directly by endpoints in:**
 

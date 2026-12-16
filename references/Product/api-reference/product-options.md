@@ -38,8 +38,9 @@ Use the `AddProductOptionsItemToCart` endpoint to add product options for a spec
 In order to add product options to a cart, you do not necessarily have to set up product options on products. The endpoint ([AddProductOptionsItemToCart](../../../api/endpoints/carts/add.md#post-apicartaddproductoptionsitemtocart)) accepts adding a product option to a cart using only a SKU (and, if necessary, a custom price).
 If you have specific needs or use cases that do not fit with adding product options to products, you could, for instance, use related products to add possible options, and/or use custom properties for price.
 
-```json
+POST /api/carts/AddProductOptionsItemToCart
 
+```json
 {
   "cartId": "CART1234",
   "parentLineItemId": "53c7ba39-4b84-40ef-a14e-0fff3c660528",

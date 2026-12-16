@@ -20,6 +20,7 @@ Request model for order/order line returns
 - `properties`: List<[`OmniumPropertyItem`](OmniumPropertyItem.md)>, nullable — Properties
 - `status`: string, nullable — Status for the return
 - `returnType`: string, nullable — Type of return
+- `packages`: List<[`OmniumShipmentPackage`](OmniumShipmentPackage.md)>, nullable — Packages of the return shipment. The return shipment booking (workflow step CreateReturnShipmentBooking) books one parcel for each package, with its weight and dimensions. Without packages, the booking uses the colli weight of the returned products when the tenant setting IsReturnLabelWeightFromProductColli is on, and otherwise the default package of the shipping option.
 - `omniumExchangeOrderOptions`: [`OmniumExchangeOrderOptions`](OmniumExchangeOrderOptions.md)
 
 **Used directly by endpoints in:**

@@ -21,5 +21,6 @@ One line of an inventory count: the counted quantity of one SKU in the counted w
 - `isCounted`: boolean — True when a counted quantity has been registered on the line
 - `isApplied`: boolean — True when the line has been applied to the inventory
 - `appliedDate`: string (date-time), nullable — Date and time the line was applied to the inventory. Null until the count is completed.
+- `counts`: List<[`OmniumInventoryCountItemCount`](OmniumInventoryCountItemCount.md)>, nullable — One entry per count session that counted the SKU, and one without a session for the quantity counted outside a session. Null when nobody counted the SKU in a session.
 - `created`: string (date-time) — Creation date and time of the line
 - `modified`: string (date-time) — Last modified date and time of the line
