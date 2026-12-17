@@ -34,6 +34,7 @@ Purchase order line
 - `supplierSkuId`: string, nullable — ID of the supplier SKU
 - `supplierName`: string, nullable — Name of the supplier
 - `purchaseOrderId`: string, nullable — ID of the purchase order associated with the line item
+- `lineNumber`: string, nullable — The buyer's own line number on the order, such as 103. A despatch advice can name the line by it.
 - `deliveryId`: string, nullable — ID of the delivery associated with the line item
 - `estimatedTimeOfArrival`: string (date-time), nullable — Estimated time of arrival for the line item
 - `isPackage`: boolean, nullable — Specifies whether the line item is a package

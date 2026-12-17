@@ -33,6 +33,7 @@ Representing a shipment
 - `returnTrackingNumber`: string, nullable — Tracking number if return shipment is booked
 - `returnTrackingLink`: string, nullable — Tracking link if return shipment is booked
 - `returnLabelLink`: string, nullable — Link to return shipment label
+- `returnQrCodeLink`: string, nullable — Link to the QR code image (PNG) of a return shipment that the carrier booked with a QR code.
 - `servicePointId`: string, nullable — Id to third party shipment service/pickup point. If you only have id set this prop. If you have complete info about pickUp point, set PickUpPointInformation object
 - `pickUpPointInformation`: [`OmniumShippingPickUpPoint`](OmniumShippingPickUpPoint.md)
 - `expectedDeliveryDate`: string (date-time), nullable — Expected/Requested delivery date for this shipment

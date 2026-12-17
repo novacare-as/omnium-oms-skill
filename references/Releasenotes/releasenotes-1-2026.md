@@ -18,7 +18,7 @@ Release date: Dec 22, 2026
 
 ### Main focus areas
 
-This release brings improvements across product management, order workflows, inventory planning and the In-Store App. Highlights include expanded product filtering, more flexible workflow permissions, AI-assisted purchasing, improved allocation handling and new notification capabilities. There are also changes to shipping option visibility, promotion calculations and price list management.
+This release brings improvements across product management, order workflows, inventory planning and the In-Store App. Highlights include expanded product filtering, more flexible workflow permissions, improved allocation handling and new notification capabilities. There are also changes to shipping option visibility, promotion calculations and price list management.
 
 ### Key changes and improvements
 
@@ -35,18 +35,18 @@ This release brings improvements across product management, order workflows, inv
 *   **Workflow step notes:** Internal notes can now be added to workflow steps and groups, helping document their purpose and why they are included.
 *   **Role-based workflow permissions:** Configure which user roles can see and execute individual manual workflow steps. You can also hide the entire Run workflow menu for selected roles.
 *   **Workflow step search:** When creating a workflow, you can now search for steps by name.
+*   **Tags on every order:** The order page now shows the Tags field also when an order has no tags. Click None to open Metadata and add a tag. The field is shown when order tags are set up in the configuration.
 *   **Improved promotion step calculations:** Step promotions now evaluate thresholds against the price after sale prices and higher-priority promotions. Manual discounts do not affect step eligibility, and existing orders retain the step they were placed with.
 *   **Promotion configuration warnings:** The promotion editor now warns when using a discounted or member price as the calculation base together with a price filter that excludes that price type.
 
-#### Inventory, Purchasing & Allocation
+#### Inventory & Allocation
 
-*   **AI-assisted purchasing:** Buyers can use the Omnium MCP and AI assistant to set minimum and maximum stock levels based on sales, understand and recalculate reorder suggestions, edit purchase order lines, add waiting customer orders, track supplier delivery performance and create purchase orders for multiple stores.
 *   **Warehouse-filtered inventory events:** Inventory event subscriptions can now be restricted to selected warehouses, so only changes from those warehouses are sent.
 *   **Improved allocation of product options:** Product options such as engravings and prints now stay in the same shipment as their associated products during allocation planning and when lines are moved between shipments.
+*   **Virtual stock locations in allocation:** The allocation engine now supports virtual stock locations.
 
 #### In-Store App & Core
 
-*   **Omnium assistant in the In-Store App:** Add the assistant tile to the home screen or Quick Access to ask questions about store sales, stock and orders, with answers presented alongside charts.
 *   **Improved settlement experience:** The settlement page now places the current device first, clearly indicates selected devices and shows the number of devices included in the settlement.
 *   **Store VAT rate import:** VAT rates can now be pasted as JSON in the store's Accounting tab. Each row is validated against the tenant's configured VAT rates before being applied.
 *   **Queue job visibility:** The Queue status tab in System tools now displays jobs per queue. Promotion price update jobs include the promotion being processed, status, progress and any errors.
@@ -64,20 +64,20 @@ This release brings improvements across product management, order workflows, inv
 
 | Type | Issue No | Domain | Description |
 | --- | --- | --- | --- |
+| Feature | #DEV-26924 | Order management | The order page now shows the Tags field also when an order has no tags. Click "None" to open Metadata and add a tag. The field shows when order tags are set up in the configuration. |
 | Feature | #DEV-26845 | Product | The product Query API can now filter products by isBackorder and by discontinued date (discontinuedFrom and discontinuedTo). A product matches when the product or one of its variants has the value. |
 | Feature | #DEV-26844 | Core | The settlement page in the In-Store App now shows your own device at the top, and each device shows clearly if it is selected. The button shows how many devices you settle. |
 | Feature | #DEV-26841 | Notifcation | The notification list now shows at most 5 markets and 5 shipping methods for each notification. Click Show more to see the rest. |
 | Bugfix | #DEV-26840 | Cart | The cart API endpoints GetShippingOptions and GetShippingOptionsByZipCode now return shipping options that have HideInOms turned on. Only the HideFromApi setting now hides a shipping option from the API. If you use HideInOms to keep a shipping option out of your checkout, also turn on HideFromApi for that option. |
 | Feature | #DEV-26838 | Order management | You can now write an internal note on each workflow step and workflow group. Use it to record why the step is in the workflow and what it is for, so you can later decide if you still need it. |
-| Feature | #DEV-26794 | Core | The In-Store app has an Omnium assistant. Add the assistant tile to the home screen or Quick Access, then ask about the store's sales, stock and orders and get answers with charts. |
 | Feature | #DEV-26769 | Product | A new notification template, 'Product alert - created', lets you send a confirmation by email or SMS when a customer signs up for a back-in-stock alert. The template has the same merge fields as 'Product alert - in stock'. When a customer signs up again for the same variant and store with the same email (or phone), Omnium keeps the existing alert and creates no new one, so the customer gets one confirmation and one in-stock message. |
 | Feature | #DEV-26745 | Order management | You can now choose which user roles can see and run each manual workflow step in the Run workflow menu on an order. You can also hide the whole Run workflow menu for a role. |
 | Feature | #DEV-26744 | Events | Event subscriptions for the Inventory model can now be filtered on warehouses. Only inventory changes in the selected warehouses are sent to the subscription. |
 | Feature | #DEV-26738 | Core | Notification templates can now show text based on a property on the order lines in the shipment, for example a pickup department code copied from the product category. Use `\{CONDITIONAL_TEXT_START:OrderLines.<Key>:<Value>\}` to show a text when a product in the shipment has that code, and an empty value for a default text when no product has a code. |
 | Feature | #DEV-26737 | Sitoo Connector | A new Sitoo setting per market, 'Export all products as active', sends all products and variants to Sitoo as active, also the ones that are inactive in Omnium. Use it when the active flag only controls the web shop and all products must be sellable in the POS. |
 | Bugfix | #DEV-26727 | Cart | Orders created from a cart now get their order number from the configured order number series. An order number set on the cart through the API is used only when no order number series is configured, or when the checkout request includes an `OrderId`. |
-| Feature | #DEV-26724 | Inventory | Through the Omnium MCP and the AI assistant, buyers can now set minimum and maximum stock levels from sales, see why a reorder quantity is suggested and recalculate suggestions. They can also edit purchase order lines, add waiting customer orders, follow up supplier delivery performance and create purchase orders for several stores at once. |
 | Feature | #DEV-26720 | AllocationEngine | The allocation engine now keeps a product option, such as an engraving or a print, in the same shipment as the product it belongs to, both when it plans the allocation and when it moves lines to new shipments. |
+| Feature | #DEV-26719 | AllocationEngine | The allocation engine now supports virtual stock locations. |
 | Feature | #DEV-26709 | Product | You can now choose the order of product properties. In the product settings, drag the properties into place in Default properties and in each product type. The product page and the product editor then show the properties and key groups in that order, and properties without a set order follow by name, with BulletPoint2 before BulletPoint10. |
 | Feature | #DEV-26704 | Payment integration | When Omnium creates an order from a cart that is paid with Dintero, Omnium now sends the order number to Dintero as merchant\_reference\_2. You can then find the payment in the Dintero backoffice by the Omnium order number. |
 | Feature | #DEV-26699 | Core | You can now paste the VAT rates of a store as JSON in the Accounting tab of the store, next to its accounts. Omnium checks each row against the tenant's VAT rates before it applies them. |
@@ -102,6 +102,7 @@ This release improves shipment and inventory workflows, particularly around part
 *   A new Split shipment by received purchase order lines workflow step keeps received lines on the existing shipment and moves unreceived lines to a new shipment with a configurable status. A line is considered received when at least one unit has arrived.
 *   Omnium can now update orders already exported to Ongoing, including quantity changes, new lines, split shipments and cancellations. Enable Update exported orders in the Ongoing settings. This requires the webhook lock and stops updates once the warehouse locks the shipment.
 *   The Get or create customer card workflow step now supports `DisableCreateCustomer`, allowing it to find existing customers in Omnium or Voyado without creating new ones.
+*   Shipments that Omnium creates, for example when it splits a shipment, can now get their IDs from a number series. Add a `ShipmentNumberOptions` number option with a prefix, a suffix and a start number, or select the GUID service. Shipments sent through the API keep their own IDs.
 
 #### Inventory & Warehouse Operations
 
@@ -124,18 +125,19 @@ This release improves shipment and inventory workflows, particularly around part
 
 *   Nets Easy payment types now support a Direct capture list for payment methods that are always charged at checkout, such as Swish. These methods are refunded in full when an order is cancelled.
 *   Existing kit promotions can now have their kits changed through `PATCH /api/Promotions` by sending the full `promotionKitBundles` list. The promotion retains its ID and remains active during the update.
+*   Kit promotions are now calculated from the sale price when an item in the kit is on sale. A FixedPrice kit costs exactly its fixed price, an Amount kit gives exactly its amount, and no order line goes below 0. An existing order with such a kit is recalculated the next time it is saved, so its total can change.
 *   Voyado bonus checks can now be applied as discounts rather than payments. When an item is returned, the customer receives the amount paid after the discount.
 
 #### Customer Management & APIs
 
 *   A new `PATCH /api/BusinessCustomers/PatchManyBusinessCustomers` endpoint updates up to 100 business customers in one request, changing only the supplied fields. With `CreateIfNotExists`, the same request can also create missing customers.
 *   Customer reports can now be filtered by customer club tier and age range. Saved filters retain the selected age range so customer segments remain dynamic over time.
-*   The customer and business customer records now support removing errors or marking them as solved with a comment.
 
 #### Products & Pricing
 
 *   Product prices now support times as well as dates for Valid from and Valid until. Dates without a time default to 00:00 for the start and 23:59 for the end, covering the full day.
 *   Product language versions can now inherit parcels, customs code and country of origin. Select them as built-in fields in the product inheritance settings.
+*   The asset dialog of a product has a new option, Copy asset texts to the other languages. When it is on, saving copies the changed asset names, descriptions and alt texts to the product's other language versions and their variants. Products saved through the API or imports are not affected.
 
 #### Store Management & Dashboards
 
@@ -145,18 +147,20 @@ This release improves shipment and inventory workflows, particularly around part
 
 #### Reporting, Workflows & Administration
 
-*   The workflow step editor's predefined setups now include previews, making it easier to review layouts before applying them.
-*   Allocation rules can now use the product type to direct specific products to selected warehouses.
+*   The Security page in Administration now opens on one ranked list of findings to act on, followed by notes, recent access changes and a short summary of each checked area.
 *   Tenants with single sign-on can now require users to sign in through their organisation's identity provider. Enable Require single sign-on in the security settings to refuse sign-in with an Omnium password.
 
 | Type | Issue No | Domain | Description |
 | --- | --- | --- | --- |
 | Feature | #DEV-26853 | Product | Language versions of a product can now inherit the parcels, the customs code and the country of origin. Select them as built-in fields in the product inheritance settings. |
+| Feature | #DEV-26765 | Shipment | You can now set a number series for the shipment IDs that Omnium creates, for example when it splits a shipment. Add a ShipmentNumberOptions number option with a prefix, a suffix and a start number, or select the GUID service to give new shipments a GUID as ID. Shipments that you send through the API keep their own IDs. |
+| Feature | #DEV-26728 | Core | The Security page in Administration now opens on one ranked list of what to act on, with the number in front of each finding. Notes, recent access changes and a short line for each checked area follow below. |
 | Feature | #DEV-26683 | Order management | New workflow step 'Split shipment by received purchase order lines'. When the goods of a purchase order arrive in part, the received lines stay on the shipment and the other lines move to a new shipment with a status you choose. A line counts as received when at least one unit has arrived. |
 | Feature | #DEV-26667 | Product | You can now set a time, not only a date, on Valid from and Valid until for product prices. A date with no time starts at 00:00 and ends at 23:59, so the price is valid for the full last day. |
 | Feature | #DEV-26664 | Unifaun Connector | nShift Delivery can now send the package volume to nShift as the parcel volume in cubic metres. Set the property SendPackageVolume to True on the shipping option to turn it on. Edit shipment now shows the volume of each package (dm³), and you can edit it. |
 | Bugfix | #DEV-26655 | Payment integration | NetsEasy payment types have a new Direct capture list. Add payment methods that are always charged at checkout, such as Swish, so Omnium refunds them in full when an order is canceled. |
 | Feature | #DEV-26653 | Core | Tenants with single sign-on can now switch on "Require single sign-on" under Security settings. Users must then sign in through the organisation's identity provider, not with an Omnium password. |
+| Bugfix | #DEV-26651 | Order management | Kit promotions with an item on sale: a FixedPrice kit now costs exactly its fixed price, and an Amount kit gives exactly its amount, also when an item in the kit has a sale price or a promotion price. The kit is calculated from the sale price of the item, and no order line can go below 0. Earlier, the kit discount was calculated from the full price and came on top of the sale, which could take a line below 0. An existing order with such a kit is calculated the new way the next time it is saved, for example on an edit or a cancellation, so its total can change. |
 | Feature | #DEV-26648 | Inventory | The IncreaseReservedInventory and DecreaseReservedInventory API endpoints now handle all rows of a request in one pass, so large batch updates complete much faster. A TransactionReference that appears more than once in the same request is now applied only once. |
 | Feature | #DEV-26638 | Customer | New endpoint PATCH /api/BusinessCustomers/PatchManyBusinessCustomers updates up to 100 business customers in one call and changes only the fields you send. With the option CreateIfNotExists it also creates customers that do not exist, so one integration call can create and update customers without overwriting existing values. |
 | Feature | #DEV-26633 | Ongoing Connector | Omnium can now send changes on orders that are already exported to Ongoing, such as changed quantities, new lines, split shipments and cancellations, until the warehouse locks the shipment. Turn it on with Update exported orders in the Ongoing settings. It requires the webhook lock. |
@@ -176,6 +180,7 @@ This release improves shipment and inventory workflows, particularly around part
 | Feature | #DEV-26364 | Inventory | In the In-Store App you can scan the SSCC label on a pallet or a box to open its delivery and receive it with one tap, or check the content line by line. |
 | Feature | #DEV-26361 | Inventory | The public API has a new endpoint that takes a despatch advice (ASN). Omnium creates a delivery for the shipment and one for each package with an SSCC, and puts the purchase order lines on them. |
 | Feature | #DEV-26336 | Voyado Connector | A Voyado bonus check can now be used as a discount on the sale instead of as a payment. On a return, the customer gets back what the item cost after the discount. |
+| Feature | #DEV-23792 | Product | The asset dialog of a product has a new option, "Copy asset texts to the other languages". When it is on, saving copies the changed asset names, descriptions and alt texts to the product's other language versions and their variants. If no texts were changed, all asset texts can be copied after a confirmation. The option is only available in the Omnium UI; saving products through the API or imports is not affected, and asset texts are still kept per language there. |
 
 ## Release 2026-40
 

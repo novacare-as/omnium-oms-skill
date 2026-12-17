@@ -16,7 +16,9 @@ Common conventions and standard error responses (429, 500) are in `api/_INDEX.md
 Operation ID: `ProductsPatchProduct`
 
 The patch is applied to the product as it is stored when it is saved. When another request saves the product
-at the same time, the patch is applied again to that version, so the changes of both requests are kept.
+first, the patch is applied again to that version, so the changes of both requests are kept. Only PATCH of one
+product or variant saves with this check: a write without it, such as PUT or PATCH of many products, that saves
+after the patch can still overwrite the changes of the patch.
 
 **Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`.
 

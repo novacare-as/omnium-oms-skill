@@ -45,7 +45,7 @@ The settings of a payment method and the payment provider that it uses.
 - `capturePriority`: integer (int32) — Used as sort order for capture payments. If order has more than one payment, this is used to decide in which order payments are captured. Low value is high priority
 - `paymentProviderFee`: number (decimal) — Payment provider fee (in percent). Used in payment reports.
 - `enableDirectCapture`: boolean, nullable — If payment provider, supprt direct capture. Only enabled in Authorize.net for now.
-- `bonusPointsApplyMode`: [`OmniumBonusPointsApplyMode`](OmniumBonusPointsApplyMode.md)
+- `applyMode`: [`OmniumPaymentApplyMode`](OmniumPaymentApplyMode.md)
 - `refundToOriginalSalesStore`: boolean — When true, returns of orders paid with this method book their accounting lines (sales reversal, refund VAT and refund payment) against the original order's store instead of the return warehouse. Use for providers that settle to the selling store.
 - `isZeroOrLessCreditAllowed`: boolean — True if payment credit is allowed for amount set to 0 or less. Negative amount will automatically be adjusted to 0.
 - `isZeroOrLessCreditNotSentToProvider`: boolean — True if credit is allowed for amount set to 0 or less and added as a payment, but not sent to the payment provider

@@ -21,6 +21,8 @@ The integration supports both Sitoo’s main options for gift cards; “Pre-prin
 
     Before you can sell a gift card in Sitoo, it must already exist in Omnium. This means Omnium manages the gift card codes and tracks their balances. You also need to have a gift card product set up in Sitoo.
 
+    For voucher type, the gift card does not already exist in Omnium, but is created when it is bought in Sitoo.
+
 2.  **Selling Gift Cards in Sitoo:**
     When a customer purchases a gift card in-store using the Sitoo system, you can enter the desired amount and scan or enter the pre-printed gift card code. The gift card appears as a product in the order, but Sitoo does not create or store the actual gift card details.
 
@@ -33,6 +35,8 @@ The integration supports both Sitoo’s main options for gift cards; “Pre-prin
 5.  **Refunds of gift card payments:**
 
     If a payment made with a gift card is refunded, Omnium adds the refunded amount back to the card.
+
+    When refunding a gift card payment, the amount is not added back to the gift card, but a new gift card is created on a new receipt.
 
 6.  **Balance Checks:** Whenever Sitoo needs to check the remaining balance on a gift card, it queries Omnium for the current amount.
 
@@ -55,8 +59,10 @@ The integration supports both Sitoo’s main options for gift cards; “Pre-prin
 
 2.  Set `giftCardSku` under `orderSettings` in json:
 
-```
+```json
+{
   "giftCardSku": "{skuId}"
+}
 ```
 
 Or in gui: ![Image](https://docs.omnium.no/_next/image?url=%2F_next%2Fstatic%2Fmedia%2FGiftCard-ConfigGiftCardCodeOms.37889f64.png&w=3840&q=75)

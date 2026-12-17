@@ -41,6 +41,10 @@ Purchase order line
 - `supplierSkuId`: string, nullable — ID of the supplier SKU
 - `supplierName`: string, nullable — Name of the supplier
 - `purchaseOrderId`: string, nullable — ID of the purchase order associated with the line item
+- `lineNumber`: string, nullable — The buyer's own line number on the order, such as 103. A despatch advice can name the line by it.
+- `origin`: string, nullable — Empty for a line that was ordered. AddedByDespatchAdvice marks a line that a despatch advice added for an item that was not ordered. Set by Omnium, read-only
+- `addedDate`: string (date-time), nullable — When a line that was not ordered was added. Set by Omnium, read-only
+- `receptionDeviationReasonCode`: string, nullable — A code from the tenant's deviation reasons, for goods received on the line and not through a unit. Set by Omnium, read-only
 - `deliveryId`: string, nullable — ID of the delivery associated with the line item
 - `estimatedTimeOfArrival`: string (date-time), nullable — Estimated time of arrival for the line item
 - `deliveredDate`: string (date-time), nullable — Date the line item was delivered. Set by Omnium when the line is delivered, read-only

@@ -119,7 +119,9 @@ Operation ID: `InventoryCountsPutItems`
 
 A SKU that is not in the count yet is added with the current inventory of the warehouse as its original
 quantity. A SKU that is in the count gets the given counted quantity, and is applied again when the count is
-completed. A SKU that does not exist is rejected with 400 before anything is saved. A completed count is
+completed. On a line that count sessions in the In-Store app have counted on, the counted quantity is the total
+of the line: each session keeps its own count, and the difference to the given total is put in the count without
+a session. A SKU that does not exist is rejected with 400 before anything is saved. A completed count is
 rejected with 409: make a new count to count again.
 
 **Required role:** one of `ApiOwner`, `Admin`, `InventoryAdmin`.
@@ -168,9 +170,11 @@ Operation ID: `InventoryCountsDeleteItem`
 Operation ID: `InventoryCountsComplete`
 
 Every line that is not applied yet is applied: the difference between its counted quantity and the inventory
-of the SKU in the warehouse is booked as an inventory transaction. The count is marked completed when a line
-changed the inventory. A count whose lines all match the inventory stays open, but its lines are applied, so
-completing it again does nothing. A completed count is rejected with 409.
+of the SKU in the warehouse is booked as an inventory transaction. The count is then marked completed, also when
+every line matched the inventory. A completed count is rejected with 409, and so is a count that is being
+completed by another request or has a count session being deleted: try again in a moment. A count with a line
+counted below zero, as a correction can leave it, is rejected with 409 too, and nothing is applied: correct the
+line first.
 
 **Required role:** one of `ApiOwner`, `Admin`, `InventoryAdmin`.
 

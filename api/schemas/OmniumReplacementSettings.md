@@ -10,3 +10,4 @@ Settings for replacement orders.
 - `deletedMetaDataOnOrderLine`: List<string>, nullable — Property keys that Omnium removes from the order lines of replacement orders and exchange orders.
 - `deletedMetaDataOnOrder`: List<string>, nullable — Property keys that Omnium removes from replacement orders and exchange orders when IsMetaDataDeleted is false.
 - `removeDiscountsFromReplacementOrders`: boolean — When a replacement order is created, the paid price becomes the line price and all discounts from the original order are removed.
+- `useOrderLineNumberOptions`: boolean — When true, the order lines of replacement orders and exchange orders get the next number from the order line number options (1, 2, 3) instead of the original line item ID with the order suffix ("2-R1"). It has no effect when the tenant has no order line number options. A replacement order line keeps the ID of the line it replaces in the property ReplacedLineItemId.

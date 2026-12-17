@@ -84,6 +84,23 @@ Operation ID: `BusinessCustomersAddOrUpdateMany`
 
 ---
 
+## `PATCH /api/BusinessCustomers/PatchManyBusinessCustomers`
+
+**Patch many business customers - update only the properties with a value in each patch. Max size in batch is 100. With Options.CreateIfNotExists a customer that does not exist is created from its patch, so the endpoint can be used to sync customers without overwriting values that are not sent.**
+
+Operation ID: `BusinessCustomersPatchManyBusinessCustomers`
+
+**Required role:** one of `ApiOwner`, `Admin`, `CustomerAdmin`.
+
+**Request body:** [`OmniumBusinessCustomerPatchManyRequest`](../../schemas/OmniumBusinessCustomerPatchManyRequest.md) — The patches and the options. Each patch must include a CustomerId.
+
+**Responses:**
+
+- 200: [`OmniumCustomerUpdateResult`](../../schemas/OmniumCustomerUpdateResult.md) — Returns a summary of how many customers were updated, created, unchanged and not found.
+- 400: string — Request is null, empty, or exceeds the batch limit
+
+---
+
 ## `GET /api/BusinessCustomers/GetBusinessCustomerByContactPhone`
 
 **Get business customers by searching for phone number of contact person**
