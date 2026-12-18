@@ -7,7 +7,7 @@ Search this file for a keyword or jump to a topic, then read only the pages you 
 ## Topics
 
 - [Carts](#carts) (21 pages)
-- [Configuration](#configuration) (95 pages)
+- [Configuration](#configuration) (97 pages)
 - [Connectors & Plugins](#connectors--plugins) (77 pages)
 - [Customers](#customers) (14 pages)
 - [Getting Started, API Conventions & Security](#getting-started-api-conventions--security) (21 pages)
@@ -21,7 +21,7 @@ Search this file for a keyword or jump to a topic, then read only the pages you 
 - [Release notes](#release-notes) (8 pages)
 - [Stores & Markets](#stores--markets) (7 pages)
 - [Tutorials](#tutorials) (4 pages)
-- [Notifications — Email & SMS](#notifications--email--sms) (13 pages)
+- [Notifications — Email & SMS](#notifications--email--sms) (15 pages)
 
 ## Carts
 
@@ -72,6 +72,8 @@ Platform settings, scheduled tasks, GUI extensions, reports, and other configura
 - [Generic Concepts](configuration/generic.md) — This page provides an overview of generic concepts in Omnium, such as External IDs,properties and more.
 - [GUI Extensions](configuration/gui-extensions.md) — Extend the Omnium UI with custom iframes, webhook actions, and context-aware panels — without modifying the core platform.
 - [Conditional Text in Notifications](configuration/notification-conditional-text.md) — Show or hide parts of an order email or SMS template based on an order property or on the order lines in the shipment.
+- [Notification Templates](configuration/notification-templates.md) — How to write email and SMS templates for notifications - template kinds, merge tags, repeaters, conditional blocks, JSON for structured data, and the preview.
+- [Notification Templates for Orders with Several Shipments](configuration/notification-templates-several-shipments.md) — How tags, repeaters and conditional blocks behave in an email template when the order has more than one shipment, with examples.
 - [Number Options](configuration/numberoptions.md) — Configuration of number options for assigning IDs to entities.
 - [Property Options](configuration/property-options.md) — Centrally managed dropdown value lists that can be reused across custom property dropdowns on products, projects, customers, stores, orders, and carts.
 - [Rounding Settings](configuration/rounding-settings.md) — Configure price rounding policies with range-based rules and multiple rounding methods.
@@ -1023,6 +1025,8 @@ Email, SMS, notification templates
 ### configuration
 
 - [Conditional Text in Notifications](configuration/notification-conditional-text.md) — Show or hide parts of an order email or SMS template based on an order property or on the order lines in the shipment.
+- [Notification Templates](configuration/notification-templates.md) — How to write email and SMS templates for notifications - template kinds, merge tags, repeaters, conditional blocks, JSON for structured data, and the preview.
+- [Notification Templates for Orders with Several Shipments](configuration/notification-templates-several-shipments.md) — How tags, repeaters and conditional blocks behave in an email template when the order has more than one shipment, with examples.
 
 ### configuration/scheduled-tasks
 

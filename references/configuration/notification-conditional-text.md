@@ -78,6 +78,7 @@ Do not put a conditional block inside another conditional block. Blocks can foll
 
 ## Related pages
 
+*   [Notification Templates](notification-templates.md)
 *   [Order configuration](../Order/order-config.md)
 *   [Enrich Order from Products](../Order/workflow-steps/enrichment/enrich-order-from-products.md)
 *   [Process Notifications](scheduled-tasks/notifications/notification.md)
