@@ -8,6 +8,8 @@ Every order write in Omnium, whether it comes from the API, the Omnium UI, or a 
 
 Order locking is an optional, per-tenant feature that prevents this. When it is enabled, an order can only be modified by one operation at a time. A second request for the same order is rejected with `409 Conflict` instead of silently overwriting or being overwritten.
 
+To stop users in the Omnium UI from changing a shipment that another system works on, see [Shipment Lock](shipment-lock.md). That lock is a different feature from order locking.
+
 This page describes what happens with and without the lock, which endpoints use it, what the conflict response looks like, and how to write an integration that behaves correctly in both cases.
 
 ## Why concurrent order writes conflict

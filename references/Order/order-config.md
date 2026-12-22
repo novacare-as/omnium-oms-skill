@@ -243,7 +243,7 @@ These settings control how order information is displayed in the Omnium user int
 | IsInvoiceOriginal | bool | false | Mark printed invoices as "Original". When enabled, invoices will display an "Original" watermark or label. |
 | HideShipmentLinesOnOrderList | bool | false | Hide shipment line details in the order list view. Useful for cleaner order lists when shipment details are not needed at a glance. |
 | UneditableExternalIDs | bool | false | Make external IDs read-only in the UI. When enabled, users cannot modify external IDs on orders. |
-| IsLockShipmentsOnPickList | bool | false | Lock shipments from editing when they are part of a pick list. Prevents modifications to shipments that are being processed. |
+| IsLockShipmentsOnPickList | bool | false | Lock shipments from editing when they are part of a pick list. Prevents modifications to shipments that are being processed. To lock a single shipment from your integration or a workflow step, see [Shipment Lock](shipment-lock.md). |
 | IsAlternativeNameHiddenOnReceipts | bool | false | Hide alternative product names on receipts and printed documents. |
 | IsTagsHiddenOnReceipts | bool | false | Hide order tags on receipts and printed documents. |
 

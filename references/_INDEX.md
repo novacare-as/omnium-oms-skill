@@ -7,13 +7,13 @@ Search this file for a keyword or jump to a topic, then read only the pages you 
 ## Topics
 
 - [Carts](#carts) (21 pages)
-- [Configuration](#configuration) (95 pages)
-- [Connectors & Plugins](#connectors--plugins) (77 pages)
+- [Configuration](#configuration) (97 pages)
+- [Connectors & Plugins](#connectors--plugins) (86 pages)
 - [Customers](#customers) (14 pages)
 - [Getting Started, API Conventions & Security](#getting-started-api-conventions--security) (21 pages)
 - [Integrations](#integrations) (12 pages)
 - [Inventory](#inventory) (17 pages)
-- [Orders](#orders) (222 pages)
+- [Orders](#orders) (224 pages)
 - [Prices](#prices) (25 pages)
 - [Products](#products) (60 pages)
 - [Projects](#projects) (13 pages)
@@ -21,7 +21,7 @@ Search this file for a keyword or jump to a topic, then read only the pages you 
 - [Release notes](#release-notes) (8 pages)
 - [Stores & Markets](#stores--markets) (7 pages)
 - [Tutorials](#tutorials) (4 pages)
-- [Notifications — Email & SMS](#notifications--email--sms) (13 pages)
+- [Notifications — Email & SMS](#notifications--email--sms) (15 pages)
 
 ## Carts
 
@@ -72,6 +72,8 @@ Platform settings, scheduled tasks, GUI extensions, reports, and other configura
 - [Generic Concepts](configuration/generic.md) — This page provides an overview of generic concepts in Omnium, such as External IDs,properties and more.
 - [GUI Extensions](configuration/gui-extensions.md) — Extend the Omnium UI with custom iframes, webhook actions, and context-aware panels — without modifying the core platform.
 - [Conditional Text in Notifications](configuration/notification-conditional-text.md) — Show or hide parts of an order email or SMS template based on an order property or on the order lines in the shipment.
+- [Notification Templates](configuration/notification-templates.md) — How to write email and SMS templates for notifications - template kinds, merge tags, repeaters, conditional blocks, JSON for structured data, and the preview.
+- [Notification Templates for Orders with Several Shipments](configuration/notification-templates-several-shipments.md) — How tags, repeaters and conditional blocks behave in an email template when the order has more than one shipment, with examples.
 - [Number Options](configuration/numberoptions.md) — Configuration of number options for assigning IDs to entities.
 - [Property Options](configuration/property-options.md) — Centrally managed dropdown value lists that can be reused across custom property dropdowns on products, projects, customers, stores, orders, and carts.
 - [Rounding Settings](configuration/rounding-settings.md) — Configure price rounding policies with range-based rules and multiple rounding methods.
@@ -238,6 +240,20 @@ Pre-built integrations maintained by the Omnium team — payment providers, ship
 - [AwardIt](plugins/GiftCards/AwardIt.md) — This page describes the technical configuration required to enable AwardIt in Omnium, as well as API usage for buying and paying with gift cards.
 - [Dintero](plugins/GiftCards/Dintero.md) — Technical configuration for issuing Dintero gift cards from Omnium orders, delivering the code and PIN by email, and redeeming the card in Dintero Checkout.
 
+### plugins/Marketplace
+
+- [Channel Engine](plugins/Marketplace/ChannelEngine.md) — Connect Omnium to Channel Engine to import marketplace orders and export shipments, cancelations, returns, products, prices and stock.
+
+### plugins/Marketplace/ChannelEngine
+
+- [Getting started with Channel Engine](plugins/Marketplace/ChannelEngine/getting-started.md) — Import marketplace-fulfilled orders from Channel Engine into Omnium for bookkeeping and reports.
+- [Order import](plugins/Marketplace/ChannelEngine/order-import.md) — Import marketplace orders from Channel Engine into Omnium, in two passes, orders Omnium fulfils and marketplace-fulfilled orders.
+- [Price export](plugins/Marketplace/ChannelEngine/prices.md) — Export prices from Omnium to Channel Engine.
+- [Product export](plugins/Marketplace/ChannelEngine/products.md) — Export products from Omnium to Channel Engine.
+- [Returns](plugins/Marketplace/ChannelEngine/returns.md) — Create returns from the marketplace in Omnium and report returns to Channel Engine.
+- [Shipments and cancelations](plugins/Marketplace/ChannelEngine/shipments-and-cancelations.md) — Post shipments and cancelations to Channel Engine, and apply cancel requests and enforced cancelations.
+- [Stock export](plugins/Marketplace/ChannelEngine/stock.md) — Export stock from Omnium to Channel Engine.
+
 ### plugins/Other
 
 - [Google Feeds Integration](plugins/Other/GoogleFeeds.md) — Guide for setting up Google product feeds integration.
@@ -312,6 +328,7 @@ Pre-built integrations maintained by the Omnium team — payment providers, ship
 
 - [Bring](plugins/Shipments/bring.md) — Integration with Bring for shipment booking in Omnium.
 - [GLS](plugins/Shipments/gls.md) — Integration with GLS for shipment booking in Omnium.
+- [IMI GO](plugins/Shipments/imigo.md) — Integration with IMI GO for in-store shipment booking and PDF labels in Omnium.
 - [Ingrid Integration](plugins/Shipments/ingrid-plugin.md)
 - [Logistra](plugins/Shipments/logistra.md) — Integration with Logistra (Cargonizer) for shipment booking in Omnium.
 - [nShift Checkout v2](plugins/Shipments/nshiftCheckout.md) — Integration with nShift Checkout v2 for delivery options and partial shipment tracking in Omnium.
@@ -465,6 +482,7 @@ Order management in Omnium — lifecycle, workflows, returns, click & collect, a
 - [Order Logging](Order/order-logging.md) — Understanding the logging and audit trail features on orders in Omnium, including event log, order status log, workflow execution results, comments, and errors.
 - [Pick Lists](Order/order-pick-lists.md) — How pick lists group order shipments for warehouse and in-store picking in Omnium, including statuses, deviation handling, and the Pick List API.
 - [Sample Order Types](Order/order-type-samples.md) — Sample order type configurations for click and collect, an online order with home delivery or pickup in store from a warehouse or a store, and endless aisle sales.
+- [Shipment Lock](Order/shipment-lock.md) — Lock a shipment against changes in the Omnium UI from your integration or a workflow step, and unlock it again.
 - [Workflow Steps](Order/workflow-steps.md) — Complete reference for all workflow steps (OrderActions) in Omnium OMS - the building blocks of order processing workflows.
 
 ### Order/Allocation
@@ -724,6 +742,7 @@ Order management in Omnium — lifecycle, workflows, returns, click & collect, a
 
 ### Order/workflow-steps/shipments
 
+- [Add Properties to Shipment](Order/workflow-steps/shipments/add-properties-to-shipment.md) — Add or replace properties on a shipment when the workflow runs, with optional run-time values such as the current time.
 - [Change Shipping Method](Order/workflow-steps/shipments/change-shipping-method.md) — Change the shipping method for shipments to a specified method.
 - [Change Shipping Method for Shipments Without Colli Products](Order/workflow-steps/shipments/change-shipping-method-name-for-shipments-without-colli-products.md) — Change shipping method for shipments that don't contain colli (bulky) products to reduce shipping costs.
 - [Complete Shipment](Order/workflow-steps/shipments/complete-shipment.md) — Finalize shipments and notify shipping providers about completed shipments.
@@ -1023,6 +1042,8 @@ Email, SMS, notification templates
 ### configuration
 
 - [Conditional Text in Notifications](configuration/notification-conditional-text.md) — Show or hide parts of an order email or SMS template based on an order property or on the order lines in the shipment.
+- [Notification Templates](configuration/notification-templates.md) — How to write email and SMS templates for notifications - template kinds, merge tags, repeaters, conditional blocks, JSON for structured data, and the preview.
+- [Notification Templates for Orders with Several Shipments](configuration/notification-templates-several-shipments.md) — How tags, repeaters and conditional blocks behave in an email template when the order has more than one shipment, with examples.
 
 ### configuration/scheduled-tasks
 

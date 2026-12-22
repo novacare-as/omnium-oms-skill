@@ -490,6 +490,7 @@ Case events have the `className` `Case`, and the case number as the object numbe
 
 *   `217100` - GuiShipmentUpdateStatus
 *   `217101` - GuiUpdatedShipment
+*   `217102` - GuiUnlockedShipment
 
 #### GUI Returns (218x)
 

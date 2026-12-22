@@ -9,6 +9,7 @@ Settings for carts.
 - `isMetaDataDeletedWhenCreatingCartFromOrder`: boolean — When true, a cart that is created from an order does not get the properties of the order.
 - `isCartVersionEnabled`: boolean — A copy of the cart is stored each time it is saved. Users open earlier versions from Version list in the cart menu.
 - `isCustomerMarketDefaultOnCart`: boolean — When a customer with a market is selected on a cart, the cart switches to that market. A cart that already has a payment keeps its market.
+- `useEmployeeEmailAsSalesPersonId`: boolean — The sales person id of a cart is the e-mail of the employee who sells. Off, or for an employee without an e-mail, it is the employee number.
 - `maximumNumberOfOrderLines`: integer (int32) — The most order lines a cart can have. 0 means the default, 100.
 - `maximumNumberOfItems`: integer (int32) — Maximum sum of order line quantities in a shopping cart. 0 turns the check off.
 - `isCartValidatedManually`: boolean — Carts are validated only when the user clicks Validate, not each time the cart is saved.
