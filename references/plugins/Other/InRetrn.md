@@ -55,8 +55,11 @@ The username and token are combined and sent base64-encoded in the `Authorizatio
 | `InretrnWeightPropertyKey` | string | Product property to read the weight from when the product has no weight. See [Weight and dimensions from product properties](InRetrn.md#weight-and-dimensions-from-product-properties). |
 | `InretrnWeightDivisor` | decimal | Divides the weight read from `InretrnWeightPropertyKey`, for example `1000` to turn grams into kilograms. Default `1`. |
 | `InretrnLengthPropertyKey` / `InretrnHeightPropertyKey` / `InretrnWidthPropertyKey` | string | Product properties to read the dimensions from when the package and the product colli have none. |
+| `InretrnReturnNotAllowedPropertyKey` | string | Product property that blocks returns of a product, for example made-to-measure items. When the property is true, the order line is sent with `ReturnAllowed` set to `false`. The variant's value is used when the variant has the property, otherwise the parent product's. `LineType` and `ClaimAllowed` do not change. |
 | `InretrnFreightItemNo` | string | `ItemNo` on the freight lines. Default `Freight`. |
 | `InretrnFreightDescriptionFromShippingLabel` | bool | Send the shipping label as `ItemDescription1` on the freight lines, falling back to the shipping method name. Off by default, in which case `shipment:` followed by the shipping label is sent. |
+
+To send the sales order again after a credit, add `ICreditPaymentExporter` to the **Implementations** of the connector. See [Sending the order again](InRetrn.md#sending-the-order-again). Only connectors defined at tenant level are used for this, not connectors set on a market.
 
 ### Connector selection per market
 
@@ -86,6 +89,20 @@ Orders are exported by the [Export Order](../../Order/workflow-steps/export/expo
 The order must have an order number. Orders without one are rejected.
 
 The same order is not exported twice within 10 seconds. If two status updates arrive back to back — for example from an ERP pushing two updates at once — the second export is skipped and logged rather than sent.
+
+### Sending the order again
+
+InRetrn updates a sales order when it receives the same order number again. Omnium sends the sales order again in these cases:
+
+*   After a credit in the order view, either a single payment credit or an order line credit.
+*   After a return is exported to InRetrn, so a credit from the return is included.
+*   For the original order, when a replacement order is exported.
+
+Only orders sent by the Export Order step are sent again. Such an order gets the external id `InretrnSalesOrderId`, which holds the order number. Orders sent earlier, or by the bulk export, do not have the external id and are not sent again.
+
+A failed second send is logged. It does not fail the credit, the return export or the export of the replacement order.
+
+In the return workflow, place the InRetrn export step after the credit step, so a freight credit from the return is included. In the workflow of a replacement order, place the InRetrn export step after the payment transfer step (`TransferReplacementOrderPayment`). Otherwise the original order is sent with the full freight.
 
 ### Endpoint
 
@@ -158,8 +175,8 @@ Each order line is looked up as a product before it is mapped. The line's code i
 | `ProductOrderLineId` | Same as `LineNumber` |
 | `OrderedQuantity` | Quantity minus canceled quantity |
 | `ShippedQuantity` | Delivered quantity |
-| `UnitNetPrice` | Extended price excluding tax, divided by quantity |
-| `UnitGrossPrice` | Extended price, divided by quantity |
+| `UnitNetPrice` | Extended price excluding tax, divided by quantity. On a credited line it follows the same ratio as `UnitGrossPrice`, so `VatPercent` stays the same |
+| `UnitGrossPrice` | Extended price, divided by quantity. On a credited line it is what each kept unit is still worth: the line value minus the credits, spread over the units that are not canceled, returned or replaced, and never above the unit price |
 | `UnitInPrice` | Line cost |
 | `VatPercent` | Tax rate |
 | `UnitOfMeasure` | Selected unit, or `stk` when the line has none |
@@ -176,6 +193,7 @@ Each order line is looked up as a product before it is mapped. The line's code i
 | `ModeOfTransport` | Shipping method name of the shipment the line belongs to. Overridden by the order property `InretrnModeOfTransportation` |
 | `TrackingNo` | Tracking number of the shipment the line belongs to |
 | `ReturnAllowed` / `ClaimAllowed` | Set from the product properties `InretrnReturnAllowed` and `InretrnClaimAllowed` |
+| `ReturnAllowed` | Also `false` when the product property set in `InretrnReturnNotAllowedPropertyKey` is true, or when the line has replaced units |
 
 ### Weight and dimensions from product properties
 
@@ -196,9 +214,9 @@ One additional order line is appended per shipment on the order:
 | `ProductOrderLineId` | Same as `LineNumber` |
 | `LineType` | `2` |
 | `ItemDescription1` | `shipment:` followed by the shipping label. With `InretrnFreightDescriptionFromShippingLabel`, the shipping label, or the shipping method name when the shipment has no label |
-| `UnitGrossPrice` | Shipping subtotal |
-| `UnitNetPrice` | Shipping subtotal excluding tax |
-| `VatPercent` | Shipment tax rate. When the shipment has no tax rate, calculated from the shipping subtotal with and without tax |
+| `UnitGrossPrice` | Shipping total after discount, minus the freight credit. Never below `0` |
+| `UnitNetPrice` | Shipping subtotal excluding tax, scaled by the same ratio as `UnitGrossPrice` |
+| `VatPercent` | Shipment tax rate. When the shipment has no tax rate, calculated from the shipping subtotal with and without tax. A freight credit does not change it |
 | `UnitHeight` / `UnitWidth` / `UnitLength` | `0`, or empty when the dimension property is set in the connector |
 | `OrderedQuantity` | `1` |
 | `ShippedQuantity` | `1` when the shipment is shipped, otherwise `0` |
@@ -276,6 +294,7 @@ These are the standard Returns API endpoints — no InRetrn-specific endpoints a
 | --- | --- | --- |
 | `InretrnReturnAllowed` | bool | Sets `ReturnAllowed` on the exported order line |
 | `InretrnClaimAllowed` | bool | Sets `ClaimAllowed` on the exported order line |
+| The property named in `InretrnReturnNotAllowedPropertyKey` | bool | When true, sets `ReturnAllowed` to `false` on the exported order line. `LineType` does not change |
 
 Setting either property also changes the line's `LineType` to `2`. Use them on products that should not follow the standard return rules, such as fees and gift cards.
 

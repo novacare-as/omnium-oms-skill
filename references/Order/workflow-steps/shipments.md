@@ -58,6 +58,7 @@ Shipment workflow steps manage all aspects of order fulfillment including shipme
 | [Create Shipment Packages Based on Product Colli](shipments/create-shipment-packages-based-on-product-colli.md) | `CreateShipmentPackagesBasedOnProductColli` | Create packages from product colli data |
 | [Try Map Shipment Description to Pickup Point](shipments/try-map-shipment-description-to-pickup-point.md) | `TryMapShipmentDescriptionToPickUpPoint` | Map shipment to pickup point |
 | [Enrich Shipments with Properties](shipments/enrich-shipments-with-properties-from-shipment-option.md) | `EnrichShipmentsWithPropertiesFromShipmentOption` | Copy properties from shipment option config |
+| [Add Properties to Shipment](shipments/add-properties-to-shipment.md) | `AddPropertiesToShipment` | Add or replace properties on the shipment, for example a timestamp or a shipment lock |
 
 ## Common Patterns
 

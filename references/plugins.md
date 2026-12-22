@@ -19,5 +19,6 @@ Omnium ships with a library of **pre-built connectors** that integrate with popu
 *   [E-Commerce](https://docs.omnium.no/docs/plugins/ECOM) — Shopify, Magento
 *   [CRM](https://docs.omnium.no/docs/plugins/CRM) — Voyado, Voyado Elevate
 *   [WMS](https://docs.omnium.no/docs/plugins/WMS) — Ongoing Warehouse
+*   [Marketplace](https://docs.omnium.no/docs/plugins/Marketplace) — Channel Engine
 *   [Gift Cards](https://docs.omnium.no/docs/plugins/GiftCards) — AwardIt
 *   [Other](https://docs.omnium.no/docs/plugins/Other) — SendGrid, Google Feeds, LinkMobility, PinMeTo, InRetrn

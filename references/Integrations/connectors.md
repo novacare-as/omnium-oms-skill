@@ -30,6 +30,7 @@ Omnium organizes connectors by function:
 | **POS** | Integrates with point-of-sale systems | Sitoo, Flow, FrontSystems | [Sitoo](../plugins/POS/Sitoo.md), [Flow](../plugins/POS/Flow.md) |
 | **CRM** | Syncs customer data and loyalty programs | Voyado | [Voyado](../plugins/CRM/voyado.md) |
 | **WMS** | Integrates with warehouse management systems | Ongoing | [Ongoing](../plugins/WMS/Ongoing.md) |
+| **Marketplace** | Imports marketplace orders and exports products, prices and stock | Channel Engine | [Channel Engine](../plugins/Marketplace/ChannelEngine.md) |
 | **Other** | Notifications, feeds, and specialized integrations | SendGrid, Google Feeds, LinkMobility | [SendGrid](../plugins/Other/Sendgrid.md), [Google Feeds](../plugins/Other/GoogleFeeds.md) |
 
 * * *

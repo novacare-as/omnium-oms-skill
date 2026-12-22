@@ -206,6 +206,7 @@ The `IframeUrl` supports dynamic placeholders that are replaced with actual valu
 | `{{tenantId}}` | The tenant identifier |
 | `{{language}}` | Current UI language code |
 | `{{selectedStoreIds}}` | Comma-separated list of currently selected store IDs |
+| `{{query.<name>}}` | The value of the query parameter `<name>` on the Omnium path of the current page, URL-encoded |
 
 **Example URLs:**
 

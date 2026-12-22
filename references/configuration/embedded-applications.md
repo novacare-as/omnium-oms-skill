@@ -52,12 +52,21 @@ The **External URL** supports placeholders that Omnium replaces before loading t
 | `{{tenantId}}` | The tenant identifier |
 | `{{language}}` | The current UI language code |
 | `{{selectedStoreIds}}` | The currently selected store IDs, comma-separated |
+| `{{query.<name>}}` | The value of the query parameter `<name>` on the Omnium path of the page, comma-separated when it occurs more than once |
 
-Values substituted from `{{user.*}}` are URL-encoded. An unknown placeholder resolves to an empty string rather than failing.
+Values substituted from `{{user.*}}` and `{{query.*}}` are URL-encoded. An unknown placeholder resolves to an empty string rather than failing.
 
 ```
 https://app.example.com/omnium?tenant={{tenantId}}&lang={{language}}&user={{user.email}}
 ```
+
+Use `{{query.<name>}}` to open the same custom page with different context, for example from links in a dashboard widget. With the **Path** `/todo-orders` and the **External URL** below, a link to `/todo-orders?store=S004` loads `https://app.example.com/todo?store=S004`. A link to `/todo-orders` without the parameter loads `https://app.example.com/todo?store=`.
+
+```
+https://app.example.com/todo?store={{query.store}}
+```
+
+Anyone can put a query parameter in a link to Omnium, so treat its value as user input in your application. Omnium encodes it in every part of the URL, so it cannot change the host or add parameters, and it replaces a value of `.` or `..` with an empty value.
 
 Never place an API key, token, or other secret in the URL. The URL is stored in tenant settings that every signed-in Omnium user can read, and it is exposed in browser history, the `Referer` header, and your own server logs.
 

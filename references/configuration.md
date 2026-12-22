@@ -22,5 +22,6 @@ The Configuration section allows you to adjust Omnium to meet your business need
 *   [Property Options](configuration/property-options.md) — Centrally managed dropdown value lists shared across custom property dropdowns
 *   [Rounding Settings](configuration/rounding-settings.md) — Price rounding policies with range-based rules and rounding methods
 *   [Email Client Settings](configuration/email-client-settings.md) — Send email through SendGrid, an SMTP server or Microsoft 365 with the Microsoft Graph API
+*   [Notification Templates](configuration/notification-templates.md) — Merge tags, repeaters, conditional blocks and JSON in email and SMS templates
 *   [Conditional Text in Notifications](configuration/notification-conditional-text.md) — Show or hide parts of an order email or SMS template based on an order property or the order lines in the shipment
 *   [Settings API](configuration/settings-api.md) — Read order types, order statuses, order settings and customer settings through the API

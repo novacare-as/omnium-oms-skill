@@ -18,6 +18,7 @@ Omnium allows integration with multiple shipping providers, each configured with
 | [Logistra](Shipments/logistra.md) | `Logistra` | Cargonizer integration |
 | [GLS](Shipments/gls.md) | `Gls` | Parcel services (Denmark focused) |
 | [Porterbuddy](Shipments/porterbuddy.md) | `Porterbuddy` | Same-day delivery |
+| [IMI GO](Shipments/imigo.md) | `Imigo` | In-store shipment booking and labels |
 
 ## Shipping Providers
 
@@ -176,3 +177,4 @@ Please tell if you need support for NVIT for a provider that don't have it yet.
 | [nShift Delivery](Shipments/nshiftDelivery.md) | No |
 | [GLS](Shipments/gls.md) | No |
 | [Porterbuddy](Shipments/porterbuddy.md) | No |
+| [IMI GO](Shipments/imigo.md) | No |

@@ -199,7 +199,7 @@ Omnium answers the webhook as follows:
 
 When Ongoing reports a status from `LockShipmentFromStatus` to `500`, Omnium sets the property `IsLockedByWarehouse` to `true` on the shipment and logs an event on the order (operation `401208`). Other shipments on the same order are not affected.
 
-In the Omnium UI, a locked shipment shows **Locked by the warehouse**, and editing its lines, address and shipping method is blocked. Delivery confirmations, tracking and deviations from Ongoing are still received.
+In the Omnium UI, a locked shipment shows **Locked by the warehouse**, and editing its lines, address and shipping method is blocked. Delivery confirmations, tracking and deviations from Ongoing are still received. See [Shipment Lock](../../Order/shipment-lock.md) for what the lock blocks and how an administrator unlocks a shipment.
 
 The API does not block changes to a locked shipment. A change made through the API after the lock is saved in Omnium but is not sent to Ongoing, and the order gets no error. Check `IsLockedByWarehouse` on the shipment before you change it, or subscribe to event operation `401208` to be notified when a shipment is locked.
 
