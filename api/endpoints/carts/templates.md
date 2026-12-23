@@ -99,3 +99,4 @@ Create cart from template
 **Responses:**
 
 - 200: [`OmniumCartTemplate`](../../schemas/OmniumCartTemplate.md) — Success
+- 404: [`ProblemDetails`](../../schemas/ProblemDetails.md) — Not Found

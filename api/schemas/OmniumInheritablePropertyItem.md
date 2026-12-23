@@ -17,3 +17,4 @@ A property of a product type.
 - `keyGroup`: string, nullable — The group of the property.
 - `items`: List<[`OmniumPropertyItemValue`](OmniumPropertyItemValue.md)>, nullable — The sub-values of the property, so one property holds a record of several values, for example a material with its share of the product.
 - `propertyOptionGroup`: string, nullable — The name of a centrally managed property option group whose values users can select. When set, it comes before `ValueOptions`.
+- `sortOrder`: integer (int32), nullable — The position of the property when Omnium lists the properties of a product: lower numbers first, and a key group by the lowest number among its properties. Properties without a number follow, by key. A product type property without a number uses the number of the default property with the same key.

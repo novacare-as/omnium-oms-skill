@@ -16,6 +16,7 @@ quantity. Completing the count applies the deviations to the inventory of the wa
 - `completedUserId`: string, nullable — ID of the user who completed the count
 - `completedUserName`: string, nullable — Name of the user who completed the count
 - `externalReference`: string, nullable — ID of the count in the system it was imported from, such as a POS stocktaking. Null for a count made in Omnium.
+- `isMeasuredAgainstOriginalQuantity`: boolean — True when completing the count adds the difference of each counted line to the inventory, measured against the inventory from when the line was counted. False on a count that sets the inventory of every line to its counted quantity.
 - `comments`: List<[`OmniumComment`](OmniumComment.md)>, nullable — Comments on the inventory count
 - `countSessions`: List<[`OmniumInventoryCountSession`](OmniumInventoryCountSession.md)>, nullable — The count sessions started on the count, one per employee counting a part of it. Null when nobody started a session.
 - `created`: string (date-time) — Creation date and time of the inventory count

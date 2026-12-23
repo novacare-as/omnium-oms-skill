@@ -13,7 +13,7 @@ Search this file for a keyword or jump to a topic, then read only the pages you 
 - [Getting Started, API Conventions & Security](#getting-started-api-conventions--security) (21 pages)
 - [Integrations](#integrations) (12 pages)
 - [Inventory](#inventory) (17 pages)
-- [Orders](#orders) (224 pages)
+- [Orders](#orders) (225 pages)
 - [Prices](#prices) (25 pages)
 - [Products](#products) (60 pages)
 - [Projects](#projects) (13 pages)
@@ -482,6 +482,7 @@ Order management in Omnium — lifecycle, workflows, returns, click & collect, a
 - [Order Logging](Order/order-logging.md) — Understanding the logging and audit trail features on orders in Omnium, including event log, order status log, workflow execution results, comments, and errors.
 - [Pick Lists](Order/order-pick-lists.md) — How pick lists group order shipments for warehouse and in-store picking in Omnium, including statuses, deviation handling, and the Pick List API.
 - [Sample Order Types](Order/order-type-samples.md) — Sample order type configurations for click and collect, an online order with home delivery or pickup in store from a warehouse or a store, and endless aisle sales.
+- [Fetch POS Transactions](Order/pos-transactions.md) — Fetch finished POS transactions, such as sales, returns and cash movements, with POST /api/PosTransactions/Search.
 - [Shipment Lock](Order/shipment-lock.md) — Lock a shipment against changes in the Omnium UI from your integration or a workflow step, and unlock it again.
 - [Workflow Steps](Order/workflow-steps.md) — Complete reference for all workflow steps (OrderActions) in Omnium OMS - the building blocks of order processing workflows.
 
