@@ -41,6 +41,7 @@ Settings for customers.
 - `contactPersonTag`: string, nullable — When set, private customers with this tag are treated as contact persons for business customers.
 - `isCustomerReferenceDigitsOnly`: boolean — When enabled, the customer reference (requisition number) on carts and orders may only contain digits. The in-store app accepts digits only, and CustomerReferenceValidator rejects any other reference.
 - `customerReferencePaymentMethods`: List<string>, nullable — Payment method names (`PaymentMethodName`) for which the customer reference is asked for and required. When empty, it is asked for whatever the payment method.
+- `customerReferenceFields`: List<[`OmniumCustomerReferenceField`](OmniumCustomerReferenceField.md)>, nullable — The fields the in-store app asks for in the customer reference dialog of a business customer, in this order. When empty, the dialog asks for the customer reference and an invoice comment.
 
 **Used directly by endpoints in:**
 

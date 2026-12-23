@@ -54,6 +54,7 @@ Physical store, Web shop, Warehouse, or other department of the company
 - `documentFooter`: string, nullable — Footer in documents like order receipt pdf. If store does not have value, fallback to document footer on market
 - `zipCodeRanges`: List<[`OmniumZipCodeRange`](OmniumZipCodeRange.md)>, nullable — Range of zip codes the store delivers to
 - `organizationalNumber`: string, nullable — Organizational number of the store
+- `companyName`: string, nullable — Legal name of the company that runs the store, as registered with the organizational number. POS X and Z reports print it, and fall back to the store name when it is empty.
 - `iban`: string, nullable — International bank account number of the store
 - `swift`: string, nullable — SWIFT code of the store
 - `bank`: string, nullable — Bank name of the store
