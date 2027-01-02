@@ -125,7 +125,7 @@ Prices that fall outside all defined ranges are not rounded. This allows you to 
 
 Rounding policies can be applied in the following contexts:
 
-*   **Discount Calculation**: When discounts produce non-round prices, a rounding policy can be applied to adjust the final discounted price
+*   **Discount Calculation**: When discounts produce non-round prices, a rounding policy can be applied to adjust the final discounted price. A standard MultiBuy promotion rounds the total of the group by default, and can [round the price of each item](../Prices/Promotions/multibuyApiReference.md#9-rounding) instead
 *   **Price List Editing**: When bulk-editing price lists, a rounding policy can be selected to round all adjusted prices
 
 In both cases, the rounding policy is selected by its `Key` value.

@@ -10,9 +10,89 @@ Source: https://docs.omnium.no/docs/Releasenotes/releasenotes-1-2026
 | --- | --- | --- |
 | 2026-41 | Nov 30 – Dec 6 | Dec 15, 2026 |
 | 2026-42 | Dec 7 – Dec 13 | Dec 22, 2026 |
-| 2026-43 | Dec 14 – Jan 3 | Jan 12, 2027 |
+| 2026-43 | Dec 14 – Dec 30 | Jan 5, 2027 |
 
-## Upcoming Release 2026-42
+## Upcoming Release 2026-43
+
+Release date: Jan 5, 2027
+
+### Main focus areas
+
+Security is the main theme of this release. API users can be limited to a list of allowed IP addresses and can have an expiry date, and tenants can require multi-factor authentication for users who sign in with Azure AD B2C. The release also brings new Cart API capabilities for groups, bundles and product options, more flexible notification templates, product search across languages and a new shipping integration.
+
+### Key changes and improvements
+
+#### Security
+
+*   **Allowed IP addresses for API users:** An API user can be limited to a list of IP addresses and CIDR ranges, set on the API user page. Omnium checks the address when a token is issued and on each call to the public API and the InStore API, and returns 403 for other addresses. An empty list gives no limit.
+*   **Expiry date for API users:** An API user can have an expiry date. After that time it gets no new token and no access to the API.
+*   **Multi-factor authentication for Azure AD B2C users:** A tenant can require multi-factor authentication with an authenticator app for users who sign in with Azure AD B2C, in the Omnium UI and in the In-Store App. The setting is off by default. A user that cannot use an authenticator app can be exempt, and each change of the exemption is logged in the user events.
+*   **Allowed frame origins:** The new tenant setting `GuiSettings.AllowedFrameOrigins` lists the sites that can show the Omnium UI in a frame. When the list has entries, browsers refuse a frame on every other site.
+*   **Security page:** The Security page separates warnings, recommended cleanup and information, and tells when a check could not run. It warns when Azure AD B2C sign-in is in use and the tenant requires neither multi-factor authentication nor SSO, and it lists the sensitive pages that do not enforce sign-in frequency.
+
+#### Order Management & Workflows
+
+*   **Dashboard and order list tag filters:** The order gadgets on the dashboard can be filtered by order tag, including or excluding orders with specific tags. The order list has a new filter for excluded tags.
+*   **Unlock shipment:** An administrator can unlock a shipment that a warehouse or an integration has locked, from the menu on the shipment. The order log shows who unlocked it.
+*   **Supplier warehouse as sender:** A new workflow step sets the supplier's warehouse as sender on the shipment, based on the supplier of the product. Lines from different suppliers are split into separate shipments.
+*   **City from Norwegian postal code:** Address forms for customers, suppliers, contacts, orders, carts, shipments and stores now fill in the city when a Norwegian postal code is typed.
+*   **Order reports:** The filters on the Order reports page take less space, and custom reports and standard reports are now in one export list. The order line report can show claims statistics next to sales when the project action `Update claims statistics` is added to the workflow of a claim project type.
+*   **Return status warning:** When a return is set to the status it already has, the PATCH return status endpoint in the public API and the InStore API now returns `actionStatus` `Warning` with `translateKey` `StatusIsNotModified`, instead of an empty `actionStatus`.
+
+#### Products
+
+*   **Search in all languages:** The language selector in the product list has a new option, All, for searching, filtering and exporting products in every language at the same time. The order of the languages is set in the product settings.
+*   **Event on deleted variant:** Deleting a variant through the API now creates a product event with operation ID 140116, so product webhooks are notified.
+
+#### Cart API & Business Customers
+
+*   **Groups in the cart:** `AddItemsToCart` can add items to a group. A group can have its own properties, which are returned with the cart and follow it to the order. A new endpoint deletes a group together with all its items, including bundle components and product options.
+*   **Bundles and product options in one call:** `AddItemsToCart` can add bundles with selected components, and product options such as a name or number print, in the same call. Nothing is saved if one of the items cannot be added.
+*   **Business customer credit:** `businessCustomerCredit` is now replaced, not appended, by PUT and POST, and PATCH supports it. Send the credit for all markets in each request. An empty list removes it, and leaving the field out keeps it.
+
+#### Notifications & Email Templates
+
+*   **Conditions per shipment:** In templates for orders with several shipments, conditional blocks can check each shipment, and can use `!=` and `{#ELSE}`. New tags show the subtotal and item count of each shipment and the item count of all shipments.
+*   **Order-wide tags:** New tags show the line sum and the total discount for the whole order, also excluding tax. A condition can now check a value on the items of a list.
+*   **Table rows fit their content:** Table rows in email templates always fit their content, so conditional text that is not shown no longer leaves a white area. Row heights can no longer be set, and existing ones are removed when a template is edited and saved.
+
+#### Administration
+
+*   **Event subscription dialog:** The dialog is wider, with the fields grouped in three columns, search for markets, stores and store groups, and only the filters that apply to the selected model.
+*   **Allocation settings as JSON:** The allocation settings can be edited as JSON, for all markets or for one market, which makes it easy to copy a setup between environments.
+*   **Store sales budgets in Excel:** Daily store sales budgets can be imported and exported with the new import type Store - Sales budget.
+
+#### Shipping
+
+*   **IMI GO:** Omnium now supports IMI GO as a shipping provider. Stores can book shipments through IMI GO and print the shipping labels from the In-Store App.
+
+| Type | Issue No | Domain | Description |
+| --- | --- | --- | --- |
+| Feature | #DEV-27171 | Product | Deleting a variant through the API now creates a product event (operation ID 140116), so product webhooks are notified. |
+| Feature | #DEV-27169 | Order management | The filters on the Order reports page now take less space, so you see the key numbers sooner. Custom reports and standard reports are now in one export list, with your custom reports first. |
+| Feature | #DEV-27162 | Order management | You can now filter the order gadgets on the dashboard by order tag, and include or exclude orders with specific tags. The order list also has a new filter for excluded tags. |
+| Feature | #DEV-27155 | Core | The dialog for event subscriptions is now wider, with the fields grouped in three columns: Delivery, Event, and Markets and stores. You can search for markets, stores and store groups, and the dialog shows only the filters that apply to the selected model. |
+| Feature | #DEV-27134 | Core | API users can now have an expiry date. Set it when you create an API user or on the edit page. After that time the API user gets no new token and no access to the API. |
+| Feature | #DEV-27127 | Core | The Security page is simpler. It now separates warnings, recommended cleanup and information, and it tells you when a check could not run. |
+| Bugfix | #DEV-27107 | Core | Table rows in email templates now always fit their content, so conditional text that is not shown no longer leaves a large white area in the email. Row heights can no longer be set, and existing ones are removed when you edit and save a template; to add space, use a line break (Shift+Enter) or padding. Column widths can still be dragged. |
+| Feature | #DEV-27098 | Product | The language selector in the product list has a new option, All. Use it to search, filter and export products in every language at the same time. A product that exists in several languages is shown once, in the first language it has, and you set the order of the languages in the product settings. |
+| Feature | #DEV-27071 | Core | You can now edit the allocation settings as JSON, for all markets or for one market. This makes it easy to copy an allocation setup from one environment to another. The settings page also has a new switch for the online assortment rules. |
+| Feature | #DEV-27058 | Order management | Address forms now fill in the city when you type a Norwegian postal code. This applies to customers, suppliers, contacts, orders, carts, shipments and stores. The city comes from Bring's official postal code register. |
+| Feature | #DEV-27048 | Shipment | An administrator can now unlock a shipment that a warehouse or an integration has locked. Open the menu on the shipment and select Unlock shipment. The order log shows who unlocked the shipment. |
+| Feature | #DEV-27025 | Core | A new tenant setting, GuiSettings.AllowedFrameOrigins, lists the sites that can show the Omnium UI in a frame. When the list has entries, browsers refuse a frame on each other site. |
+| Bugfix | #DEV-27014 | Order management | When a return is set to the status it already has, the status dialog now shows a warning that the workflow was not run, instead of 'undefined, undefined'. The PATCH return status endpoint in the public API and the InStore API now returns actionStatus "Warning" with translateKey "StatusIsNotModified" for this case, instead of an empty actionStatus. |
+| Bugfix | #DEV-26990 | Api | businessCustomerCredit on business customers is now replaced, not appended, by PUT and POST, and PATCH supports it. Send the credit for all markets in each request; an empty list removes it, and leaving the field out keeps it. |
+| Feature | #DEV-26987 | Order management | A new workflow step sets the supplier's warehouse as sender on the shipment, based on the supplier of the product. Lines from different suppliers are split into separate shipments, so stock is reserved in the correct supplier warehouse. |
+| Feature | #DEV-26982 | Core | In notification templates for orders with several shipments, conditional blocks can now check each shipment, for example its shipping method or whether it is the shipment the notification is sent for, and use `!=` and `{#ELSE}`. New tags show the subtotal and item count of each shipment (`{SHIPMENT_LINES_SUM}`, `{SHIPMENT_QUANTITY_TO_DELIVER}`) and the item count of all shipments (`{TOTAL_QUANTITY_TO_DELIVER_ALL_SHIPMENTS}`). The template preview now uses a shipment that matches the status filter of the template. |
+| Feature | #DEV-26980 | Core | Email and SMS templates have new tags for the whole order: `{ORDER_LINES_SUM_ALL_SHIPMENTS}` and `{TOTAL_DISCOUNT_AMOUNT_ALL_SHIPMENTS}` (also excl. tax). A condition can now check a value on the items of a list, for example `{#IF:OrderForm.Discounts.DiscountAmount}` hides a block when no discount has an amount. |
+| Feature | #DEV-26977 | Cart | The Cart API has a new endpoint that deletes a group from the cart together with all its items, including bundle components and product options. |
+| Feature | #DEV-26976 | Cart | Items can now be added to a group in the cart through the Cart API endpoint AddItemsToCart. A group can have its own properties, which are returned with the cart and follow it to the order. |
+| Feature | #DEV-26975 | Cart | The Cart API endpoint AddItemsToCart can now add bundles with selected components, and product options such as a name or number print, in the same call. Each bundle can have its own options, and nothing is saved if one of the items cannot be added. |
+| Feature | #DEV-26970 | Core | You can now import daily store sales budgets from Excel with the new import type Store - Sales budget, one row per store and day. You can also export the budgets for this year and next year, change them in Excel and import them again. |
+| Feature | #DEV-26967 | Core | The order line report can now show claims next to sales: claim quantity, number of claims, claim rate, claim cost and claim value, with filters and groupings for project type, return type and project step. Add the project action 'Update claims statistics' to the workflow steps of a claim project type to turn it on. |
+| Feature | #DEV-26937 | Shipment | Omnium now supports IMI GO as a shipping provider. Stores can book shipments through IMI GO and print the shipping labels from the In-Store app. |
+
+## Release 2026-42
 
 Release date: Dec 22, 2026
 

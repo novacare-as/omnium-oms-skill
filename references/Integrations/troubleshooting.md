@@ -39,11 +39,11 @@ Authentication succeeded, but the user doesn't have permission for this operatio
 
 **Common causes:**
 
-*   API user lacks the required role (e.g., trying an admin operation with an ApiUser role)
+*   API user lacks the required role (e.g., updating an order with only `OrderRead`)
 *   User doesn't have access to the requested store or market
 *   Endpoint requires a higher privilege level
 
-**What to do:** Check the user's roles and store/market access. See [Authentication & Roles](../Security/authentication-roles.md) for the role hierarchy.
+**What to do:** Check the user's roles and store/market access. See the [list of roles](../GettingStartedWithAPI/api-developer-guide.md#resource-specific-roles).
 
 ### 404 Not Found
 

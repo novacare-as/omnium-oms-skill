@@ -2,7 +2,7 @@
 
 Source: https://docs.omnium.no/docs/Order/workflow-steps/enrichment/generate-secret-key
 
-> Generate a cryptographically secure random secret key for secure order lookups without authentication.
+> Generate a random secret key that identifies an order, for example in an order tracking link.
 
 ## Overview
 

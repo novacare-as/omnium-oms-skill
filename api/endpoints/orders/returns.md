@@ -265,6 +265,11 @@ Set "shipmentOrderStatus" to "New" so the exchange order's shipment enters the n
 
 Operation ID: `ReturnsCreateReplacementOrder`
 
+Each delivered unit of an order line can be replaced once. The quantity of each entry must be more than 0,
+and the quantities for a line, added up over the entries with its lineItemId, at most the line's delivered
+quantity less its replaced quantity. A line that is not delivered cannot be replaced. A returned unit can
+still be replaced. A request that asks for more returns 400.
+
 Sample request to create a replacement order for a single order line
 
     POST /api/returns/CreateReplacementOrder

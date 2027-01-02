@@ -898,6 +898,12 @@ Case events have the `className` `Case`, and the case number as the object numbe
 *   `140108` - AddManyProductVariants
 *   `140109` - PatchProductVariant
 *   `140110` - PatchManyProductVariants
+*   `140111` - OmniStockLevelChange
+*   `140112` - ProductUpdate
+*   `140113` - MainCategoryUpdate
+*   `140114` - ProductBatchDelete
+*   `140115` - PutProduct
+*   `140116` - DeleteProductVariant
 
 #### API Deliveries (352x)
 

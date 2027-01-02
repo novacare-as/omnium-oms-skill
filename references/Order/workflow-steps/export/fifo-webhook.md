@@ -128,7 +128,7 @@ Determine the event type from which of the optional objects is present: a delive
 
 ## Delivery and Retries
 
-*   Any `2xx` response counts as delivered. Respond quickly and process asynchronously if needed — see [securing your webhook endpoint](../../../Security/api-security.md#securing-your-webhook-endpoint).
+*   Any `2xx` response counts as delivered. Respond quickly and process asynchronously if needed — see [securing your webhook endpoint](../../../Security/api-security.md#securing-your-webhook-endpoints).
 *   On failure, the delivery is retried with an escalating delay, starting at 1 second and growing to 60 minutes between attempts, until it succeeds.
 *   Because delivery is ordered, later messages wait while a message is failing. A consistently failing endpoint blocks its queue — deliveries resume in order once the endpoint recovers.
 *   Deliveries and failures are logged as order events, and the state of each FIFO webhook queue can be inspected in the Omnium queue viewer.

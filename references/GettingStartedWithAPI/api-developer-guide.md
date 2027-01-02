@@ -47,7 +47,13 @@ The `ClientSecret` is only shown once when the API user is created. Store it sec
 ### Step 2: Request a Token
 
 ```
-POST /api/token?clientId=YOUR_CLIENT_ID&clientSecret=YOUR_CLIENT_SECRET
+POST /api/token
+Content-Type: application/json
+
+{
+  "clientId": "YOUR_CLIENT_ID",
+  "clientSecret": "YOUR_CLIENT_SECRET"
+}
 ```
 
 **Plain text response (default):** The response body contains the JWT token as a plain string.
@@ -55,7 +61,13 @@ POST /api/token?clientId=YOUR_CLIENT_ID&clientSecret=YOUR_CLIENT_SECRET
 **JSON response (recommended):** Add `returnAsJson=true` to get a structured response:
 
 ```
-POST /api/token?clientId=YOUR_CLIENT_ID&clientSecret=YOUR_CLIENT_SECRET&returnAsJson=true
+POST /api/token?returnAsJson=true
+Content-Type: application/json
+
+{
+  "clientId": "YOUR_CLIENT_ID",
+  "clientSecret": "YOUR_CLIENT_SECRET"
+}
 ```
 
 ```json
@@ -95,9 +107,9 @@ var client = _httpClientFactory.CreateClient();
 client.BaseAddress = new Uri("https://<tenantId>.test.api.omnium.no");
 
 // Request token
-var response = await client.PostAsync(
-    "/api/token?clientId=YOUR_CLIENT_ID&clientSecret=YOUR_CLIENT_SECRET&returnAsJson=true",
-    null);
+var response = await client.PostAsJsonAsync(
+    "/api/token?returnAsJson=true",
+    new { clientId = "YOUR_CLIENT_ID", clientSecret = "YOUR_CLIENT_SECRET" });
 
 if (!response.IsSuccessStatusCode)
     throw new Exception($"Authentication failed: {response.StatusCode}");
@@ -119,7 +131,9 @@ DateTime expiresUtc = jwt.ValidTo;
 ```
 # Get token
 TOKEN=$(curl -s -X POST \
-  "https://<tenantId>.test.api.omnium.no/api/token?clientId=YOUR_ID&clientSecret=YOUR_SECRET")
+  -H "Content-Type: application/json" \
+  -d '{"clientId": "YOUR_CLIENT_ID", "clientSecret": "YOUR_CLIENT_SECRET"}' \
+  "https://<tenantId>.test.api.omnium.no/api/token")
 
 # Use token
 curl -H "Authorization: Bearer $TOKEN" \
@@ -130,15 +144,7 @@ curl -H "Authorization: Bearer $TOKEN" \
 
 ## Roles and Permissions
 
-Each API user is assigned one or more roles that control which endpoints they can access. Roles follow a hierarchy — higher roles automatically include the permissions of lower roles.
-
-### Role Hierarchy
-
-| Role | Description |
-| --- | --- |
-| **ApiOwner** | Full access to all API endpoints. Equivalent to `Admin`. |
-| **CommerceUser** | Access to headless commerce endpoints (carts, products, customers). |
-| **ApiUser** | Base API access. Required for authentication but doesn't grant access to specific resource endpoints. |
+The roles of an API user control which endpoints it can use. Select an access level for each resource, or select **All roles** (`ApiOwner`) to give full access to the API.
 
 ### Resource-Specific Roles
 
@@ -166,7 +172,7 @@ Each resource domain has a **Read** and **Admin** role. Read grants GET/Search a
 
 API users can be scoped to specific stores or markets using the roles `AllStores` and `AllMarkets`, or by assigning store/market-specific roles (e.g., `store-oslo-downtown`, `market-nor`).
 
-Scoping limits orders, projects and stores. It does not limit products, prices, inventory, customers or carts: there, only the role controls access. See [What store and market scoping covers](../Security/api-security.md#what-store-and-market-scoping-covers).
+Stores and markets apply to orders, projects and stores. For other data, the role gives access. See [What store and market scoping covers](../Security/api-security.md#what-store-and-market-scoping-covers).
 
 * * *
 
@@ -419,6 +425,8 @@ PATCH /api/orders/{orderId}/PatchOrder
 }
 ```
 
+A `null` date in an order or cart patch means "no change". To remove a date, use `forceUpdate`. See [Clear a date with forceUpdate](../Order/api-reference.md#clear-a-date-with-forceupdate).
+
 ### Patching Custom Properties
 
 Custom properties can be added, updated, or replaced:
@@ -558,8 +566,6 @@ Rate limits protect the platform and ensure fair usage across tenants. See [Rate
 | Batch operations (`AddMany`, `UpdateMany`) | 4 concurrent |
 | High-traffic read endpoints (products, inventory) | 150 concurrent |
 
-The token endpoint (`POST /api/token`) is excluded from all rate limits.
-
 **Tips to stay within limits:**
 
 *   Reuse your token (10-day validity) — don't request a new token per call
@@ -679,7 +685,9 @@ See [Data Out](../Integrations/data-out.md) and [Events](../Integrations/events.
 ```
 # 1. Get a token
 TOKEN=$(curl -s -X POST \
-  "https://<tenantId>.test.api.omnium.no/api/token?clientId=YOUR_ID&clientSecret=YOUR_SECRET")
+  -H "Content-Type: application/json" \
+  -d '{"clientId": "YOUR_CLIENT_ID", "clientSecret": "YOUR_CLIENT_SECRET"}' \
+  "https://<tenantId>.test.api.omnium.no/api/token")
 
 # 2. Search for orders
 curl -X POST \

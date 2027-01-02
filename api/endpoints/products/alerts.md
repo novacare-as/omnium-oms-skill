@@ -15,12 +15,18 @@ Common conventions and standard error responses (429, 500) are in `api/_INDEX.md
 
 Operation ID: `ProductAlertsAdd`
 
+A request without an ID is ignored when the customer already has an active alert for the same SKU and store.
+The customer is the email (not case-sensitive), or the phone when there is no email. The response is then
+200 instead of 201, the existing alert is not changed, and no notification is sent.
+An alert that has already been triggered and waits for a delayed notification does not count as active here.
+
 **Required role:** one of `ApiOwner`, `Admin`, `ProductAdmin`.
 
 **Request body:** [`OmniumProductAlertRequest`](../../schemas/OmniumProductAlertRequest.md) — The product alert object
 
 **Responses:**
 
+- 200: string — Success
 - 201: Created
 - 400: string — Bad Request
 

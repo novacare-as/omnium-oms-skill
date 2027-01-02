@@ -246,6 +246,29 @@ An export step on the order status **Returned** in the order workflow does not s
 
 A return receipt contains every line of the return, with negative quantities, and its payment has the type `Other`. `ExcludeFromVoyadoReceipts` and `VoyadoExcludedSkuIds` only apply to order receipts, so they do not remove lines from a return receipt. `ExcludeFromVoyadoBonusPoints` applies to both.
 
+### Sending a Receipt Again
+
+A receipt is not sent again by itself. For example, an order that was on the wrong customer keeps its receipt in Omnium after you [merge the customers](../../Customer/customer-management.md#customer-merge-and-deduplication). The receipt goes to the Voyado contact of the customer on the order, so correct the customer first.
+
+A shipment that was already sent has the property `IsExportedToVoyado` set to `true` and is skipped. You can therefore send all orders of a customer again: only the receipts that are missing in Voyado are sent.
+
+**Many orders** - use the [Export orders](../../Order/api-reference.md#export-orders) endpoint with the connector name `VoyadoExporter`:
+
+```
+POST /api/Orders/ExportOrders
+{
+  "connectorName": "VoyadoExporter",
+  "orderIds": ["ORDER-001", "ORDER-002"]
+}
+```
+
+The endpoint does not select a shipment, so it always sends one receipt for the whole order, with the order ID as the receipt ID. It checks only the first shipment to find out if the order was already sent. With receipts per shipment, use it only for orders with one shipment. For an order with several shipments, use the order screen, or a shipment that was already sent is sent again as part of the full order.
+
+**One order** - run the export step from the order screen:
+
+1.  In the order settings, add the `ExportOrder` step with the **Connector** `VoyadoExporter` to [Manual workflow steps](../../Order/order-config.md#manual-workflow-steps).
+2.  Open the order, and select **Run workflow** and then the export step in the action menu. For receipts per shipment, select the shipment first.
+
 * * *
 
 ### Receipt Enrichment

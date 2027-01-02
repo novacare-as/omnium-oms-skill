@@ -152,6 +152,12 @@ Omnium sends no message at all when there is no object in context. This applies 
 
 * * *
 
+## The In-Store app
+
+The Omnium In-Store app embeds a web page in a web view instead of an iframe, as a tile, an inline panel or a page in the app's menu. It supports the `{{...}}` placeholders of the Omnium UI, except custom user properties, gives the page a context object in place of a `postMessage`, and lets the page send actions back to the app. See [Web Pages in the In-Store App](in-store-web-pages.md).
+
+* * *
+
 ## Receiving the message
 
 Omnium posts the context with the browser's `postMessage` API, addressed to the origin of the iframe URL. The payload is plain JSON.
@@ -249,6 +255,7 @@ When your application needs data from Omnium, call the API from its **backend** 
 | Topic | Link |
 | --- | --- |
 | GUI extensions and extension areas | [GUI Extensions](gui-extensions.md) |
+| Web pages in the In-Store app | [Web Pages in the In-Store App](in-store-web-pages.md) |
 | API authentication and credentials | [API Security](../Security/api-security.md) |
 | Users, roles, and identity providers | [Authentication and Roles](../Security/authentication-roles.md) |
 | Getting started with the API | [Preparing for integration](../GettingStartedWithAPI/getStarted.md) |

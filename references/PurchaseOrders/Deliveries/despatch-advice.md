@@ -327,7 +327,7 @@ The intake is tolerant: a problem with a package or an item does not stop the re
 | `DespatchAdviceLineAmbiguous` | More than one order line has the item, and the line number does not decide. The item goes on the first. | Item |
 | `DespatchAdviceLineClosed` | The item's order line has nothing left to receive. The item is not taken in. | Item |
 | `DespatchAdviceLineItemIdNotFound` | The order has no line with the item's `LineItemId`. The item is matched by its other codes. | Item |
-| `DespatchAdviceLineAdded` | An item that was not ordered got an order line of its own | The new line item ID |
+| `DespatchAdviceLineAdded` | An item that was not ordered is on an order line the despatch advice added. A despatch advice that is built again keeps the warning for that line. | The line item ID of the added line |
 | `DespatchAdviceUnitOfMeasure` | Item rows have a unit of measure that is not a piece or a pair. The quantity is used as it is, in the unit of the order line. One warning per unit of measure. | The unit of measure |
 | `DespatchAdviceConsigneeStore` | The consignee's internal ID is another store than the store of the purchase order | The consignee's internal ID |
 

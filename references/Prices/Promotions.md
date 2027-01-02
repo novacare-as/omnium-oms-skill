@@ -27,7 +27,7 @@ The system supports eight promotion types:
 
 ### Product-Level Promotions (Order Line)
 
-*   **Category/Brand Promotions** (`promotionType: 1`) – Discounts on specific categories or brands. Configure using `categoryAndBrandFilter` with the `reward` object.
+*   **Category/Brand Promotions** (`promotionType: 1`) – Discounts on specific categories or brands. Configure using `categoryAndBrandFilter` with the `reward` object. For discounts that grow with the amount spent, see [Step Discounts](https://docs.omnium.no/docs/Prices/stepDiscounts).
 *   **Multi-Buy Promotions** (`promotionType: 2`) – Quantity-based promotions such as "Buy 2 get 1 free", "3 for 2", or tiered discounts when purchasing multiple items.
     *   **Conditional Pricing** – Advanced MultiBuy feature that controls when promotional prices are displayed based on cart conditions
     *   **Tiered Pricing** – Progressive pricing based on quantity thresholds

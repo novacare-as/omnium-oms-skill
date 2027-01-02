@@ -222,10 +222,36 @@ These fields track the fulfillment progress of each line:
 | --- | --- | --- |
 | DeliveryId | string | ID of the delivery this line belongs to |
 | EstimatedTimeOfArrival | DateTime? | Expected arrival date for this line |
+| DeliveredDate | DateTime? | When goods were first received on this line. Read-only. See [Delivered date](purchase-order-api.md#delivered-date). |
 | WarehouseCode | string | Receiving warehouse (if different from the PO's store) |
 | Location | string | Specific inventory location within the warehouse |
 | UpdateStock | bool | Whether goods reception should update inventory |
 | UpdateCostPrice | bool | Whether to update the product's cost price on receipt |
+
+#### Delivered date
+
+Omnium sets `DeliveredDate` at the first goods reception on the line. A reception line with quantity 0 also sets it. Later receptions on the same line do not change it, so a line with a date can still have a remaining quantity. A user can change the date in the Omnium UI. Compare `DeliveredQuantity` with `Quantity` to see if the line is fully delivered.
+
+The field is returned wherever the API returns purchase order lines, including [the lines of a delivery](Deliveries/delivery-api.md#get-the-purchase-order-lines-of-a-delivery):
+
+```json
+{
+  "lineItemId": "line-001",
+  "code": "WIDGET-001",
+  "quantity": 100,
+  "deliveredQuantity": 60,
+  "estimatedTimeOfArrival": "2026-03-20T00:00:00Z",
+  "deliveredDate": "2026-03-21T09:14:00Z"
+}
+```
+
+You cannot set the date through the API:
+
+*   `PUT`, `UpdateMany` and `UpdateAndRunWorkflow` ignore a `DeliveredDate` in the request and keep the date of the stored line with the same `LineItemId`. Send the `LineItemId` of each existing line, because a line without a matching ID is saved without a date.
+*   `PATCH` has no `DeliveredDate` field. Existing lines keep their date when `KeepExistingOrderLines` is `true`, which is the default.
+*   Setting `DeliveredQuantity` in an update does not set the date. Use [goods reception](purchase-order-api.md#goods-reception).
+
+`PATCH` with `KeepExistingOrderLines` set to `false` removes `DeliveredDate` from every line you send, even with the same `LineItemId`.
 
 ### Packaging and units
 
@@ -930,7 +956,7 @@ Deliveries represent the physical receipt of goods from a supplier. A purchase o
 
 Goods reception is the process of recording which items have arrived at the warehouse. When goods are received:
 
-1.  **Line item quantities** are updated (`DeliveredQuantity` incremented)
+1.  **Line item quantities** are updated (`DeliveredQuantity` incremented), and `DeliveredDate` is set on the first reception
 2.  **Inventory levels** are increased at the receiving warehouse
 3.  **Cost prices** can be updated on products (if `UpdateCostPrice` is set)
 4.  **Customer order reservations** are fulfilled (orders waiting for this stock are updated)

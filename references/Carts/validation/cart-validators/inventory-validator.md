@@ -50,7 +50,7 @@ The Inventory Validator supports optional configuration properties in the connec
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `OrderTypes` | string | Comma-separated list of order types to validate. If empty, all order types are validated. |
+| `OrderTypes` | string | Comma-separated list of order types to validate. If empty, all order types are validated. See [Limit stock validation to order types](inventory-validator.md#limit-stock-validation-to-order-types). |
 | `UseOmniStock` | string | Set to `true` to validate delivered lines on an OmniStock store against OmniStock. See [Validate against OmniStock](inventory-validator.md#validate-against-omnistock). Any value other than `true` (in any letter case), or no value, leaves OmniStock out. |
 
 ### Tenant settings
@@ -82,6 +82,29 @@ Individual products can override behavior by setting these properties:
   "disableStandardErrorPolicy": false
 }
 ```
+
+## Limit stock validation to order types
+
+Set the `OrderTypes` property to check stock only for the order types you list. A cart with any other order type passes this validator without a stock check.
+
+Write each name as it is spelled in the tenant's order types, and separate the names with commas:
+
+```json
+{
+  "name": "inventoryValidator",
+  "implementations": ["IValidator"],
+  "properties": [
+    { "key": "OrderTypes", "value": "Online, Click and Collect, B2B" }
+  ],
+  "disableStandardErrorPolicy": false
+}
+```
+
+*   Names can contain spaces. Spaces before and after each name are ignored.
+*   Matching is case-insensitive.
+*   Empty entries, such as a trailing comma, are ignored.
+
+You can also limit the validator with `enabledForOrderTypes` and `disabledForOrderTypes`, which work for all cart validators and can be set in the connector editor. See [Restricting a validator to order types](../cart-validators.md#restricting-a-validator-to-order-types). If you use both, stock is checked only for order types that both settings allow.
 
 ## Validate against OmniStock
 

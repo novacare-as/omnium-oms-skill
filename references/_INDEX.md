@@ -7,15 +7,15 @@ Search this file for a keyword or jump to a topic, then read only the pages you 
 ## Topics
 
 - [Carts](#carts) (21 pages)
-- [Configuration](#configuration) (97 pages)
+- [Configuration](#configuration) (101 pages)
 - [Connectors & Plugins](#connectors--plugins) (86 pages)
 - [Customers](#customers) (14 pages)
-- [Getting Started, API Conventions & Security](#getting-started-api-conventions--security) (21 pages)
+- [Getting Started, API Conventions & Security](#getting-started-api-conventions--security) (22 pages)
 - [Integrations](#integrations) (12 pages)
 - [Inventory](#inventory) (17 pages)
-- [Orders](#orders) (224 pages)
-- [Prices](#prices) (25 pages)
-- [Products](#products) (60 pages)
+- [Orders](#orders) (225 pages)
+- [Prices](#prices) (26 pages)
+- [Products](#products) (62 pages)
 - [Projects](#projects) (13 pages)
 - [Purchase Orders](#purchase-orders) (25 pages)
 - [Release notes](#release-notes) (8 pages)
@@ -71,10 +71,14 @@ Platform settings, scheduled tasks, GUI extensions, reports, and other configura
 - [Formatting Settings](configuration/formatting-settings.md) — Configure the default time zone, time zones per store, market and market group, culture and phone number prefix.
 - [Generic Concepts](configuration/generic.md) — This page provides an overview of generic concepts in Omnium, such as External IDs,properties and more.
 - [GUI Extensions](configuration/gui-extensions.md) — Extend the Omnium UI with custom iframes, webhook actions, and context-aware panels — without modifying the core platform.
+- [In-Store Assistant (Beta)](configuration/in-store-ai-assistant.md) — The In-Store API endpoints behind the Omnium assistant in the In-Store app, the access check, the store context line and the settings flag that shows the tile.
+- [Invoice a Third Party in the In-Store App](configuration/in-store-invoice-recipient.md) — Set up an invoice payment type so a cashier can invoice a part of a sale to another business customer, and read the recipient from the order.
+- [Web Pages in the In-Store App](configuration/in-store-web-pages.md) — Embed your own web page in the Omnium In-Store app as a tile, an inline panel or a menu page, read the sale, product, order or customer it is shown for, and send actions and events back.
 - [Conditional Text in Notifications](configuration/notification-conditional-text.md) — Show or hide parts of an order email or SMS template based on an order property or on the order lines in the shipment.
 - [Notification Templates](configuration/notification-templates.md) — How to write email and SMS templates for notifications - template kinds, merge tags, repeaters, conditional blocks, JSON for structured data, and the preview.
 - [Notification Templates for Orders with Several Shipments](configuration/notification-templates-several-shipments.md) — How tags, repeaters and conditional blocks behave in an email template when the order has more than one shipment, with examples.
 - [Number Options](configuration/numberoptions.md) — Configuration of number options for assigning IDs to entities.
+- [Order Gadget Filters](configuration/order-gadget-filters.md) — Filter the order gadgets on the dashboard by order type, shipping method, period and order tags.
 - [Property Options](configuration/property-options.md) — Centrally managed dropdown value lists that can be reused across custom property dropdowns on products, projects, customers, stores, orders, and carts.
 - [Rounding Settings](configuration/rounding-settings.md) — Configure price rounding policies with range-based rules and multiple rounding methods.
 - [Scheduled Tasks](configuration/scheduled-tasks.md) — Configure and manage background jobs in Omnium
@@ -371,7 +375,7 @@ Authentication, API conventions, search, pagination, scroll, error handling, sec
 
 ### access
 
-- [Access Rights](access.md) — Easily export and import data in JSON or Excel format for smooth integration with business systems and streamlined data management.
+- [Access Rights](access.md) — Invite users to Omnium and set their roles, stores and markets.
 
 ### docs
 
@@ -401,10 +405,11 @@ Authentication, API conventions, search, pagination, scroll, error handling, sec
 
 ### Security
 
-- [Security Overview](Security.md) — How Omnium protects your data — authentication, authorization, tenant isolation, and security best practices.
-- [API Security Best Practices](Security/api-security.md) — How to securely manage API credentials, design permissions, handle errors, and prepare for production.
+- [Security Overview](Security.md) — How sign-in, access and tenant isolation work in Omnium.
+- [API Security](Security/api-security.md) — How API users, roles, store and market access, tokens and webhook authentication work in Omnium.
 - [Authentication - UI](Security/authentication-roles.md) — Overview of authentication and authorization options in the Omnium UI and how roles are managed across identity providers.
 - [SCIM 2.0 (beta)](Security/scim.md) — Automatic User Management with SCIM 2.0 (beta). Automatically synchronize users and roles to Omnium from any identity provider.
+- [Secure Your Omnium Environment](Security/secure-your-environment.md) — What an administrator can check and set up in Omnium to control who has access.
 
 ### support
 
@@ -482,6 +487,7 @@ Order management in Omnium — lifecycle, workflows, returns, click & collect, a
 - [Order Logging](Order/order-logging.md) — Understanding the logging and audit trail features on orders in Omnium, including event log, order status log, workflow execution results, comments, and errors.
 - [Pick Lists](Order/order-pick-lists.md) — How pick lists group order shipments for warehouse and in-store picking in Omnium, including statuses, deviation handling, and the Pick List API.
 - [Sample Order Types](Order/order-type-samples.md) — Sample order type configurations for click and collect, an online order with home delivery or pickup in store from a warehouse or a store, and endless aisle sales.
+- [Fetch POS Transactions](Order/pos-transactions.md) — Fetch finished POS transactions, such as sales, returns and cash movements, with POST /api/PosTransactions/Search.
 - [Shipment Lock](Order/shipment-lock.md) — Lock a shipment against changes in the Omnium UI from your integration or a workflow step, and unlock it again.
 - [Workflow Steps](Order/workflow-steps.md) — Complete reference for all workflow steps (OrderActions) in Omnium OMS - the building blocks of order processing workflows.
 
@@ -664,7 +670,7 @@ Order management in Omnium — lifecycle, workflows, returns, click & collect, a
 - [Enrich Order with Customer Properties](Order/workflow-steps/enrichment/enrich-order-with-customer-properties.md) — Copy custom properties from the customer record to the order.
 - [Enrich Shipment Label](Order/workflow-steps/enrichment/enrich-shipment-label.md) — Set shipping label on shipments from the shipping option configuration.
 - [Generate External ID](Order/workflow-steps/enrichment/generate-external-id.md) — Generate a unique external ID for the order using configured number service.
-- [Generate Secret Key](Order/workflow-steps/enrichment/generate-secret-key.md) — Generate a cryptographically secure random secret key for secure order lookups without authentication.
+- [Generate Secret Key](Order/workflow-steps/enrichment/generate-secret-key.md) — Generate a random secret key that identifies an order, for example in an order tracking link.
 - [Set Canceled Date](Order/workflow-steps/enrichment/set-canceled-date.md) — Set the cancellation timestamp on orders and line items.
 - [Set Completed Date](Order/workflow-steps/enrichment/set-completed-date.md) — Set the completion timestamp on orders and shipments.
 - [Set Current User as Sales Person](Order/workflow-steps/enrichment/set-current-user-as-sales-person.md) — Assign the current user as the sales person for the order.
@@ -823,6 +829,7 @@ How prices work in Omnium — price levels, promotions, price lists, prioritizat
 - [Price Filters](Prices/Promotions/priceFilterApiReference.md) — API reference for configuring price filters on promotions to control which products are eligible based on their price type.
 - [Price List Promotions](Prices/Promotions/priceListPromotionApiReference.md) — How price list promotions combine the price management capabilities of price lists with the targeting, scheduling, and combination features of promotions.
 - [Product Search](Prices/Promotions/productSearchApiReference.md) — API reference for creating and managing Product Search promotions in Omnium OMS. Target products dynamically using flexible search criteria like tags, price ranges, stock status, and more.
+- [Step Discounts](Prices/Promotions/stepDiscounts.md) — How percentage steps and amount steps work in category and brand promotions, and which price Omnium compares with the step limits when other discounts apply.
 - [Tiered Pricing](Prices/Promotions/tieredPricingApiReference.md) — API reference for creating and managing Tiered Pricing promotions in Omnium OMS.
 
 ## Products
@@ -841,6 +848,7 @@ Product catalog, categories, assets, assortment
 - [Product Categories](Product/product-categories.md) — Complete guide to product categories in Omnium - hierarchical organization, multi-language support, automatic creation, and API usage.
 - [Product Components](Product/product-components.md) — Create packages, bundles, and kits by combining multiple products as components in Omnium.
 - [Product Identifiers](Product/product-identifiers.md) — Deep dive into the product identification system in Omnium - understanding Id, ProductId, SkuId, ParentId, and VariantParentId
+- [Product Lists](Product/product-lists.md) — Named, saved sets of products with a quantity each, filled from searches, orders, purchase orders, deliveries, files or the API.
 - [Recommendations](Product/recommendations.md) — Product recommendations in Omnium — related products, cart-based suggestions, and top sellers, with personalization and filtering.
 - [Sales Restrictions](Product/sales-restrictions.md) — Product fields for controlling embargo dates, fixed-price legislation, and discount blocking in sales channels
 
@@ -916,6 +924,10 @@ Product catalog, categories, assets, assortment
 - [Identifiers in API Import](Product/product-identifiers/api-import.md) — How to correctly set product identifiers when creating and updating products via the Omnium API
 - [Identifiers in Excel Import](Product/product-identifiers/excel-import.md) — How to correctly set product identifiers when importing products and variants via Excel
 - [ID Property Reference](Product/product-identifiers/id-reference.md) — Complete property reference for product identifier fields - Id, ProductId, SkuId, ParentId, and VariantParentId
+
+### Product/product-lists
+
+- [Product Lists API](Product/product-lists/api-reference.md) — Create product lists, add, change and remove their items, and read them through the public API.
 
 ### Product/recommendations
 

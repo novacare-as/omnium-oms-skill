@@ -18,7 +18,7 @@ This is the same simulation the [allocation simulator](allocation-simulator.md) 
 | --- | --- | --- |
 | POST | `/api/Allocation/Simulate` | Work out where an order or basket should ship from |
 
-The endpoint requires the `Admin` or `ApiUser` role.
+Call the endpoint with the token of an API user.
 
 ## Simulate allocation
 

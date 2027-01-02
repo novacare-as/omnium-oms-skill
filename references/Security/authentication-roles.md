@@ -6,21 +6,19 @@ Source: https://docs.omnium.no/docs/Security/authentication-roles
 
 ## Overview
 
-Omnium supports multiple authentication providers, allowing you to integrate with your preferred identity platform while maintaining consistent role-based access control.
-
-Supported identity providers:
+Omnium supports these identity providers:
 
 *   **Azure AD B2C** _(default)_
 *   **Entra ID**
 *   **Auth0**
 
-In all setups, users and roles can also be managed directly via the Omnium API, giving you full control over your access model.
+Roles are managed in Omnium for all of them. You can also manage users and roles with [SCIM](scim.md) or the API.
 
 * * *
 
 ## Azure AD B2C (Default)
 
-Azure AD B2C is the default authentication provider and login for Omnium. It handles user authentication and password management. There are no custom role mappings or tenant-level configurations available for this option.
+Azure AD B2C is the default authentication provider and login for Omnium. It handles user authentication and password management. There are no custom role mappings for this option.
 
 * * *
 
@@ -43,7 +41,7 @@ To set up SSO with Entra ID, the following information is required from your org
 *   Creating the App Registration in Entra ID
 *   Generating the Client Secret
 *   Configuring the Redirect URI in the App Registration
-*   Providing the above values to Omnium (unless using the new self service in tenant settings -> advanced)
+*   Providing the above values to Omnium, or entering them on the [SSO page](authentication-roles.md#sso-page)
 
 ### App Registration Configuration
 
@@ -79,17 +77,15 @@ If you have separate environments, add the corresponding URIs for each. Omnium r
 
 Each environment should have its own App Registration, or you can add all redirect URIs to a single registration if you prefer a shared setup.
 
-Using the Omnium-managed subdomains above is the simplest option and is recommended for dev and test environments. The trade-off is that Omnium-managed subdomains route through Azure Front Door, so any Front Door disruption requires Omnium to update more DNS records to restore access. Production can use a custom domain instead — create a ticket with [Omnium Support](https://help.omnium.no/hc/en-us/requests/new) and include your identity provider details to set this up.
+Production can use a custom domain instead. Create a ticket with [Omnium Support](https://help.omnium.no/hc/en-us/requests/new) to set this up.
 
 #### Client Secret
 
 When generating the client secret, note that **secrets have an expiration date** (maximum 24 months in Entra ID). Make sure to track the expiration and renew the secret before it expires. When a secret expires, users will no longer be able to sign in until a new secret is generated and provided to Omnium.
 
-#### New SSO Admin page & Mirgration
+#### SSO Page
 
-We have a new SSO administration page where you can set up SSO config and update the secret when needed. The feature is gradually being rolled out and so the self service is currently available in the dev and test environments; in production it is still set up by Omnium. The page is located under Configuration -> Advanced -> SSO for users with web admin role.
-
-Migration: Contact Omnium if you already have SSO and want to migrate to the new solution.
+In the dev and test environments, administrators can set up SSO and update the secret under **Configuration → Advanced → SSO**. In production, Omnium sets it up. If you already have SSO and want to use this page, contact [Omnium Support](https://help.omnium.no/hc/en-us/requests/new).
 
 #### Branding & Properties (optional)
 
@@ -169,48 +165,31 @@ See [Automatic User Management with SCIM 2.0](scim.md) for setup instructions.
 
 ## User and Role Management via API
 
-All users, roles, and permissions can also be managed via the Omnium API. This allows full programmatic control and can be used to integrate with external IAM or HR systems for automated user and role management.
+You can also manage users and roles with the Omnium API, for example from an IAM or HR system.
 
 **API documentation:** [https://apitest.omnium.no/documentation/index.html#/Users](../../api/endpoints/users.md)
 
-You can:
-
-*   Create, update, or deactivate users
-*   Assign or remove roles
-*   Manage linked roles and permissions
-*   Integrate with external IAM or HR systems for automated provisioning
-
-**Tip:** On each user object, roles are represented as a flat list of strings under the `Roles` property. Market and store roles follow naming conventions:
+On each user object, roles are represented as a flat list of strings under the `Roles` property. Market and store roles follow naming conventions:
 
 *   **Market roles:** prefixed with `market-`
 *   **Store roles:** prefixed with `store-`
 
-## Security Model
+Without SCIM, users must be invited or created in Omnium before they can sign in.
 
-Authentication and authorization are handled separately in Omnium.
-
-*   User authentication is performed by your identity provider (for example, Entra ID or Auth0) using OpenID Connect.
-*   Omnium manages authorization internally and evaluates what each role can access.
-*   Roles define access to specific functionality, stores, markets, and other entities in the Omnium domain model.
-*   User and role provisioning can be automated using [SCIM 2.0](scim.md).
-*   Without SCIM, users must be invited or created in Omnium before they can sign in. Role assignment is managed entirely inside Omnium.
-
-For details about role configuration and granular access rights, see [Roles, access rights, and users](https://help.omnium.no/hc/en-us/articles/22603831968017-Roles-access-rights-and-users).
+For details about roles, see [Roles, access rights, and users](https://help.omnium.no/hc/en-us/articles/22603831968017-Roles-access-rights-and-users).
 
 * * *
 
 ## Forced Sign-In Frequency
 
-Omnium supports forced sign-in frequency to control how often users must re-authenticate when accessing specific areas of the application. This feature enforces periodic credential verification, even when users have an active SSO session with their identity provider.
-
-This feature works with all supported authentication providers (Azure AD B2C, Entra ID, and Auth0).
+Omnium can ask users to sign in again before they open specific pages, also when they have an active SSO session. This works with all supported identity providers.
 
 ### How It Works
 
 *   Omnium tracks the time since each user's last authentication
 *   When accessing areas configured with "Enforce sign-in frequency", users who exceed the configured timeout are required to sign in again
-*   The identity provider is instructed to prompt for credentials, bypassing any existing SSO session
-*   After successful authentication, the user is returned to their original location and the timeout resets
+*   The user signs in with the identity provider, and its rules apply, including MFA
+*   After the sign-in, the user returns to the same page and the timeout resets
 
 ### Configuration
 
@@ -218,26 +197,22 @@ Forced sign-in frequency is configured at two levels:
 
 **1\. Global Settings**
 
-Navigate to **Administration → Settings → Users & access → Security & authentication**:
+Navigate to **Configuration → Settings → Users & access → Security & authentication**:
 
 | Setting | Default | Description |
 | --- | --- | --- |
-| Enable forced sign-in frequency | Off | Activates the feature |
-| Timeout | 30 minutes | Time since last authentication before re-authentication is required (1-120 minutes) |
+| Ask users to sign in again | Off | Activates the feature |
+| Time since last sign-in (minutes) | 30 | Time since last authentication before re-authentication is required (1-60 minutes) |
 
 **2\. Per-Component Settings**
 
 Once enabled globally, control which components require sign-in frequency. By default, no components require this:
 
-*   Navigate to **Administration → Authorization**
+*   Navigate to **Configuration → Authorization → Access Rights**
 *   Select a component
 *   In the **Settings** tab, toggle **Enforce sign-in frequency**
 
-### What Happens During Re-Authentication
-
-*   Omnium requests a fresh login from the identity provider
-*   Your organization's authentication policies (including MFA requirements) apply during re-authentication
-*   This provides an additional layer of session control on top of any Conditional Access or session lifetime policies configured in your identity provider
+For recommended pages, see [Ask for a New Sign-In on Sensitive Pages](secure-your-environment.md#ask-for-a-new-sign-in-on-sensitive-pages).
 
 * * *
 
@@ -250,14 +225,37 @@ When your organization signs in to Omnium through SSO (Entra ID or Auth0), you c
 *   The requirement applies to sign-in in the Omnium UI and in the In-Store App
 *   A user who signs in with an Omnium password is refused, and gets a link to your organization's SSO sign-in page
 *   A user with an open invite accepts it by signing in through SSO
-*   Omnium staff can still sign in with an Omnium password
+*   The requirement applies to your users, not to Omnium staff
 
 ### Configuration
 
-Navigate to **Administration → Settings → Users & access → Security & authentication**:
+Navigate to **Configuration → Settings → Users & access → Security & authentication**:
 
 | Setting | Default | Description |
 | --- | --- | --- |
 | Require single sign-on | Off | Users can sign in only through single sign-on, not with an Omnium password |
 
 Set up SSO for the environment before you turn on this setting. See [Entra ID](authentication-roles.md#entra-id) or [Auth0](authentication-roles.md#auth0).
+
+* * *
+
+## Require Multi-Factor Authentication
+
+You can require that users who sign in with an Omnium password (Azure AD B2C) also use an authenticator app. Single sign-on is not affected, because your identity provider sets the rules there.
+
+### How It Works
+
+*   The requirement applies to sign-in in the Omnium UI and in the In-Store App
+*   It applies to each user from the next sign-in
+*   A login that cannot use an authenticator app can be exempt. Turn on **Exempt from multifactor authentication** on the user, under **Configuration → Authorization → Users**
+*   The setting is not shown when **Require single sign-on** is on, because users then cannot sign in with an Omnium password
+
+### Configuration
+
+Navigate to **Configuration → Settings → Users & access → Security & authentication**:
+
+| Setting | Default | Description |
+| --- | --- | --- |
+| Require multifactor authentication | Off | Users who sign in with an Omnium password must also use an authenticator app |
+
+Several persons who share one login also share one authenticator setup. Before you turn on the setting, exempt each shared login, or keep its authenticator code in a shared password manager.

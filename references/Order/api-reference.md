@@ -297,7 +297,7 @@ Retrieve an order that was created from a specific cart.
 
 ### Get order by secret key
 
-Retrieve an order using a secure, randomly generated secret key. Useful for guest order tracking without requiring authentication.
+Get an order by its secret key, for example for guest order tracking. The endpoint requires an API token with order read access.
 
 **Endpoint:** `GET /api/Orders/secret/{secretKey}`
 
@@ -703,6 +703,33 @@ Perform a partial update to an order. Only the properties included in the reques
 }
 ```
 
+#### Clear a date with forceUpdate
+
+A `null` date in a patch means "no change", so sending `null` alone does not remove a date. To clear a date, add the property name to `forceUpdate` and send the property as `null`.
+
+**Example request - remove the requested delivery date:**
+
+```json
+{
+  "requestedDeliveryDate": null,
+  "forceUpdate": ["RequestedDeliveryDate"]
+}
+```
+
+You can clear these dates:
+
+| Property | Where | Description |
+| --- | --- | --- |
+| `followUpDate` | Order (top level) | Order follow-up date |
+| `customerPickupDeadline` | Order (top level) | Customer deadline for picking up the order |
+| `storePickDate` | Order (top level) | Employee deadline for picking the order |
+| `requestedDeliveryDate` | Order (top level) | Delivery date requested by the customer |
+| `authorizationExpires` | `orderForm.payments[]` and `returnOrderForms[].payments[]` | When the payment authorization expires |
+
+`forceUpdate` has no effect on other properties. Dates with the same name on shipments and order lines are not affected. The names are not case-sensitive.
+
+A date that is named in `forceUpdate` but left out of the request body is also cleared. For `authorizationExpires`, this applies to each payment in the patch. Only add the names of the dates you want to clear.
+
 * * *
 
 ### Patch order lines
@@ -980,6 +1007,8 @@ Add a comment to an order, optionally sending it as an SMS and/or email notifica
 
 **Response:** `200 OK`
 
+To attach files, send `attachments` with a URL for each file, or upload the files with `POST /api/Orders/AddCommentWithFiles`. See [Order comments](order-logging/order-comments.md#api-attach-files-to-a-comment) for all properties and examples.
+
 * * *
 
 ## Documents
@@ -1004,11 +1033,29 @@ Generate a PDF document for an order using a configured template.
 
 ### Export orders
 
-Export orders to a file based on search criteria.
+Export orders to an order export connector, for example to send an order to an ERP or a receipt to Voyado again. Each order is exported one at a time, and the result has one entry per order.
 
 **Endpoint:** `POST /api/Orders/ExportOrders`
 
-**Request body:** Export request containing search filters and export format configuration.
+**Authorization:** Order Admin
+
+**Request body:**
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `connectorId` | string | One of the two | The `ConnectorId` of the connector. Used when both fields are set |
+| `connectorName` | string | One of the two | The connector name, for example `VoyadoExporter`. The connector is chosen by the market of each order |
+| `orderIds` | string\[\] | Yes | The orders to export |
+
+```
+POST /api/Orders/ExportOrders
+{
+  "connectorName": "VoyadoExporter",
+  "orderIds": ["ORDER-001", "ORDER-002"]
+}
+```
+
+**Response:** `200 OK` with a list of export results, one for each order. An order that is not found or fails to export gets a log item with `isSuccess` set to `false` and the reason in `errorReason`.
 
 * * *
 
@@ -1432,7 +1479,7 @@ Used with the [Patch Order](api-reference.md#patch-order) endpoint for partial u
 | --- | --- | --- | --- |
 | KeepExistingCustomProperties | bool? | true | If true, existing custom properties not in the patch are preserved |
 | KeepExistingListItems | bool? | true | If true, existing list items (e.g., ExternalIds) are preserved |
-| ForceUpdate | List<string> | \- | Property names to force-update even when the patch value is null |
+| ForceUpdate | List<string> | \- | Names of the dates to clear when the patch value is null. See [Clear a date with forceUpdate](api-reference.md#clear-a-date-with-forceupdate) for the supported properties |
 | PropertiesRemovalConditions | List<OmniumPropertyItem> | \- | Properties matching these conditions will be removed |
 
 When `keepExistingCustomProperties` is true (default), any properties you include in the patch are merged with existing properties. Set it to false to replace the entire properties list.

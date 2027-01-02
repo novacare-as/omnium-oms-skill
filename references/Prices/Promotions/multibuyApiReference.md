@@ -1123,7 +1123,50 @@ Price filter properties are set at the promotion level (not inside `promotionDat
 
 For full documentation on price filters, see the [Price Filters API Reference](priceFilterApiReference.md).
 
-### 9\. Translations
+### 9\. Rounding
+
+A MultiBuy promotion with a percentage or amount discount can use a [rounding policy](../../configuration/rounding-settings.md). By default, the policy rounds the total that the customer pays for the group of items in the deal, and the discount is then shared between the items. This can leave decimals in the price of each item.
+
+Turn on **Round per order line** on the promotion to round the price of each item instead.
+
+**Example**: 20% off three items, with a policy that rounds to the nearest whole number.
+
+| Item price | Round per order line off | Round per order line on |
+| --- | --- | --- |
+| 1299 | 1039.37 | 1039 |
+| 1299 | 1039.37 | 1039 |
+| 499 | 399.26 | 399 |
+| **Total** | **2478** | **2477** |
+
+#### Turn on rounding per order line
+
+1.  Turn on **Split order lines in multibuy promotions** (`SplitMultibuyPromotionOrderLines`) in the [order line settings](../../Order/order-config.md#order-line-settings).
+2.  Open the promotion in the Omnium UI and select a **Rounding policy** in the reward section.
+3.  Turn on **Round per order line**, and save the promotion.
+
+The switch is off by default. It is set in the Omnium UI and is not part of the promotion API models.
+
+The switch is only shown when all of these are true:
+
+*   The discount is a percentage or an amount. A fixed price is never rounded.
+*   A rounding policy is selected on the promotion.
+*   The promotion is a standard MultiBuy. Mix and Match and [tiered pricing](tieredPricingApiReference.md) already round each discounted item, and [conditional pricing](conditionalPricingApiReference.md) sets its prices directly.
+
+If **Split order lines in multibuy promotions** is off, you cannot turn on the switch. If you turn the setting off later, promotions that already have the switch on round the total of the group instead.
+
+#### Items in the same deal can get different prices
+
+A policy that rounds up could make the items cost more in total than the deal promises. To prevent this, Omnium rounds some of the items down instead. The group never costs more than the higher of these two amounts: the deal price before rounding, and the deal price with the total rounded.
+
+**Example**: "3 for 2" on three items at 349, with a `RoundToNicePrice` policy (`Step` = 10, `Offset` = 1). The deal price is 698 before rounding, which is 232.67 per item.
+
+| Rounding | Item prices | Total |
+| --- | --- | --- |
+| Total of the group (switch off) | 233 / 233 / 233 | 699 |
+| Every item rounded up (not used) | 239 / 239 / 239 | 717 |
+| **Round per order line** (switch on) | 239 / 229 / 229 | 697 |
+
+### 10\. Translations
 
 Provide localized titles and descriptions for different markets.
 
@@ -1342,6 +1385,7 @@ Exclude specific brands from a category-wide promotion:
 2.  For percentage discounts, verify `usePercentage = true` and `percentage` is set correctly
 3.  Check if `isDiscountMostExpensive` is affecting which items are discounted
 4.  Verify `discountUsageLimit` isn't preventing additional discount applications
+5.  If item prices have unexpected decimals or differ within the same deal, check the [rounding](multibuyApiReference.md#9-rounding) of the promotion
 
 ### Mix and Match Not Working
 

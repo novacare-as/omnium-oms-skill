@@ -670,6 +670,19 @@ POST /api/returns/CreateReplacementOrder
 | comment | string | Comment added to replacement order |
 | amountToCredit | decimal | Partial credit amount on original order |
 
+### How Many Units Can Be Replaced
+
+Each delivered unit of an order line can be replaced once.
+
+*   The `quantity` of each entry must be more than 0.
+*   The quantities for a line, added up over all entries with its `lineItemId`, can be at most the line's `deliveredQuantity` less its `replacedQuantity`.
+*   A line that is not delivered cannot be replaced.
+*   A returned unit can still be replaced. A unit that is both returned and replaced counts once.
+
+A request that asks for more returns `400 Bad Request`, with the line and the quantity that can still be replaced.
+
+For example, a line with 3 delivered units can be replaced 1 unit at a time in 3 requests. A fourth request for the line returns 400.
+
 ### Replace with Different Product
 
 To ship a different product:

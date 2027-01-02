@@ -176,6 +176,7 @@ Every schema with its description. Search this file for a name or keyword, then 
 - [OmniumCustomerGroupOmniumSearchResult](OmniumCustomerGroupOmniumSearchResult.md) — Generic class for receiving search results with facets
 - [OmniumCustomerGroupReference](OmniumCustomerGroupReference.md) — Customer group reference
 - [OmniumCustomerGroupSearchRequest](OmniumCustomerGroupSearchRequest.md) — Customer group search request
+- [OmniumCustomerReferenceField](OmniumCustomerReferenceField.md) — A field of the customer reference dialog in the in-store app.
 - [OmniumCustomerRelation](OmniumCustomerRelation.md) — Customer reference for defining customers relations
 - [OmniumCustomerRelationType](OmniumCustomerRelationType.md) — A type of relation between two customers.
 - [OmniumCustomerSearchRequest](OmniumCustomerSearchRequest.md) — Customer search request
@@ -450,6 +451,7 @@ Every schema with its description. Search this file for a name or keyword, then 
 - [OmniumPriceListItemPatchUpdateResult](OmniumPriceListItemPatchUpdateResult.md) — The result of a patch update of price list items.
 - [OmniumPriceListItemProduct](OmniumPriceListItemProduct.md) — Product data on a price list item, copied from the product.
 - [OmniumPriceListItemSearchRequest](OmniumPriceListItemSearchRequest.md) — Price list item search request.
+- [OmniumPriceListMarginPlacement](OmniumPriceListMarginPlacement.md) — Where the price list Full view in Omnium shows the margins of a list with store cost prices
 - [OmniumPriceListOmniumSearchResult](OmniumPriceListOmniumSearchResult.md) — Generic class for receiving search results with facets
 - [OmniumPriceListSearchRequest](OmniumPriceListSearchRequest.md) — Price list search request
 - [OmniumPriceListSettings](OmniumPriceListSettings.md) — Settings for price lists.
@@ -705,6 +707,7 @@ Every schema with its description. Search this file for a name or keyword, then 
 - [OmniumSpecialOpeningHours](OmniumSpecialOpeningHours.md) — Class for storing special opening hours
 - [OmniumSpecialOpeningHoursPatch](OmniumSpecialOpeningHoursPatch.md) — Class for storing special opening hours
 - [OmniumSplitPurchaseOrderLine](OmniumSplitPurchaseOrderLine.md) — Request to split a purchase order line into two lines
+- [OmniumStandardCostMode](OmniumStandardCostMode.md) — What the standard cost on a price list item is
 - [OmniumStatsAggregate](OmniumStatsAggregate.md) — Aggregated statistics
 - [OmniumStatsAggregateOmniumBucket](OmniumStatsAggregateOmniumBucket.md) — Bucket
 - [OmniumStore](OmniumStore.md) — Physical store, Web shop, Warehouse, or other department of the company
@@ -776,7 +779,9 @@ Every schema with its description. Search this file for a name or keyword, then 
 - [OmniumWorkflowStepRequest](OmniumWorkflowStepRequest.md) — Workflow step response
 - [OmniumZipCodeRange](OmniumZipCodeRange.md) — Class representing an interval of zip codes
 - [OmniumZReport](OmniumZReport.md) — Represents a Z-Report, a financial summary report generated when closing a cash register or POS terminal. Contains sales, returns, payment methods, and cash management information for a specific register period.
+- [OmniumZReportCorrection](OmniumZReportCorrection.md) — The corrections of one type during a register period: their number and amount.
 - [OmniumZReportFilter](OmniumZReportFilter.md)
+- [OmniumZReportOperatorPayments](OmniumZReportOperatorPayments.md) — The sales payments one operator took during a register period, per payment method.
 - [OmniumZReportPayment](OmniumZReportPayment.md) — Represents a payment method used for sales transactions.
 - [OmniumZReportStoreTotal](OmniumZReportStoreTotal.md) — The Z-reports of one store's registers in a period, and the store total they add up to. The store total is a summary for the store, not a Z-report: a Z-report belongs to one register, with its own number, operator and accumulated grand total, so those are only on the register Z-reports in Omnium.Public.Orders.Models.ZreportModels.OmniumZReportStoreTotal.ZReports.
 - [OmniumZReportTotal](OmniumZReportTotal.md) — Represents a total with amount and count (used for sales, returns, grand totals).

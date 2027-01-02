@@ -6,18 +6,14 @@ Source: https://docs.omnium.no/docs/Security/scim
 
 ## Overview
 
-System for Cross-domain Identity Management (SCIM) is standard that can be used to automatically sync users from your company's central identity system (like Microsoft Entra ID, Okta, or OneLogin) into Omnium. Instead of manually creating and managing each user account, the system does it for you.
+SCIM (System for Cross-domain Identity Management) is a standard to synchronize users and groups from your identity provider, such as Microsoft Entra ID, Okta or OneLogin, to Omnium:
 
-Once set up, user management becomes automatic:
+*   New users are created in Omnium
+*   Name, email and phone are updated when they change
+*   Users are deleted in Omnium when your identity provider sends a delete request
+*   Groups are synchronized to roles
 
-*   New employees are automatically added to Omnium when created in your identity system
-*   User information (name, email, phone) updates automatically when changed
-*   Departing employees lose access immediately when removed from your system
-*   Groups and permissions sync automatically, so access control stays centralized
-
-This is especially useful when managing many users or if you want to avoid having to update users in many systems.
-
-NOTE: The SCIM functionality has not been thoroughly tested yet and changes/fixes may come at a later time.
+SCIM in Omnium is in beta.
 
 ## How It Works With Omnium
 
@@ -44,11 +40,8 @@ When SCIM tries to create users we first check if we can match on email or exter
 
 *   SCIM can only delete users that it has provisioned (created or matched)
 *   Users that SCIM has never interacted with cannot be deleted via SCIM
-*   Once a user is matched by SCIM (by email or external id), deleting the user in your identity provider will delete the user in Omnium
-
-Current limitations:
-
-*   Users in Omnium cannot be deactivated since we as of now only support hard delete.
+*   Once a user is matched by SCIM (by email or external id), a delete request from your identity provider deletes the user in Omnium
+*   If your identity provider does not send a delete request, delete the user under **Configuration → Authorization → Users**
 
 ### Single Sign On (SSO)
 
@@ -85,7 +78,7 @@ Save both values:
 Add the SHA-512 hash to your tenant settings:
 
 *   Navigate to **Configuration** → **Settings** → **Users & access** → **Security & authentication**
-*   Set `HashedScimProvisioningToken` to the SHA-512 hash from step 1
+*   Set **SCIM token hash** to the SHA-512 hash from step 1
 
 ### 3\. Configure Your Identity Provider
 
@@ -113,7 +106,7 @@ Once SCIM is enabled, your identity provider becomes the master source for user 
 ### Pre-Migration Steps
 
 1.  **Backup existing users in Omnium** - Users can be exported in the top right corner in Omnium settings for users
-2.  **Backup existing roles** - Either ask Omnium to do it or open developer tools, networking and open Roles in Omnium. The roles can be found in the GetGroupRoles request.
+2.  **Backup existing roles** - Ask [Omnium Support](https://help.omnium.no/hc/en-us/requests/new) for an export
 3.  **Audit existing users and roles** - Document current manual role assignments
 4.  **Create groups in your identity provider** - Match Omnium role names where possible to enable automatic adoption
 5.  **Assign users to groups** in your IdP before enabling provisioning
@@ -194,7 +187,7 @@ Note: userPrincipalName must be mapped to User.Id (emails\[type eq "work"\].valu
 1.  **Applications** → **Provisioning** → **Configure API Integration**
 2.  **SCIM Base URL**: Production: `https://api.omnium.no/scim/v2/{YourTenantId}/Okta`
 3.  **Bearer Token**: Your bearer token
-4.  Enable Create/Update/Deactivate operations
+4.  Enable the Create and Update operations
 
 ### Other Providers
 
