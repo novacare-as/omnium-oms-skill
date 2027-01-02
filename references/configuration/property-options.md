@@ -156,7 +156,7 @@ You can leave **Default Value Options** populated as a fallback, but if a Proper
 
 ## Public API
 
-The public API lives at `/api/PropertyOptions` and requires the `Admin` or `ApiUser` role. It is intended for external integrators that need to manage option groups programmatically (e.g., syncing a list of authors from a PIM).
+The public API lives at `/api/PropertyOptions`. Call it with the token of an API user. It is intended for external integrators that need to manage option groups programmatically (e.g., syncing a list of authors from a PIM).
 
 | Method | Path | Description |
 | --- | --- | --- |

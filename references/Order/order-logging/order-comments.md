@@ -26,6 +26,7 @@ Comments provide a manual audit trail and customer communication channel on orde
 | `commentType` | enum | No | `Public` (default) or `Internal` |
 | `createdBy` | string | No | Comment author. Defaults to the API user's username |
 | `tags` | list | No | Tags for categorizing/filtering comments |
+| `attachments` | list | No | Files to attach. See [Attach files to a comment](order-comments.md#api-attach-files-to-a-comment) |
 | `marketId` | string | No | Market ID. Falls back to order's market |
 | `sendEmail` | bool | No | Send email notification to customer |
 | `emailSubject` | string | No | Email subject line |
@@ -64,6 +65,45 @@ POST /api/Orders/AddComment
   "createdBy": "Support Team"
 }
 ```
+
+### API: Attach files to a comment
+
+You can attach files in two ways. In both cases, Omnium stores the files on the comment and includes them in the email notification. Attachments are not sent by SMS.
+
+**Files on a public URL:** use `POST /api/Orders/AddComment`, and give each attachment an `externalUrl` and optionally a `fileName`. Omnium copies the file into its own storage.
+
+```
+POST /api/Orders/AddComment
+{
+  "orderId": "ORD-12345",
+  "commentType": "Public",
+  "commentText": "Here is the delivery note for your order.",
+  "sendEmail": true,
+  "emailSubject": "Delivery note",
+  "attachments": [
+    {
+      "externalUrl": "https://files.example.com/delivery-notes/12345.pdf",
+      "fileName": "delivery-note-12345.pdf"
+    }
+  ]
+}
+```
+
+The URL must use `http` or `https` on the standard port, be on a public address, and be readable without a login. If you leave out `fileName`, Omnium uses the file name in the URL. Include the file extension, because it sets the content type of the file.
+
+**Files in the request:** use `POST /api/Orders/AddCommentWithFiles`. The request is `multipart/form-data`, with the same properties as form fields and one `files` part for each file.
+
+```
+curl -X POST "https://<tenantId>.api.omnium.no/api/Orders/AddCommentWithFiles" \
+  -H "Authorization: Bearer YOUR_TOKEN" \
+  -F "orderId=ORD-12345" \
+  -F "commentText=Here is the delivery note for your order." \
+  -F "sendEmail=true" \
+  -F "emailSubject=Delivery note" \
+  -F "files=@delivery-note-12345.pdf"
+```
+
+If a file cannot be copied or is empty, the endpoint returns `400`. The comment is not added and no notification is sent.
 
 ### Comment Templates
 

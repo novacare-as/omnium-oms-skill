@@ -32,6 +32,7 @@ A workflow step of an order status.
 - `disabledForWarehouses`: List<string>, nullable — List of warehouses where this workflow step should be disabled (overrides enabled property)
 - `enabledForStoreRoles`: List<string>, nullable — List of store role IDs. The step runs for a shipment when its sender warehouse has at least one of these roles (all roles available if empty)
 - `disabledForStoreRoles`: List<string>, nullable — List of store role IDs. The step does not run for a shipment when its sender warehouse has one of these roles (overrides enabled property)
+- `enabledForUserRoles`: List<string>, nullable — List of user role IDs that can run this step from the "Run workflow" menu on the order page (all roles if empty). Only used for manual workflow steps.
 - `enabledForShipmentOptions`: List<string>, nullable — List of shipmentOptionNames where this workflow step should be enabled (all shipmentOptions available if empty)
 - `disabledForShipmentOptions`: List<string>, nullable — List of shipmentOptionNames where the workflow step should be disabled (overrides enabled property)
 - `properties`: List<[`OmniumPropertyItem`](OmniumPropertyItem.md)>, nullable — Workflow step properties

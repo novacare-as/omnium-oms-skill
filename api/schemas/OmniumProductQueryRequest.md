@@ -56,12 +56,15 @@ Omnium.Public.Products.Query.OmniumProductScrollQueryRequest with the scroll end
 - `isMainProductVariant`: boolean, nullable — True: only main product variants. Null: both.
 - `isAvailableOnline`: boolean, nullable — True: only products available online. False: only products not available online. Null: both.
 - `isLocalProduct`: boolean, nullable — True: only local products. False: only non-local products. Null: both. Only relevant when IsLocalProductsEnabled is enabled in product settings.
+- `isBackorder`: boolean, nullable — True: only products where the product or one of its variants is a backorder product. False: only products where neither the product nor any variant is a backorder product. Null: both. A matching product is returned with all its variants, also the variants that are not backorder products.
 - `modifiedFrom`: string (date-time), nullable — Filter products modified on or after this date
 - `modifiedTo`: string (date-time), nullable — Filter products modified on or before this date
 - `startPublishFrom`: string (date-time), nullable — Filter products published on or after this date
 - `startPublishTo`: string (date-time), nullable — Filter products published on or before this date
 - `stopPublishFrom`: string (date-time), nullable — Filter products with publication end date on or after this date
 - `stopPublishTo`: string (date-time), nullable — Filter products with publication end date on or before this date
+- `discontinuedFrom`: string (date-time), nullable — Filter products with a discontinued date on or after this date. The date is matched on the product and on its variants: a product is returned, with all its variants, when the product or one of its variants has a discontinued date in the range. Products without a discontinued date do not match.
+- `discontinuedTo`: string (date-time), nullable — Filter products with a discontinued date on or before this date. The date is matched on the product and on its variants, as for Omnium.Public.Products.Query.OmniumProductQueryRequestBase.DiscontinuedFrom. When both dates are set, one product or one variant must have a discontinued date between them.
 - `priceFrom`: number (decimal), nullable — Filter products with price greater than or equal to this value. Uses the first market from MarketIds for price resolution.
 - `priceTo`: number (decimal), nullable — Filter products with price less than or equal to this value. Uses the first market from MarketIds for price resolution.
 - `priceActivatedFrom`: string (date-time), nullable — Filter products with prices activated on or after this date

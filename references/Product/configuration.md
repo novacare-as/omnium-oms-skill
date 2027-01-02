@@ -758,6 +758,10 @@ When `isInheritanceEnabled` is true, you can configure which properties are inhe
 | productLanguagesInheritStatus | array | Property names that language variants inherit from the main language product |
 | siblingsInheritStatus | array | Property names that sibling products inherit from each other |
 
+These settings apply to built-in product fields. Write the names exactly as shown in the examples on this page, for example `Brand`. The names are case-sensitive, and Omnium ignores a name that does not match a field.
+
+In the Omnium UI, select the fields under **Configuration → Settings → Products → Properties → Inheritance**. The tab is visible when `isInheritanceEnabled` is true.
+
 ### How Inheritance Works
 
 1.  **Parent to Variant**: When a property is in `variantsInheritStatus`, changes to that property on the parent product automatically propagate to all variants.
@@ -768,21 +772,43 @@ When `isInheritanceEnabled` is true, you can configure which properties are inhe
 
 ### Inheritance Priority
 
-When a property can be inherited from multiple sources, the priority is:
+When you save a product, Omnium copies the values of the inherited properties to the products that inherit them:
 
-1.  Direct value on the product (highest priority)
-2.  Inherited from parent
-3.  Inherited from main language
-4.  Inherited from sibling
+*   An inherited value replaces a value that is set directly on the receiving product or variant.
+*   To keep a separate value on a product or variant, exclude the property from inheritance on that product or variant.
+*   When a variant can inherit a property from both its parent product and another language version, the value from the parent product is used.
+
+### Supplier packaging (D-pak)
+
+Variants can inherit the supplier packaging fields, so you can set them on the main product only.
+
+| Field | Name in the Omnium UI | Description |
+| --- | --- | --- |
+| `SupplierPackagingQuantity` | Supplier package quantity | The number of units in the supplier's package (D-pak) |
+| `SupplierPackagingUnit` | Supplier package unit | The default unit on purchase order lines |
+| `AllowSupplierPackageBreak` | Allow supplier package break | Whether a purchase order can contain a quantity that breaks the supplier's package |
+
+Add the fields to `variantsInheritStatus`:
+
+```
+"ProductSettings": {
+  "IsInheritanceEnabled": true,
+  "VariantsInheritStatus": ["SupplierPackagingQuantity", "SupplierPackagingUnit", "AllowSupplierPackageBreak"]
+}
+```
+
+When you save the main product, its values replace the values on the variants, also when the field on the main product is empty. If a variant needs its own value, exclude the field from inheritance on that variant.
+
+The [Package Break Validator](../PurchaseOrders/validation/purchase-order-validators/package-break-validator.md) uses the quantity and the package break setting to validate purchase orders.
 
 ### Sample
 
 ```
 "ProductSettings": {
   "IsInheritanceEnabled": true,
-  "VariantsInheritStatus": ["brand", "material", "countryOfOrigin", "careInstructions"],
-  "ProductLanguagesInheritStatus": ["price", "images", "categoryIds"],
-  "SiblingsInheritStatus": ["brand"]
+  "VariantsInheritStatus": ["Brand", "CountryOfOrigin", "SupplierPackagingQuantity"],
+  "ProductLanguagesInheritStatus": ["Prices", "Assets", "ProductCategories"],
+  "SiblingsInheritStatus": ["Brand"]
 }
 ```
 
@@ -1058,8 +1084,8 @@ Below is a comprehensive example showing all ProductSettings configured:
     "HighlightedProperties": ["brand", "material"],
     "RelatedProductKeys": ["accessories", "alternatives"],
 
-    "VariantsInheritStatus": ["brand", "material"],
-    "ProductLanguagesInheritStatus": ["price", "images"],
+    "VariantsInheritStatus": ["Brand", "CountryOfOrigin"],
+    "ProductLanguagesInheritStatus": ["Prices", "Assets"],
 
     "LowestPriceHistoryDays": 30,
     "Currencies": ["NOK", "SEK", "EUR"],

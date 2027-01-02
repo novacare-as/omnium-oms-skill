@@ -91,7 +91,7 @@ The system looks up the purchase orders and deliveries associated with the submi
 For each goods reception line, the corresponding purchase order line is updated:
 
 *   `DeliveredQuantity` is increased by the received quantity
-*   `DeliveredDate` is set to the current time (on the first reception)
+*   `DeliveredDate` is set to the current time (on the first reception). The API returns it on the purchase order line, see [Delivered date](../purchase-order-api.md#delivered-date)
 
 ### Step 3: Update Purchase Order Status
 

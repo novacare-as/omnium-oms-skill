@@ -47,7 +47,7 @@ value stored, or has it as its default.
 the code Omnium runs, not stored. For example, `capabilities.canCreditOnCancel` tells if canceling an
 order credits a captured payment of that type.
 
-**Required role:** one of `ApiOwner`, `Admin`, `SettingsAdmin`, `SettingsRead`, `TenantSettingsRead`.
+**Required role:** one of `TenantSettingsRead`.
 
 **Responses:**
 

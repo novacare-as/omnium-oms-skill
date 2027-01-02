@@ -52,6 +52,7 @@ Physical store, Web shop, Warehouse, or other department of the company
 - `isInactive`: boolean, nullable — Store is inactive (soft delete)
 - `storeRoleIds`: List<string>, nullable — Roles the store has
 - `organizationalNumber`: string, nullable — Organizational number of the store
+- `companyName`: string, nullable — Legal name of the company that runs the store, as registered with the organizational number. POS X and Z reports print it, and fall back to the store name when it is empty.
 - `accountingDimensionCode`: string, nullable — Store dimension/account code emitted on accounting postings (e.g. inter-store cost-transfer lines). Falls back to the store id when not set.
 - `stockBuffer`: number (decimal), nullable — Stock buffer quantity subtracted from available inventory for this store. Null leaves the existing value unchanged (use OmniumStore PUT to clear back to market/global fallback).
 - `omniStockRules`: [`OmniumOmniStockRules`](OmniumOmniStockRules.md)

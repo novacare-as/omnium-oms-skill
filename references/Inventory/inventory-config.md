@@ -127,6 +127,38 @@ These settings control inventory validation behavior during order processing.
 }
 ```
 
+### Reason codes
+
+Reason codes let users choose why they change the stock. The code is stored on the inventory transactions that the change creates.
+
+| Property | Type | Default | Description |
+| --- | --- | --- | --- |
+| InventoryReasonCodes | List | \[\] | The reason codes that users can choose from. |
+| InventoryReasonCodes.Id | string |  | The code that is stored on the inventory transaction. |
+| InventoryReasonCodes.TranslationKey | string |  | The text that users see. Omnium shows the translation if the key has one, and otherwise the key as written. If the key is empty, users see the ID. |
+
+The codes control what users must fill in when they change stock in the inventory view of a product in the Omnium UI:
+
+*   **With reason codes:** the user must choose a code. The free-text reason is optional.
+*   **Without reason codes:** no list of codes is shown, and the user must write a reason.
+
+API clients send the ID as `reasonCode` in [`UpdateManyWithMetadata`](inventory-api.md#update-multiple-inventory-items-with-a-reason). The API does not check the code against this list. If a transaction has a code that is not in the list, the Omnium UI shows the code as it was sent.
+
+#### UI location
+
+In the inventory settings, open the **Providers and codes** tab and find **Inventory reason codes**.
+
+#### Sample
+
+```
+"InventoryManagement": {
+  "InventoryReasonCodes": [
+    { "Id": "Damaged", "TranslationKey": "Damaged goods" },
+    { "Id": "Lost", "TranslationKey": "Lost in warehouse" }
+  ]
+}
+```
+
 * * *
 
 ## ATP providers

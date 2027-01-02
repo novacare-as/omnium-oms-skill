@@ -815,7 +815,7 @@ Order/order-config#workflow-steps
 
 ### Get Order by Secret Key
 
-The secret key endpoint allows you to retrieve orders using a secure, randomly generated key without requiring authentication. This is useful for guest order tracking, customer support links, and email notifications.
+Get an order by its secret key, for example to show it on a guest order tracking page. The endpoint requires an API token with order read access, as other order endpoints do, so call it from your backend.
 
 **Endpoint**
 
@@ -855,14 +855,6 @@ GET /api/orders/secret/aB3xR9mK2pQw7Vn5
   }
 }
 ```
-
-**Security Considerations**
-
-*   **No authentication required**: The secret key itself acts as the authorization mechanism
-*   **Cryptographically secure**: Keys are generated using .NET's `RandomNumberGenerator` for unpredictability
-*   **URL safety**: Default character set uses only alphanumeric characters (A-Z, a-z, 0-9)
-*   **Key length**: Default 16 characters provides adequate security for most use cases
-*   **Access control**: Standard tenant isolation and access rules still apply
 
 **Use Cases**
 

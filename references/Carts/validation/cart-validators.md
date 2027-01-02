@@ -58,4 +58,6 @@ A validator can be limited to specific order types with the `enabledForOrderType
 *   When `enabledForOrderTypes` is set, the validator runs only for the listed order types. A cart without an order type does not run these validators.
 *   Matching is case-insensitive.
 
+You can also set the order types in the connector editor. Open the validator's connector, go to the **Availability** tab and use **Enabled for order types** and **Disabled for order types** in the **Order types** panel. See [Availability Tab](../../Integrations/connectors.md#availability-tab).
+
 The restriction always applies — a validator outside the cart's order type is skipped even when requested by name in the `validators` array on [Validate or Checkout](../validation.md#running-specific-validators).

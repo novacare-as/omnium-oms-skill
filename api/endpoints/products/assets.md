@@ -25,8 +25,7 @@ Operation ID: `ProductsAddProductImage`
 **Responses:**
 
 - 200: Image added successfully
-- 400: string — Bad Request
-- 401: Product ID or url missing
+- 400: string — Product ID missing, or url missing or not an http or https address on the standard port
 - 404: [`ProblemDetails`](../../schemas/ProblemDetails.md) — Product does not exist
 
 ---

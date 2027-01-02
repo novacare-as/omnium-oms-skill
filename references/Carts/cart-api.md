@@ -710,6 +710,107 @@ Create or update a cart with a complete cart object. Use this when your system a
 }
 ```
 
+### Patch cart
+
+Update specific fields on a cart. Only the properties you include in the request body are updated, and the cart is recalculated when the patch changes it.
+
+**Endpoint:** `PATCH /api/Cart/{cartId}/PatchCart`
+
+```json
+{
+  "requestedDeliveryDate": "2026-11-20T00:00:00Z",
+  "customerReference": "PO-12345"
+}
+```
+
+A `null` date means "no change". To clear `followUpDate`, `customerPickupDeadline`, `storePickDate`, or `requestedDeliveryDate`, add the property name to `forceUpdate` and send the property as `null`:
+
+```json
+{
+  "requestedDeliveryDate": null,
+  "forceUpdate": ["RequestedDeliveryDate"]
+}
+```
+
+The request body is the same as for orders. See [Clear a date with forceUpdate](../Order/api-reference.md#clear-a-date-with-forceupdate) for details.
+
+### Add comment
+
+Add a comment to a cart. You can attach files, and send the comment to the customer by email, SMS or both.
+
+**Endpoint:** `POST /api/Cart/AddComment`
+
+**Authorization:** Cart Admin
+
+```json
+{
+  "cartId": "C123456",
+  "commentType": "Public",
+  "commentText": "Here is the offer we discussed.",
+  "sendEmail": true,
+  "emailSubject": "Your offer",
+  "attachments": [
+    {
+      "externalUrl": "https://files.example.com/offers/12345.pdf",
+      "fileName": "offer-12345.pdf"
+    }
+  ]
+}
+```
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `cartId` | string | Yes | The cart to add the comment to |
+| `commentText` | string | Yes | The comment content |
+| `commentType` | enum | No | `Public` (default) or `Internal`. Internal comments are for staff only |
+| `createdBy` | string | No | Comment author. Defaults to the API user's username |
+| `tags` | list | No | Tags for categorizing and filtering comments |
+| `attachments` | list | No | Files to attach. See [Attach files from a URL](cart-api.md#attach-files-from-a-url) |
+| `marketId` | string | No | Market ID. Falls back to the cart's market |
+| `sendEmail` | bool | No | Send the comment by email |
+| `emailSubject` | string | No | Email subject line |
+| `emailTo` | string | No | Recipient email. For public comments, falls back to the cart's customer email |
+| `emailCc` | string | No | CC recipients (semicolon separated) |
+| `emailBcc` | string | No | BCC recipients (semicolon separated) |
+| `emailFrom` | string | No | Sender email. Falls back to the store's default |
+| `senderName` | string | No | Display name for the email and SMS sender. Falls back to the store's default |
+| `sendSms` | bool | No | Send the comment by SMS |
+| `smsPhoneNumber` | string | No | SMS recipient. Falls back to the cart's customer phone |
+
+**Response:** `200 OK` without a body. The endpoint returns `400` when the request is not valid or an attachment cannot be copied, `404` when the cart does not exist, and `409` when the cart was just checked out and is now an order.
+
+#### Attach files from a URL
+
+Give each item in `attachments` an `externalUrl`, and optionally a `fileName`. Omnium copies the file into its own storage, saves it on the comment and includes it in the email. Attachments are not sent by SMS.
+
+*   The URL must use `http` or `https` on the standard port, and the host must have a public address.
+*   Omnium downloads the file without credentials, so the URL must be readable without a login.
+*   If you leave out `fileName`, Omnium uses the file name in the URL. Include the file extension, because it sets the content type of the file.
+*   If a file cannot be copied, the comment is not added and no notification is sent.
+
+### Add comment with uploaded files
+
+Send the file content in the request when the files are not available on a public URL.
+
+**Endpoint:** `POST /api/Cart/AddCommentWithFiles`
+
+**Authorization:** Cart Admin
+
+The request is `multipart/form-data`. Send the same properties as for [Add comment](cart-api.md#add-comment) as form fields, and add one `files` part for each file.
+
+```
+curl -X POST "https://<tenantId>.api.omnium.no/api/Cart/AddCommentWithFiles" \
+  -H "Authorization: Bearer YOUR_TOKEN" \
+  -F "cartId=C123456" \
+  -F "commentText=Here is the offer we discussed." \
+  -F "sendEmail=true" \
+  -F "emailSubject=Your offer" \
+  -F "files=@offer-12345.pdf" \
+  -F "files=@photo.jpg"
+```
+
+The responses are the same as for [Add comment](cart-api.md#add-comment). An empty file returns `400`, and the comment is not added.
+
 ### Recalculate prices
 
 Force recalculation of all prices on the cart (useful after price updates).

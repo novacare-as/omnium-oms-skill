@@ -146,7 +146,7 @@ Operation ID: `OrdersGetAsPdf`
 **Responses:**
 
 - 200: string (binary) — Success
-- 400: string — Bad Request
+- 400: string — No template was given, and the order is a POS sale under the Norwegian rules: its receipt is printed only at the register
 - 404: string — Order was not found
 
 ---

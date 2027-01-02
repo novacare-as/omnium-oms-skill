@@ -124,6 +124,10 @@ of the line: each session keeps its own count, and the difference to the given t
 a session. A SKU that does not exist is rejected with 400 before anything is saved. A completed count is
 rejected with 409: make a new count to count again.
 
+The first counted quantity of a line reads its original quantity again from the inventory, so the line is
+measured against the inventory from when it was counted. Send `countedAt` with a quantity that was counted
+earlier than it is sent.
+
 **Required role:** one of `ApiOwner`, `Admin`, `InventoryAdmin`.
 
 | Param | In | Type | Required | Description |
@@ -169,18 +173,26 @@ Operation ID: `InventoryCountsDeleteItem`
 
 Operation ID: `InventoryCountsComplete`
 
-Every line that is not applied yet is applied: the difference between its counted quantity and the inventory
-of the SKU in the warehouse is booked as an inventory transaction. The count is then marked completed, also when
-every line matched the inventory. A completed count is rejected with 409, and so is a count that is being
-completed by another request or has a count session being deleted: try again in a moment. A count with a line
-counted below zero, as a correction can leave it, is rejected with 409 too, and nothing is applied: correct the
-line first.
+Every line that is not applied yet is applied. On a count with `isMeasuredAgainstOriginalQuantity`, each
+counted line is compared with the inventory from when it was counted: its `originalQuantity` with the
+inventory transactions until `countedAt`. The difference is added to the inventory, so sales and receptions
+after the count are kept, and a line that is not counted is left unless setNotCountedToZero
+is true.
+
+A count without `isMeasuredAgainstOriginalQuantity` books the difference between the counted quantity and the current inventory for
+every line, counted or not.
+
+The count is then marked completed, also when every line matched the inventory. A completed count is rejected
+with 409, and so is a count that is being completed by another request or has a count session being deleted:
+try again in a moment. A count with a line counted below zero, as a correction can leave it, is rejected with
+409 too, and nothing is applied: correct the line first.
 
 **Required role:** one of `ApiOwner`, `Admin`, `InventoryAdmin`.
 
 | Param | In | Type | Required | Description |
 |-------|----|------|----------|-------------|
 | `inventoryCountId` | path | string | Yes | ID of the inventory count |
+| `setNotCountedToZero` | query | boolean | No | True to set the inventory of the lines that are not counted to 0 |
 
 **Responses:**
 

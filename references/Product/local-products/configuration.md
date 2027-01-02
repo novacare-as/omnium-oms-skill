@@ -78,8 +78,6 @@ Users with the following roles bypass all local product restrictions:
 | --- | --- |
 | `administrators` | Full access to all products, local filter hidden |
 | `admin` | Full access to all products, local filter hidden |
-| `apiuser` | Full access via API |
-| `apiowner` | Full access via API |
 | `allstores` claim | Full access to all stores and their local products |
 
 Administrators can:
@@ -106,4 +104,4 @@ Content-Type: application/json
 }
 ```
 
-API users with `apiuser` or `apiowner` roles bypass local product access restrictions, similar to admin users.
+Local product access applies to users in the Omnium UI. API users with product access work with all local products.

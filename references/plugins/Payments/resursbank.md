@@ -73,7 +73,7 @@ Omnium supports **Resursbank** for payment processing with the following feature
 | Capture | Yes | Amount limit of 50,000 per capture |
 | Cancel | Yes | Only if not fully captured |
 | Release Remaining Auth | Yes | Via cancel operation |
-| Refund | Yes | Requires order lines |
+| Refund | Yes | Requires an order line or a shipment with a cost. See [Refunds](resursbank.md#refund-an-order-line-or-a-shipping-cost) |
 | Fetch Payment Methods | Yes | Dynamic payment method list |
 | Update Reference | Yes | Update order reference in Resursbank |
 | Check Status | Yes | Payment status retrieval |
@@ -137,9 +137,79 @@ When **Get Details From Provider** is enabled, you can retrieve comprehensive pa
 ### Refund Requirements
 
 *   **Transaction ID** - Required
-*   **Order Lines** - Cannot be null or empty (item-level tracking)
+*   **Order Lines or Shipment** - At least one order line, or a shipment with a cost above 0
+*   **Amount** - Must be greater than 0. For refunds with the API and from returns, it cannot be higher than the total of the order lines and the shipment to refund. A return that refunds the full order is not checked against the lines
 
 If all order lines sum to zero, capture succeeds with zero amount without calling the API.
+
+* * *
+
+## Refund an Order Line or a Shipping Cost
+
+Resursbank refunds the sum of the lines it receives, so every refund must contain an order line or a shipment. You can refund a full or partial amount.
+
+### Refund from the Order
+
+1.  Open the order, find the Resursbank payment and select **Credit** in the menu of the payment.
+2.  Enter the amount. It cannot be higher than **Max amount to credit**.
+3.  Under **Select item for refund**, select one order line, or the shipment to refund a shipping cost.
+4.  Select **Credit** and confirm.
+
+You can select one order line or one shipment at a time. To refund several, make one credit for each.
+
+Omnium does not compare the amount with the price of the selected order line or shipment. Make sure that the amount is not higher than the price.
+
+Do not use the **Credit voucher** setting on the Resursbank payment type. With this setting, the credit creates a return order without the selected order line or shipment. The refund fails, also when Omnium shows that the return is created.
+
+### Refund with the API
+
+Send the ID of the order lines or the shipment with the amount. You cannot combine `lineItemIds` and `shipmentId`.
+
+```
+POST /api/orders/EPIC000001/CreditPayment
+Content-Type: application/json
+```
+
+```json
+{
+  "paymentMethodName": "ResursBank",
+  "transactionId": "3f2b8c1e-5d47-4a90-b6e3-9c81d2f7a045",
+  "amount": 99.0,
+  "comment": "Refund of shipping cost",
+  "shipmentId": "1"
+}
+```
+
+If Resursbank or the validation in Omnium rejects the refund, the response has `success` set to `false` and the reason in `errorMessage`. Check `success` also when the status code is 200.
+
+If the request has no order line and no shipment with a cost, the API returns status code 500 with the text `Could not credit payment`.
+
+### What Omnium Sends to Resursbank
+
+| **Refund** | **Line sent to Resursbank** |
+| --- | --- |
+| Full order line | The line with its quantity. If the rounded unit price times the quantity differs from the amount, one unit at the full amount |
+| Partial amount on an order line, from the order | One unit at the refunded amount, so Resursbank does not register every unit as refunded |
+| Shipping cost | A line of type `SHIPPING` with quantity 1 |
+| Partial amount with the API | The full order line or shipping cost, and a negative line with the reference `ReturnDeduction` |
+| Return with deductions | The returned lines, and a negative line with the reference `ReturnDeduction` |
+| Return split over several payments | The returned lines, and a negative line with the reference `OtherPayment` for the part that belongs to the other payments |
+
+Omnium calculates the VAT of an order line from the amount of the line sent to Resursbank and the tax rate of the line. If the line has no tax rate, the refund gets the same share of VAT as the original line. The VAT of a shipping cost comes from the tax rate of the shipment. A shipment without a tax rate is refunded without VAT.
+
+### Return Charges and Other Deductions
+
+When the amount is lower than the sum of the lines, Omnium adds a negative line named **Return charges** with the reference `ReturnDeduction`. This happens for example when a return withholds return shipping or a return fee, when a part of the amount is already refunded, or when you refund a partial amount with the API.
+
+Example: a return of 500 SEK where the customer pays 49 SEK for return shipping.
+
+| **Line** | **Amount** |
+| --- | --- |
+| Returned order line | 500 |
+| Return charges (`ReturnDeduction`) | \-49 |
+| **Refunded by Resursbank** | **451** |
+
+The deduction line has no VAT. The refunded amount is correct, but the VAT total of the refund in Resursbank is not reduced for the deduction.
 
 * * *
 
@@ -183,6 +253,9 @@ Resursbank errors are displayed on the order in the **Errors** section.
 | Amount over 50,000 | Capture amount exceeds limit | Split into multiple captures |
 | Invalid Merchant ID | Merchant ID not a valid GUID | Verify Merchant ID format |
 | Order lines required | Missing order lines on operation | Ensure order lines are populated |
+| OrderLines or a shipment with a cost is required for ResursBank Refund | No order line or shipment is selected | Select an order line or a shipment |
+| ResursBank refund: the credit amount ... is zero or negative, or higher than the total of the order lines and shipment to credit | The amount of an API refund or a return is higher than its order lines and shipment | Lower the amount, or add the missing order lines |
+| Can not credit amount: 0 | The amount is 0 or negative | Enter an amount above 0 |
 | Payment method required | Missing payment method ID on authorization | Select payment method from available options |
 
 * * *

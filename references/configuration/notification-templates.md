@@ -97,8 +97,32 @@ These tags work inside an order line repeater.
 | Returns | `{LINEITEM_RETURN_REASON}`, `{LINEITEM_RETURN_DATE}` |
 | Properties | `{FORM_PROPERTIES:key}` reads the property `key` of the line |
 
-*   `{LINEITEM_REMAINING_QUANTITY}` is the quantity minus the cancelled and the delivered quantity, never below 0.
+*   `{LINEITEM_REMAINING_QUANTITY}` is the quantity minus the cancelled and the delivered quantity, never below 0. See [Show the remaining quantity](notification-templates.md#show-the-remaining-quantity).
 *   When a line has a delivery window (an expected delivery date and a later end date), `{LINEITEM_EXPECTED_DELIVERY_DATE}` writes "start - end". The `_TO_WEEK` tags write the week of the end date, and are empty when the line has no later end date.
+
+### Show the remaining quantity
+
+Use `{LINEITEM_REMAINING_QUANTITY}` to print what is still to be delivered on a line, for example on a packing slip for a partly delivered order. It works in order templates and in purchase order templates, inside an order line repeater.
+
+| Tag | Value | Example |
+| --- | --- | --- |
+| `{LINEITEM_QUANTITY}` | The ordered quantity | 10 |
+| `{CANCELLED_QTY}` | The cancelled quantity | 2 |
+| `{LINEITEM_QUANTITY_TO_DELIVER}` | The ordered quantity minus the cancelled quantity. Deliveries do not change it | 8 |
+| `{LINEITEM_DELIVERED_QUANTITY}` | The delivered quantity. On a purchase order, the received quantity | 5 |
+| `{LINEITEM_REMAINING_QUANTITY}` | The ordered quantity minus the cancelled and the delivered quantity | 3 |
+
+```json
+{#ORDER_LINE_EX_CANCELLED_REPEAT}
+  <p>{LINEITEM_NAME}: {LINEITEM_DELIVERED_QUANTITY} of {LINEITEM_QUANTITY_TO_DELIVER} delivered, {LINEITEM_REMAINING_QUANTITY} remaining</p>
+{/ORDER_LINE_EX_CANCELLED_REPEAT}
+```
+
+*   The value is 0 when the line is fully delivered, and also when more than the quantity to deliver is delivered.
+*   Returned items are not part of the calculation.
+*   When the template is for one shipment, the value is for the line in that shipment. It is 0 after the shipment is shipped.
+
+In the email designer, the tag is called **Remaining quantity (quantity - cancelled - delivered)**.
 
 ### Barcodes and QR codes from any field
 
@@ -148,6 +172,40 @@ A conditional block in a designer template shows its content only when a conditi
 *   `Shipment.<field>` and `IsNotifiedShipment` read a shipment. See [Conditional blocks](notification-templates-several-shipments.md#conditional-blocks) for the shipment rules and examples.
 
 For a condition in a plain body or an SMS, use [conditional text](notification-conditional-text.md) instead.
+
+### Show content for specific brands
+
+Inside an order line repeater, the path `Brand` reads the brand of each order line. Use it to show content only on the lines of some brands, with `{#ELSE}` for the lines of all other brands:
+
+```json
+{#ORDER_LINE_EX_CANCELLED_REPEAT}
+  <p>{LINEITEM_QUANTITY_TO_DELIVER} x {LINEITEM_NAME}</p>
+  {#IF:Brand=Northwind|Alpine Gear}
+    <p>This product has a 5-year brand warranty.</p>
+  {#ELSE}
+    <p>This product has a 2-year warranty.</p>
+  {/#IF:Brand=Northwind|Alpine Gear}
+{/ORDER_LINE_EX_CANCELLED_REPEAT}
+```
+
+| Brand of the order line | Text on the line |
+| --- | --- |
+| `Northwind` or `Alpine Gear` | The 5-year warranty |
+| Another brand | The 2-year warranty |
+| No brand | The 2-year warranty |
+
+*   Separate the brands with `|`. Write each brand name in full, because a part of a name does not match.
+*   Leave out `{#ELSE}` to show nothing on the lines of other brands.
+*   To show a text once in the message, put the block outside the order line repeater and read the brand through the list of lines. `{#IF:OrderForm.LineItems.Brand=Northwind}` is met when at least 1 line on the order has the brand. `{#IF:Shipment.LineItems.Brand=Northwind}` checks only the lines of the shipment.
+
+To add the tags in the email designer:
+
+1.  Select **Advanced** in the designer.
+2.  Under **Conditional blocks**, add the condition without the braces and `#IF:`, for example `Brand=Northwind|Alpine Gear`.
+3.  Insert the **OPEN** tag before the content and the **CLOSE** tag after it. You find them under **Conditional blocks** in the merge tags.
+4.  For an else part, type `{#ELSE}` between the two tags. It is not in the list of merge tags.
+
+`{#ELSE}`, `!=` and paths through a list, such as `OrderForm.LineItems.Brand`, are available from release 2026-43.
 
 ## JSON for structured data
 

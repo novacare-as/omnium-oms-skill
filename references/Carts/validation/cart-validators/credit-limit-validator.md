@@ -19,7 +19,7 @@ The **Credit Limit Validator** checks whether the customer has enough available 
 
 1.  Looks up the customer associated with the cart
 2.  Identifies payments that have `RequiresCredit` enabled in the payment configuration
-3.  Calculates the total credit demand from all credit-based payments
+3.  Calculates the total credit demand for each invoiced customer. A payment with the property `InvoiceRecipientId` counts for that business customer, and other payments count for the cart's customer. See [Invoice a Third Party in the In-Store App](../../../configuration/in-store-invoice-recipient.md)
 4.  Takes the customer's credit for the cart: the credit row for the cart's store and currency, else the credit row for the cart's market and currency, else the customer's own credit fields. See [B2B Credit Management](../../../Customer/customer-management.md#b2b-credit-management)
 5.  Checks three conditions in order:
     *   **Credit denied**: If `IsCreditDenied` is set on that credit, returns an error
@@ -38,6 +38,7 @@ If the store has the property `OnlyWarnOnCreditLimit` set to `"true"`, insuffici
 | Customer credit is denied | `CreditIsDenied` | `CreditDenied` |
 | Insufficient remaining credit | `NotEnoughCredit` | `InsufficientCredit` |
 | Exceeds credit limit | `ExceedsCreditLimit` | `CreditLimitExceeded` |
+| The invoice recipient of a payment does not exist | `CustomerNotFound` | `InvoiceRecipientNotFound` |
 
 ## Configuration
 

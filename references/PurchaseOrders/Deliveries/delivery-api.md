@@ -132,6 +132,8 @@ GET /api/Deliveries/{deliveryId}/PurchaseOrderLines
 
 Returns the purchase order lines on the delivery. For a unit, it returns the content of the unit as purchase order lines: each row as its order line on the top delivery, with the advised quantity in the unit as `Quantity`, the received quantity in the unit as `DeliveredQuantity`, the unit's ID as `DeliveryId` and the amounts scaled to the quantity in the unit. `404` when the delivery has no lines.
 
+Each line has a read-only `DeliveredDate`, set when goods are first received on the order line. For a unit, it is the date of the order line, not of the unit. See [Delivered date](../purchase-order-api.md#delivered-date).
+
 ### Search deliveries
 
 ```

@@ -86,7 +86,7 @@ When Omnium needs an account for a line, it filters the chart to **active entrie
 1.  **Tax-group match** — an entry whose **tax group code** matches the line's tax group, preferring one that also matches the posting currency. This wins over rate-based matching. Only applies when the line has a tax group.
 2.  **Exact discriminator + currency** — entry matching both the discriminator and the posting currency.
 3.  **Discriminator only** — entry matching the discriminator with no currency restriction.
-4.  **Category catch-all** — the first entry for that category with no discriminator and no currency.
+4.  **Category catch-all** — the first entry for that category with no discriminator and no currency. For a line with a tax group, entries bound to another tax group are skipped, so a line never books to the account of another tax group.
 
 Within each step, the entry higher in the list wins. `Receivable` and `OverShort` are looked up separately: the first active entry of that category with no discriminator and either no currency or the posting currency.
 
@@ -98,7 +98,7 @@ If none of these match, the line is still written to the posting, with an empty 
 *   **Cost transfers** — when an `InternalTransferIn` or `InternalTransferOut` account is missing, the transfer lines are left out and the posting gets a warning.
 *   **Deposits** — a `DepositLiability` line without an account adds a warning to the posting.
 
-The country presets bind `Sales` and `OutputVat` entries to a tax group code and leave the discriminator blank, so those entries also act as **catch-alls** in step 4. POS postings match `Sales` and `OutputVat` by VAT rate only — a Z-report carries no tax group — so with an unmodified preset every POS sale books to the first `Sales` entry and all POS VAT to the first `OutputVat` entry, whatever the rate. If you sell at more than one VAT rate in the In-Store app, add a `Sales` and an `OutputVat` entry per rate with the rate as discriminator (`0.25`, `0.15`, …). Web orders keep resolving through the tax-group entries.
+The country presets bind `Sales` and `OutputVat` entries to a tax group code and leave the discriminator blank. A line with a tax group matches them in step 1, and a line whose tax group has no entry gets the catch-all of step 4 without a tax group code, or no account. A line without a tax group — when tax groups are off, for example — matches `Sales` and `OutputVat` by VAT rate only, so the preset entries act as **catch-alls** for it: every such sale books to the first `Sales` entry and all its VAT to the first `OutputVat` entry, whatever the rate. If you sell at more than one VAT rate without tax groups, add a `Sales` and an `OutputVat` entry per rate with the rate as discriminator (`0.25`, `0.15`, …).
 
 The **Over/short account number** set in [posting settings](ledger-config.md#posting-settings) overrides any `OverShort` entry in the chart.
 

@@ -169,9 +169,9 @@ Add HTTP headers that are sent with every request to the external system. Useful
 | `X-Api-Version` | `2024-01` |
 | `X-Store-Id` | `store-norway` |
 
-#### Markets Tab
+#### Availability Tab
 
-Control which markets this connector serves:
+Control which markets this connector serves and, for validators, which order types:
 
 | Field | Description |
 | --- | --- |
@@ -179,6 +179,10 @@ Control which markets this connector serves:
 | **Disabled For Markets** | These markets are excluded even if they match "Enabled For Markets". |
 | **Enabled For Market Groups** | Same as above but for market groups. |
 | **Disabled For Market Groups** | Same as above but for market groups. |
+| **Enabled For Order Types** | If set, the validator only runs for these order types. If empty, it runs for all order types. |
+| **Disabled For Order Types** | The validator is skipped for these order types, even if they are also in "Enabled For Order Types". |
+
+The **Order types** panel is shown for connectors with `IValidator` in **Implementations**, and for connectors that already have order types set. The order types only take effect when a cart or order is validated. They have no effect on other connectors, such as an ERP export. See [Restricting a validator to order types](../Carts/validation/cart-validators.md#restricting-a-validator-to-order-types).
 
 **Multiple connectors of the same type**: If you operate in multiple markets with different provider accounts (e.g., Shopify Norway and Shopify Sweden), create separate connector entries with unique **Connector IDs** and configure their market restrictions accordingly.
 

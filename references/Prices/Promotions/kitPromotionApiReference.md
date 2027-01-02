@@ -30,6 +30,7 @@ Kit promotions allow you to create bundle discounts where customers must purchas
 *   **Multiple discount types**: Percentage, fixed amount, or fixed price discounts
 *   **Required/Optional components**: Mark component groups as required or optional
 *   **Category/Brand filtering**: Define which products qualify for each component
+*   **Several kits in one promotion**: Give each kit its own component groups and reward with [bundles](kitPromotionApiReference.md#omniumpromotionkitbundle)
 
 ### Supported Discount Types
 
@@ -93,6 +94,8 @@ Content-Type: application/json
 ```
 
 **Request Body**: `OmniumPromotionPatch`
+
+Send the promotion `id` and only the fields you want to change. To change the kits, see [Replace the Kits of an Existing Promotion](kitPromotionApiReference.md#replace-the-kits-of-an-existing-promotion).
 
 ### Get Kit Promotions
 
@@ -217,6 +220,69 @@ Defines a single component group within the kit.
 | `discountedQuantity` | int | Yes | Number of items from this component that receive discount (0 = all qualifying items) |
 | `required` | bool | Yes | Whether this component group must be present for the kit discount to apply |
 | `categoryAndBrandFilter` | object | Yes | Defines which products qualify for this component group |
+
+### OmniumPromotionKitBundle
+
+A kit promotion can hold several kits, called bundles. Each bundle has its own component groups and its own reward, for example "ski + binding for 4000" and "ski + binding + poles for 5000" in the same promotion. When a cart matches more than one bundle, Omnium applies the one that gives the largest discount.
+
+Send the bundles in `promotionData.promotionKitBundles`, on `POST` and `PATCH`. When you send bundles, Omnium ignores `promotionData.promotionKitReward` and `promotionData.reward`.
+
+```json
+{
+  "id": "ski-binding",
+  "name": "Ski + binding",
+  "rewardType": "FixedPrice",
+  "reward": {
+    "promotionAmounts": [
+      {
+        "amount": 4000.00,
+        "currency": "NOK",
+        "marketId": "NOR"
+      }
+    ]
+  },
+  "promotionKitComponentGroups": [
+    {
+      "requiredQuantity": 1,
+      "discountedQuantity": 1,
+      "required": true,
+      "categoryAndBrandFilter": {
+        "categories": [
+          {
+            "categoryId": "skis",
+            "name": "Skis"
+          }
+        ]
+      }
+    },
+    {
+      "requiredQuantity": 1,
+      "discountedQuantity": 1,
+      "required": true,
+      "categoryAndBrandFilter": {
+        "categories": [
+          {
+            "categoryId": "bindings",
+            "name": "Bindings"
+          }
+        ]
+      }
+    }
+  ]
+}
+```
+
+#### Properties
+
+| Property | Type | Description |
+| --- | --- | --- |
+| `id` | string | Optional ID that you choose, to tell the bundles apart |
+| `name` | string | Optional name of the bundle, for example "Ski + binding" |
+| `promotionKitComponentGroups` | array | Component groups that make up the bundle (max 250). See [OmniumPromotionKitComponentGroup](kitPromotionApiReference.md#omniumpromotionkitcomponentgroup) |
+| `rewardType` | string | `Percentage`, `Amount` or `FixedPrice`. Requests also accept the integer values 0, 1 and 2 |
+| `reward` | object | Reward for this bundle. A bundle without a reward gives no discount |
+
+`GET /api/promotions/{id}` returns the kits in `promotionKitBundles` for every kit promotion. A promotion that was created with `promotionKitReward` is returned as one bundle.
 
 ### Reward Types
 
@@ -482,6 +548,122 @@ Kit promotions support three reward types:
   }
 }
 ```
+
+### Replace the Kits of an Existing Promotion
+
+Use `PATCH /api/promotions` with `promotionKitBundles` to change component groups, quantities and rewards, or to add and remove kits. The promotion keeps its `id`, so you do not have to delete it and create a new one.
+
+The list you send **replaces all bundles** in the promotion:
+
+*   Send every bundle the promotion should have, also the ones that do not change. A bundle you leave out is removed.
+*   Send each bundle complete, with its component groups and reward. Fields you leave out of a bundle do not keep their old value, also when the bundle `id` is the same as before.
+*   Omnium ignores `reward` and `promotionKitReward` in the same request.
+
+To keep the bundles as they are, leave out `promotionKitBundles` or send an empty list. You cannot remove all bundles with `PATCH`.
+
+**Scenario**: The promotion has the kit "ski + binding" for 4000. Lower the price to 3800, and add the kit "ski + binding + poles" for 4700.
+
+1.  Get the promotion with `GET /api/promotions/{id}`.
+2.  Change the list in `promotionData.promotionKitBundles`.
+3.  Send the full list back:
+
+```
+PATCH /api/promotions
+Content-Type: application/json
+```
+
+```json
+{
+  "id": "ski-package-2026",
+  "promotionData": {
+    "promotionType": 4,
+    "promotionKitBundles": [
+      {
+        "id": "ski-binding",
+        "name": "Ski + binding",
+        "rewardType": "FixedPrice",
+        "reward": {
+          "promotionAmounts": [
+            {
+              "amount": 3800.00,
+              "currency": "NOK",
+              "marketId": "NOR"
+            }
+          ]
+        },
+        "promotionKitComponentGroups": [
+          {
+            "requiredQuantity": 1,
+            "discountedQuantity": 1,
+            "required": true,
+            "categoryAndBrandFilter": {
+              "categories": [{ "categoryId": "skis", "name": "Skis" }]
+            }
+          },
+          {
+            "requiredQuantity": 1,
+            "discountedQuantity": 1,
+            "required": true,
+            "categoryAndBrandFilter": {
+              "categories": [{ "categoryId": "bindings", "name": "Bindings" }]
+            }
+          }
+        ]
+      },
+      {
+        "id": "ski-binding-poles",
+        "name": "Ski + binding + poles",
+        "rewardType": "FixedPrice",
+        "reward": {
+          "promotionAmounts": [
+            {
+              "amount": 4700.00,
+              "currency": "NOK",
+              "marketId": "NOR"
+            }
+          ]
+        },
+        "promotionKitComponentGroups": [
+          {
+            "requiredQuantity": 1,
+            "discountedQuantity": 1,
+            "required": true,
+            "categoryAndBrandFilter": {
+              "categories": [{ "categoryId": "skis", "name": "Skis" }]
+            }
+          },
+          {
+            "requiredQuantity": 1,
+            "discountedQuantity": 1,
+            "required": true,
+            "categoryAndBrandFilter": {
+              "categories": [{ "categoryId": "bindings", "name": "Bindings" }]
+            }
+          },
+          {
+            "requiredQuantity": 1,
+            "discountedQuantity": 1,
+            "required": true,
+            "categoryAndBrandFilter": {
+              "categories": [{ "categoryId": "poles", "name": "Poles" }]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+The response has `isModified: true` when the request changed the promotion. Bundles that you read with `GET` and send back without changes can also count as a change, for example when an amount is written differently (`3800` and `3800.00`). The kits stay the same in that case.
+
+You can also send `promotionKitBundles` to a promotion that was created with `promotionKitReward`. The bundles then replace its single kit.
+
+#### Change Only the Reward
+
+To change the reward and keep the component groups, send `reward`, `promotionKitReward.rewardType` or both, without `promotionKitBundles`. If the promotion has several bundles, **all of them** get the new reward. Fields you leave out of `reward` keep their value. To change the reward of one bundle, send the full list of bundles.
+
+You cannot change component groups through `promotionKitReward` in a `PATCH`. Use `promotionKitBundles`.
 
 * * *
 
